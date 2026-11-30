@@ -124,8 +124,6 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
     }
 
     private fun setHistoryViews(primitiveTestResultModelList: List<PrimitiveTestResultModel>) {
-
-        Log.d("VVV", ": setHistoryViews")
         when(primitiveTestResultModelList.size) {
             0 -> handleHistoryError()
             else -> setHistoryLayouts(primitiveTestResultModelList)
@@ -175,8 +173,8 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
     ) = with(binding) {
         settingsGroup.visibility = View.VISIBLE
         settingsErrorMessageTextView.visibility = View.GONE
-        taskCountValueTextView.text = primitiveTestSettingsCardModel.testTaskNumber.toString()
-        taskTimeValueTextView.text = primitiveTestSettingsCardModel.testTaskTime
+        taskCountValueTextView.text = " ${primitiveTestSettingsCardModel.testTaskNumber}"
+        taskTimeValueTextView.text = " ${primitiveTestSettingsCardModel.testTaskTime}"
         taskComplexityItemTextView.text =
             getTaskComplexityString(primitiveTestSettingsCardModel.complexityLevelCode)
         if (primitiveTestSettingsCardModel.extraFieldNumber == null)

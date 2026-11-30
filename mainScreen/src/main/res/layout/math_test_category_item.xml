@@ -23,15 +23,16 @@
             android:id="@+id/math_test_category_text_view"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            app:fontFamily="@font/yanone_caffesatz"
+            app:fontVariationSettings="'wght' 700"
+            android:textStyle="normal"
             android:gravity="center"
-            android:fontFamily="sans-serif-black"
             android:textColor="@android:color/white"
             android:textSize="@dimen/math_test_category_title_text_size"
-            android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="Category" />
+            tools:text="Сложение" />
 
         <ImageView
             android:id="@+id/math_test_category_item_image_view"

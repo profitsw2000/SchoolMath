@@ -70,7 +70,8 @@ class CategoriesAdapter(
                         title,
                         ru.profitsw2000.core.R.color.orange_peel,
                         R.drawable.elephant,
-                        R.string.addition_category_title)
+                        R.string.addition_category_title
+                    )
                 SUBTRACTION_CATEGORY_CODE ->
                     setItemUi(
                         card,
@@ -78,7 +79,8 @@ class CategoriesAdapter(
                         title,
                         ru.profitsw2000.core.R.color.royal_blue,
                         R.drawable.rabbit,
-                        R.string.subtraction_category_title)
+                        R.string.subtraction_category_title
+                    )
                 MULTIPLICATION_CATEGORY_CODE ->
                     setItemUi(
                         card,
@@ -86,7 +88,8 @@ class CategoriesAdapter(
                         title,
                         ru.profitsw2000.core.R.color.lemon_gold,
                         R.drawable.bear,
-                        R.string.multiplication_category_title)
+                        R.string.multiplication_category_title
+                    )
                 DIVISION_CATEGORY_CODE ->
                     setItemUi(
                         card,
@@ -94,7 +97,8 @@ class CategoriesAdapter(
                         title,
                         ru.profitsw2000.core.R.color.pink_flamingo,
                         R.drawable.raccoon,
-                        R.string.division_category_title)
+                        R.string.division_category_title
+                    )
                 else ->
                     setItemUi(
                         card,
@@ -102,7 +106,8 @@ class CategoriesAdapter(
                         title,
                         ru.profitsw2000.core.R.color.oslo_gray,
                         R.drawable.elephant,
-                        R.string.addition_category_title)
+                        R.string.addition_category_title
+                    )
             }
         }
 
