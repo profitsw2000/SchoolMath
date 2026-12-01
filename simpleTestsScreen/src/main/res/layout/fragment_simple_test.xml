@@ -56,7 +56,7 @@
                 app:layout_constraintTop_toTopOf="@id/first_operand_text_view"
                 app:layout_constraintBottom_toBottomOf="@id/first_operand_text_view"
                 android:contentDescription="Персонаж-помощник"
-                android:src="@android:drawable/btn_star_big_on" />
+                android:src="@drawable/task_icon" />
 
             <TextView
                 android:id="@+id/first_operand_text_view"
