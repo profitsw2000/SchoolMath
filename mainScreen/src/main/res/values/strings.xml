@@ -1,9 +1,5 @@
 <resources>
     <string name="main_screen_title_text">Категории тестов</string>
-    <string name="addition_category_title">Сложение</string>
-    <string name="subtraction_category_title">Вычитание</string>
-    <string name="multiplication_category_title">Умножение</string>
-    <string name="division_category_title">Деление</string>
     <string name="categories_list_load_error_text">Ошибка загрузки списка категорий</string>
     <string name="math_test_result_history_card_title_text">Мои успехи</string>
     <string name="assessment_item_text">Оценка:</string>

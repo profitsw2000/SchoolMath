@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/root_constraint_layout"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/titanium_white"
+    android:padding="@dimen/screen_standard_padding"
+    tools:context=".presentation.view.SimpleTestFragment"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <TextView
+        android:id="@+id/primitive_math_operation_text_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/yanone_caffesatz"
+        app:fontVariationSettings="'wght' 600"
+        android:text="@string/addition_category_title"
+        android:textColor="@color/wood_smoke"
+        android:textSize="@dimen/test_category_title_size"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/test_encouragement_text_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/test_encouragement_top_margin"
+        android:fontFamily="@font/yanone_caffesatz"
+        app:fontVariationSettings="'wght' 600"
+        android:text="@string/test_encouragement_text"
+        android:textColor="@color/oslo_gray"
+        android:textSize="@dimen/test_encouragement_text_size"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/primitive_math_operation_text_view" />
+
+    <!-- ГЛАВНАЯ КАРТОЧКА С ПРИМЕРОМ И ПОЛЕМ ВВОДА -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/test_task_card_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/test_task_card_vertical_margin"
+        android:background="@drawable/task_card_background"
+        android:elevation="@dimen/test_task_card_elevation"
+        android:padding="@dimen/test_task_card_padding"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/test_encouragement_text_view">
+
+            <ImageView
+                android:id="@+id/test_task_card_image_view"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_marginHorizontal="@dimen/horizontal_margin_between_task_elements"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/first_operand_text_view"
+                app:layout_constraintBottom_toBottomOf="@id/first_operand_text_view"
+                android:contentDescription="Персонаж-помощник"
+                android:src="@android:drawable/btn_star_big_on" />
+
+            <TextView
+                android:id="@+id/first_operand_text_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/horizontal_margin_between_task_elements"
+                android:fontFamily="@font/yanone_caffesatz"
+                app:fontVariationSettings="'wght' 600"
+                app:layout_constraintStart_toEndOf="@id/test_task_card_image_view"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                tools:text="12"
+                android:textColor="@color/wood_smoke"
+                android:textSize="48sp" />
+
+            <!-- Знак операции (+, -, ×, ÷) выделен ярким цветом -->
+            <TextView
+                android:id="@+id/primitive_math_operation_sign_text_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/horizontal_margin_between_task_elements"
+                android:fontFamily="@font/yanone_caffesatz"
+                app:fontVariationSettings="'wght' 600"
+                tools:text="+"
+                android:textColor="@color/wood_smoke"
+                android:textSize="48sp"
+                app:layout_constraintStart_toEndOf="@id/first_operand_text_view"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+            <TextView
+                android:id="@+id/second_operator_text_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/horizontal_margin_between_task_elements"
+                android:fontFamily="@font/yanone_caffesatz"
+                app:fontVariationSettings="'wght' 600"
+                tools:text="5"
+                android:textColor="@color/wood_smoke"
+                android:textSize="48sp"
+                app:layout_constraintStart_toEndOf="@id/primitive_math_operation_sign_text_view"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+            <TextView
+                android:id="@+id/equals_operand_text_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/horizontal_margin_between_task_elements"
+                android:layout_marginHorizontal="@dimen/horizontal_margin_between_task_elements"
+                android:fontFamily="@font/yanone_caffesatz"
+                app:fontVariationSettings="'wght' 600"
+                android:text="="
+                android:textColor="@color/wood_smoke"
+                android:textSize="48sp"
+                app:layout_constraintStart_toEndOf="@id/second_operator_text_view"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+
+            <!-- ПОЛЕ ВВОДА ОТВЕТА (максимум 3 символа) -->
+            <EditText
+                android:id="@+id/task_answer_edit_text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/answer_input_background"
+                android:fontFamily="@font/yanone_caffesatz"
+                app:fontVariationSettings="'wght' 600"
+                android:gravity="center"
+                android:hint="?"
+                android:imeOptions="actionDone"
+                android:inputType="number"
+                android:maxLength="3"
+                android:textColor="@color/wood_smoke"
+                android:textColorHint="@color/oslo_gray"
+                android:textSize="48sp"
+                android:layout_marginHorizontal="@dimen/horizontal_margin_between_task_elements"
+                app:layout_constraintStart_toEndOf="@id/equals_operand_text_view"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout
+        android:id="@+id/progress_counter_linear_layout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/timer_progress_background"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:layout_marginTop="@dimen/test_task_card_vertical_margin"
+        android:padding="@dimen/task_info_card_padding"
+        app:layout_constraintTop_toBottomOf="@id/submit_answer_button"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/progress_icon"
+            android:layout_marginHorizontal="@dimen/horizontal_margin_between_task_elements"
+            android:textSize="@dimen/task_info_card_text_size" />
+
+        <TextView
+            android:id="@+id/tvQuestionCounter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/yanone_caffesatz"
+            android:layout_marginHorizontal="@dimen/horizontal_margin_between_task_elements"
+            app:fontVariationSettings="'wght' 600"
+            tools:text="3/10"
+            android:textColor="@color/wood_smoke"
+            android:textSize="@dimen/task_info_card_text_size" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/task_timer_linear_layout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/timer_progress_background"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:layout_marginTop="@dimen/test_task_card_vertical_margin"
+        android:padding="@dimen/task_info_card_padding"
+        app:layout_constraintTop_toBottomOf="@id/submit_answer_button"
+        app:layout_constraintEnd_toEndOf="parent">>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/horizontal_margin_between_task_elements"
+            android:text="⏱️ "
+            android:textSize="@dimen/task_info_card_text_size" />
+
+        <TextView
+            android:id="@+id/timer_text_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/yanone_caffesatz"
+            app:fontVariationSettings="'wght' 600"
+            android:layout_marginHorizontal="@dimen/horizontal_margin_between_task_elements"
+            tools:text="0:13"
+            android:textColor="@color/green_black"
+            android:textSize="@dimen/task_info_card_text_size" />
+    </LinearLayout>
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/test_linear_progress_indicator"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/small_vertical_margin_between_views"
+        android:max="10"
+        android:progress="3"
+        app:indicatorColor="@color/rust_orange"
+        app:trackColor="@color/oslo_gray"
+        app:trackCornerRadius="@dimen/test_progress_indicator_corner_radius"
+        app:trackThickness="@dimen/test_progress_indicator_thickness"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/progress_counter_linear_layout"/>
+
+    <!-- КНОПКА ОТВЕТИТЬ -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/submit_answer_button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/plum"
+        android:layout_marginTop="@dimen/test_task_card_vertical_margin"
+        android:fontFamily="@font/yanone_caffesatz"
+        app:fontVariationSettings="'wght' 700"
+        android:text="@string/submit_button_text"
+        android:textColor="@color/titanium_white"
+        android:textSize="@dimen/submit_button_text_size"
+        app:layout_constraintTop_toBottomOf="@id/test_task_card_constraint_layout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
