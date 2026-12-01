@@ -42,16 +42,19 @@
                     android:id="@+id/math_test_results_history_card_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    app:fontFamily="@font/yanone_caffesatz"
+                    app:fontVariationSettings="'wght' 600"
                     android:text="@string/math_test_result_history_card_title_text"
                     android:layout_marginBottom="@dimen/math_test_category_details_card_title_margin_bottom"
                     android:textColor="@color/oslo_gray"
-                    android:textSize="@dimen/math_test_category_details_card_title_text_size"
-                    android:textStyle="bold" />
+                    android:textSize="@dimen/math_test_category_details_card_title_text_size" />
 
                 <TextView
                     android:id="@+id/no_last_tests_results_error_message_text_view"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    app:fontFamily="@font/yanone_caffesatz"
+                    app:fontVariationSettings="'wght' 400"
                     android:text="@string/last_test_results_load_error_message_text"
                     android:textColor="@color/wood_smoke"
                     android:textSize="@dimen/math_test_category_details_card_item_text_size"
@@ -83,6 +86,8 @@
                         android:id="@+id/assessment_title_first_text_view"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        app:fontFamily="@font/yanone_caffesatz"
+                        app:fontVariationSettings="'wght' 400"
                         android:text="@string/assessment_item_text"
                         android:textColor="@color/wood_smoke"
                         android:textSize="@dimen/math_test_category_details_card_item_text_size"
@@ -93,6 +98,8 @@
                         android:id="@+id/assessment_first_text_view"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        app:fontFamily="@font/yanone_caffesatz"
+                        app:fontVariationSettings="'wght' 400"
                         tools:text="4 (9/10)"
                         android:textColor="@color/wood_smoke"
                         android:textSize="@dimen/math_test_category_details_card_item_text_size"
@@ -108,6 +115,8 @@
                         android:id="@+id/time_title_first_text_view"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        app:fontFamily="@font/yanone_caffesatz"
+                        app:fontVariationSettings="'wght' 400"
                         android:text="@string/time_item_text"
                         android:textColor="@color/wood_smoke"
                         android:textSize="@dimen/math_test_category_details_card_item_text_size"
@@ -119,6 +128,8 @@
                         android:id="@+id/time_first_text_view"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        app:fontFamily="@font/yanone_caffesatz"
+                        app:fontVariationSettings="'wght' 400"
                         tools:text="2:35"
                         android:textColor="@color/wood_smoke"
                         android:textSize="@dimen/math_test_category_details_card_item_text_size"
@@ -153,6 +164,8 @@
                             android:id="@+id/assessment_title_second_text_view"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400"
                             android:text="@string/assessment_item_text"
                             android:textColor="@color/wood_smoke"
                             android:textSize="@dimen/math_test_category_details_card_item_text_size"
@@ -163,6 +176,8 @@
                             android:id="@+id/assessment_second_text_view"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400"
                             tools:text="3 (8/10)"
                             android:textColor="@color/wood_smoke"
                             android:textSize="@dimen/math_test_category_details_card_item_text_size"
@@ -178,6 +193,8 @@
                             android:id="@+id/time_title_second_text_view"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400"
                             android:layout_marginStart="42dp"
                             android:layout_marginEnd="@dimen/math_test_category_details_card_inner_horizontal_margin"
                             android:text="@string/time_item_text"
@@ -189,6 +206,8 @@
                             android:id="@+id/time_second_text_view"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400"
                             tools:text="2:03"
                             android:textColor="@color/wood_smoke"
                             android:textSize="@dimen/math_test_category_details_card_item_text_size"
@@ -222,6 +241,8 @@
                             android:id="@+id/assessment_title_third_text_view"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400"
                             android:text="@string/assessment_item_text"
                             android:textColor="@color/wood_smoke"
                             android:textSize="@dimen/math_test_category_details_card_item_text_size"
@@ -232,6 +253,8 @@
                             android:id="@+id/assessment_third_text_view"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400"
                             tools:text="5 (10/10)"
                             android:textColor="@color/wood_smoke"
                             android:textSize="@dimen/math_test_category_details_card_item_text_size"
@@ -247,6 +270,8 @@
                             android:id="@+id/time_title_third_text_view"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400"
                             android:text="@string/time_item_text"
                             android:textColor="@color/wood_smoke"
                             android:textSize="@dimen/math_test_category_details_card_item_text_size"
@@ -258,6 +283,8 @@
                             android:id="@+id/time_third_text_view"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400"
                             tools:text="3:21"
                             android:textColor="@color/wood_smoke"
                             android:textSize="@dimen/math_test_category_details_card_item_text_size"
@@ -300,6 +327,8 @@
                     android:id="@+id/settings_title_text_view"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    app:fontFamily="@font/yanone_caffesatz"
+                    app:fontVariationSettings="'wght' 600"
                     android:text="@string/settings_text"
                     android:layout_marginBottom="@dimen/math_test_category_details_card_title_margin_bottom"
                     android:textColor="@color/oslo_gray"
@@ -310,6 +339,8 @@
                     android:id="@+id/settings_error_message_text_view"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    app:fontFamily="@font/yanone_caffesatz"
+                    app:fontVariationSettings="'wght' 400"
                     android:text="@string/last_test_results_load_error_message_text"
                     android:textColor="@color/wood_smoke"
                     android:textSize="@dimen/math_test_category_details_card_item_text_size"
@@ -334,19 +365,21 @@
                         android:id="@+id/task_count_item_text_view"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        app:fontFamily="@font/yanone_caffesatz"
+                        app:fontVariationSettings="'wght' 400"
                         android:text="@string/test_tasks_count_settings_text"
                         android:textColor="@color/wood_smoke"
-                        android:textSize="@dimen/math_test_category_details_card_item_text_size"
-                        android:textStyle="bold" />
+                        android:textSize="@dimen/math_test_category_details_card_item_text_size" />
 
                     <TextView
                         android:id="@+id/task_count_value_text_view"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        tools:text="20"
+                        app:fontFamily="@font/yanone_caffesatz"
+                        app:fontVariationSettings="'wght' 400"
+                        tools:text=" 20"
                         android:textColor="@color/wood_smoke"
-                        android:textSize="@dimen/math_test_category_details_card_item_text_size"
-                        android:textStyle="bold"/>
+                        android:textSize="@dimen/math_test_category_details_card_item_text_size"/>
 
                 </LinearLayout>
 
@@ -368,16 +401,19 @@
                         android:id="@+id/task_time_item_text_view"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        app:fontFamily="@font/yanone_caffesatz"
+                        app:fontVariationSettings="'wght' 400"
                         android:text="@string/test_tasks_time_settings_text"
                         android:textColor="@color/wood_smoke"
-                        android:textSize="@dimen/math_test_category_details_card_item_text_size"
-                        android:textStyle="bold" />
+                        android:textSize="@dimen/math_test_category_details_card_item_text_size" />
 
                     <TextView
                         android:id="@+id/task_time_value_text_view"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        tools:text="0:10"
+                        app:fontFamily="@font/yanone_caffesatz"
+                        app:fontVariationSettings="'wght' 400"
+                        tools:text=" 0:10"
                         android:textColor="@color/wood_smoke"
                         android:textSize="@dimen/math_test_category_details_card_item_text_size"
                         android:textStyle="bold"/>
@@ -388,6 +424,7 @@
                     android:id="@+id/extra_field_linear_layout"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:visibility="gone"
                     android:layout_marginBottom="@dimen/card_items_bottom_margin">
 
                     <ImageView
@@ -402,6 +439,8 @@
                         android:id="@+id/task_extra_field_item_text_view"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        app:fontFamily="@font/yanone_caffesatz"
+                        app:fontVariationSettings="'wght' 400"
                         tools:text="@string/primitive_test_extra_settings_sum_under"
                         android:textColor="@color/wood_smoke"
                         android:textSize="@dimen/math_test_category_details_card_item_text_size"
@@ -427,10 +466,11 @@
                         android:id="@+id/task_complexity_item_text_view"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        app:fontFamily="@font/yanone_caffesatz"
+                        app:fontVariationSettings="'wght' 600"
                         tools:text="@string/light_complexity_task_settings_text"
                         android:textColor="@color/emerald_green"
-                        android:textSize="@dimen/math_test_category_details_card_item_text_size"
-                        android:textStyle="bold" />
+                        android:textSize="@dimen/math_test_category_details_card_item_text_size" />
 
                 </LinearLayout>
 
@@ -442,11 +482,12 @@
             android:id="@+id/new_test_button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            app:fontFamily="@font/yanone_caffesatz"
+            app:fontVariationSettings="'wght' 600"
             android:paddingVertical="@dimen/new_test_button_vertical_padding"
             android:text="@string/new_test_button_text"
             android:textColor="@color/white"
             android:textSize="@dimen/button_text_size"
-            android:textStyle="bold"
             app:backgroundTint="@color/rust_orange" />
 
     </LinearLayout>
