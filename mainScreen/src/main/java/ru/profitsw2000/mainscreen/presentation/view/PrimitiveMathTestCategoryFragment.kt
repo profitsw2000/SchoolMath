@@ -1,6 +1,7 @@
 package ru.profitsw2000.mainscreen.presentation.view
 
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -58,9 +59,24 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
     }
 
     private fun initViews() = with(binding) {
+        initIcons()
         newTestButton.setOnClickListener {
 
         }
+    }
+
+    private fun initIcons() = with(binding) {
+        val imageId = when(mainViewModel.selectedPrimitiveMathOperationTypeCode) {
+            ADDITION_CATEGORY_CODE -> R.drawable.add_icon
+            SUBTRACTION_CATEGORY_CODE -> R.drawable.subtraction_icon
+            MULTIPLICATION_CATEGORY_CODE -> R.drawable.multiplication_icon
+            DIVISION_CATEGORY_CODE -> R.drawable.division_icon
+            else -> R.drawable.add_icon
+        }
+
+        mathTestResultFirstRawImageView.setImageResource(imageId)
+        mathTestResultSecondRawImageView.setImageResource(imageId)
+        mathTestResultThirdRawImageView.setImageResource(imageId)
     }
 
     private fun observeFlows() {
@@ -117,19 +133,22 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
     private fun setHistoryLayouts(
         primitiveTestResultModelList: List<PrimitiveTestResultModel>
     ) = with(binding) {
+        testResultsGroup.visibility = View.VISIBLE
+        noLastTestsResultsErrorMessageTextView.visibility = View.GONE
+
         primitiveTestResultModelList.forEachIndexed { index, model ->
             when(index) {
-                1 -> setHistoryView(
+                0 -> setHistoryView(
                     mathTestResultFirstLinearLayout,
                     assessmentFirstTextView,
                     model
                 )
-                2 -> setHistoryView(
+                1 -> setHistoryView(
                     mathTestResultSecondLinearLayout,
                     assessmentSecondTextView,
                     model
                 )
-                3 -> setHistoryView(
+                2 -> setHistoryView(
                     mathTestResultThirdLinearLayout,
                     assessmentThirdTextView,
                     model
@@ -152,18 +171,23 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
     private fun setSettingsViews(
         primitiveTestSettingsCardModel: PrimitiveTestSettingsCardModel
     ) = with(binding) {
-        taskCountValueTextView.text = primitiveTestSettingsCardModel.testTaskNumber.toString()
-        taskTimeValueTextView.text = primitiveTestSettingsCardModel.testTaskTime
+        settingsGroup.visibility = View.VISIBLE
+        settingsErrorMessageTextView.visibility = View.GONE
+        taskCountValueTextView.text = " ${primitiveTestSettingsCardModel.testTaskNumber}"
+        taskTimeValueTextView.text = " ${primitiveTestSettingsCardModel.testTaskTime}"
         taskComplexityItemTextView.text =
             getTaskComplexityString(primitiveTestSettingsCardModel.complexityLevelCode)
         if (primitiveTestSettingsCardModel.extraFieldNumber == null)
             taskExtraFieldItemTextView.visibility = View.GONE
-        else
+        else {
+            extraFieldLinearLayout.visibility = View.VISIBLE
             taskExtraFieldItemTextView.text =
                 getExtraFieldSettingsString(
                     mainViewModel.selectedPrimitiveMathOperationTypeCode,
                     primitiveTestSettingsCardModel.extraFieldNumber
                 )
+        }
+
     }
 
     private fun getTaskComplexityString(taskComplexityCode: Int): String {
@@ -187,5 +211,10 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
             DIVISION_CATEGORY_CODE -> ""
             else -> ""
         }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }
