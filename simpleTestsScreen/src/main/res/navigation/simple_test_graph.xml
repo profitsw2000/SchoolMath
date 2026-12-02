@@ -9,6 +9,10 @@
         android:name="ru.profitsw2000.simpletestsscreen.presentation.view.SimpleTestFragment"
         android:label="Тест">
 
+        <argument
+            android:name="categoryId"
+            app:argType="integer"/>
+
     </fragment>
 
 </navigation>

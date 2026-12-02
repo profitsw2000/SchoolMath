@@ -11,7 +11,11 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import ru.profitsw2000.core.utils.ADDITION_CATEGORY_CODE
+import ru.profitsw2000.core.utils.DIVISION_CATEGORY_CODE
+import ru.profitsw2000.core.utils.MULTIPLICATION_CATEGORY_CODE
 import ru.profitsw2000.core.utils.PrimitiveMathOperationType
+import ru.profitsw2000.core.utils.SUBTRACTION_CATEGORY_CODE
 import ru.profitsw2000.navigator.Navigator
 import ru.profitsw2000.simpletestsscreen.R
 import ru.profitsw2000.simpletestsscreen.data.domain.model.PrimitiveTestUiStateModel
@@ -40,7 +44,13 @@ class SimpleTestFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        //simpleTestViewModel.startTest()
+
+        val categoryId = requireArguments().getInt("categoryId")
+        simpleTestViewModel.startTest(
+            getOperationTypeFromCategoryId(
+                categoryId
+            )
+        )
         initViews()
         observeFlows()
     }
@@ -134,6 +144,16 @@ class SimpleTestFragment : Fragment() {
                     answer
                 )
             }
+        }
+    }
+
+    private fun getOperationTypeFromCategoryId(categoryId: Int): PrimitiveMathOperationType {
+        return when(categoryId) {
+            ADDITION_CATEGORY_CODE -> PrimitiveMathOperationType.ADDITION
+            SUBTRACTION_CATEGORY_CODE -> PrimitiveMathOperationType.SUBTRACTION
+            MULTIPLICATION_CATEGORY_CODE -> PrimitiveMathOperationType.MULTIPLICATION
+            DIVISION_CATEGORY_CODE -> PrimitiveMathOperationType.DIVISION
+            else -> PrimitiveMathOperationType.ADDITION
         }
     }
 
