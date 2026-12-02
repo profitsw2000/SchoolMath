@@ -12,6 +12,7 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.lifecycle)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.constraintlayout)
     implementation(libs.material)
     implementation(libs.kotlinx.serialization)
     implementation(libs.datastore.preferences)

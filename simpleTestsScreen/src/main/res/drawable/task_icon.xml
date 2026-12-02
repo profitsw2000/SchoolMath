@@ -1,44 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
-    android:height="24dp"
+    android:height="36dp"
     android:viewportWidth="24"
-    android:viewportHeight="24">
+    android:viewportHeight="36">
 
-    <!-- Первое слагаемое (короткая линия) -->
-    <path
-        android:pathData="M10,5H19"
-        android:strokeWidth="2.8"
-        android:strokeColor="#FF9800"
-        android:strokeLineCap="round" />
+    <!-- Поворачиваем всю композицию на 8 градусов относительно центра (12, 18) -->
+    <group
+        android:pivotX="12"
+        android:pivotY="18"
+        android:rotation="-8">
 
-    <!-- Знак плюс слева -->
-    <path
-        android:pathData="M5.5,8.5V12.5M3.5,10.5H7.5"
-        android:strokeWidth="2.2"
-        android:strokeColor="#99FF9800"
-        android:strokeLineCap="round" />
+        <!-- Стилизованная сетка # по центру -->
+        <path
+            android:strokeColor="@color/orange_peel"
+            android:strokeWidth="1.6"
+            android:strokeLineCap="round"
+            android:pathData="
+                M9.8,11 L9.8,26
+                M14.2,11 L14.2,26
+                M7,14.5 L17,14.5
+                M7,18.5 L17,18.5
+                M7,22.5 L17,22.5" />
 
-    <!-- Второе слагаемое -->
-    <path
-        android:pathData="M10,11H19"
-        android:strokeWidth="2.8"
-        android:strokeColor="#FF9800"
-        android:strokeLineCap="round" />
+        <!-- Контур листа со скругленными углами и срезом под загиб справа сверху -->
+        <path
+            android:strokeColor="@color/orange_peel"
+            android:strokeWidth="2"
+            android:strokeLineJoin="round"
+            android:pathData="
+                M6.5,4
+                L14,4
+                L20,10
+                L20,29.5
+                A2.5,2.5 0 0,1 17.5,32
+                L6.5,32
+                A2.5,2.5 0 0,1 4,29.5
+                L4,6.5
+                A2.5,2.5 0 0,1 6.5,4 Z" />
 
-    <!-- Черта равно (итог) -->
-    <path
-        android:pathData="M4,15.5H20"
-        android:strokeWidth="2.2"
-        android:strokeColor="#66FF9800"
-        android:strokeLineCap="round" />
+        <!-- Линия самого загнутого уголка -->
+        <path
+            android:strokeColor="@color/orange_peel"
+            android:strokeWidth="1.8"
+            android:strokeLineJoin="round"
+            android:pathData="M14,4 L14,8.5 A1.5,1.5 0 0,0 15.5,10 L20,10" />
 
-    <!-- Ответ под чертой -->
-    <path
-        android:pathData="M8,19.5H19"
-        android:strokeWidth="3"
-        android:strokeColor="#FF9800"
-        android:strokeLineCap="round" />
+    </group>
 
 </vector>
 
