@@ -5,15 +5,140 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.launch
+import org.koin.android.ext.android.inject
+import org.koin.androidx.viewmodel.ext.android.viewModel
+import ru.profitsw2000.core.utils.PrimitiveMathOperationType
+import ru.profitsw2000.navigator.Navigator
 import ru.profitsw2000.simpletestsscreen.R
+import ru.profitsw2000.simpletestsscreen.data.domain.model.PrimitiveTestUiStateModel
+import ru.profitsw2000.simpletestsscreen.databinding.FragmentSimpleTestBinding
+import ru.profitsw2000.simpletestsscreen.presentation.viewmodel.SimpleTestViewModel
 
 class SimpleTestFragment : Fragment() {
+
+    private var _binding: FragmentSimpleTestBinding? = null
+    private val binding
+        get() = _binding!!
+    private val simpleTestViewModel: SimpleTestViewModel by viewModel()
+    private val navigator: Navigator by inject()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_simple_test, container, false)
+        _binding =
+            FragmentSimpleTestBinding.bind(
+                inflater.inflate(R.layout.fragment_simple_test, container, false)
+            )
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        //simpleTestViewModel.startTest()
+        initViews()
+        observeFlows()
+    }
+
+    private fun initViews() {
+        initButton()
+    }
+
+    private fun observeFlows() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                simpleTestViewModel.primitiveTestUiStateFlow.collect { testUiStateModel ->
+                    renderUiStateData(testUiStateModel)
+                }
+            }
+        }
+    }
+
+    private fun renderUiStateData(state: PrimitiveTestUiStateModel) {
+        populateViews(state)
+        checkTestCompletion(state)
+    }
+
+    private fun checkTestCompletion(state: PrimitiveTestUiStateModel) {
+        //if (state.testIsCompleted) navigator.navigateUp()
+    }
+
+    private fun populateViews(state: PrimitiveTestUiStateModel) {
+        populateTaskNumber(state)
+        populateTaskTime(state)
+        populateTaskContent(state)
+    }
+
+    private fun populateTaskNumber(state: PrimitiveTestUiStateModel) {
+        populateTaskNumberText(state.taskNumber, state.totalTaskNumber)
+        populateTaskNumberProgressIndicator(state.taskNumber, state.totalTaskNumber)
+    }
+
+    private fun populateTaskNumberText(taskNumber: Int, totalTaskNumber: Int) = with(binding) {
+        taskCounterTextView.text = resources.getString(R.string.test_task_counter_text, taskNumber, totalTaskNumber)
+    }
+
+    private fun populateTaskNumberProgressIndicator(taskNumber: Int, totalTaskNumber: Int) = with(binding) {
+        testNumberLinearProgressIndicator.progress = taskNumber
+        testNumberLinearProgressIndicator.max = totalTaskNumber
+    }
+
+    private fun populateTaskTime(state: PrimitiveTestUiStateModel) {
+        populateTaskTimeText(state.taskTime, state.totalTaskTime)
+        populateTaskTimeProgressIndicator(state.taskTime, state.totalTaskTime)
+    }
+
+    private fun populateTaskTimeText(taskTime: Int, totalTaskTime: Int) = with(binding) {
+        taskTimerTextView.text = resources.getString(
+            R.string.test_task_time_text,
+            taskTime/60,
+            taskTime%60,
+            totalTaskTime/60,
+            totalTaskTime%60
+        )
+    }
+
+    private fun populateTaskTimeProgressIndicator(taskTime: Int, totalTaskTime: Int) = with(binding) {
+        taskTimeLinearProgressIndicator.max = totalTaskTime
+        taskTimeLinearProgressIndicator.progress = taskTime
+    }
+
+    private fun populateTaskContent(state: PrimitiveTestUiStateModel) = with(binding) {
+        firstOperandTextView.text = state.firstOperand.toString()
+        secondOperatorTextView.text = state.secondOperand.toString()
+        primitiveMathOperationSignTextView.text = getOperationSign(state.primitiveMathOperationType)
+    }
+
+    private fun getOperationSign(primitiveMathOperationType: PrimitiveMathOperationType): String {
+        return when(primitiveMathOperationType) {
+            PrimitiveMathOperationType.ADDITION -> "+"
+            PrimitiveMathOperationType.SUBTRACTION -> "-"
+            PrimitiveMathOperationType.MULTIPLICATION -> "x"
+            PrimitiveMathOperationType.DIVISION -> ":"
+        }
+    }
+
+    private fun initButton() = with(binding) {
+        val answer = taskAnswerEditText.text.toString().toInt() ?: -1
+
+        submitAnswerButton.setOnClickListener {
+            if (answer < 0) {
+                taskAnswerEditText.background = resources.getDrawable(R.drawable.answer_input_error_background)
+            } else {
+                simpleTestViewModel.appendAnswerResult(
+                    answer
+                )
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        _binding = null
     }
 }
