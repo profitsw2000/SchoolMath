@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">SchoolMath</string>
+    <string name="settings_text">Настройки</string>
+    <string name="addition_category_title">Сложение</string>
+    <string name="subtraction_category_title">Вычитание</string>
+    <string name="multiplication_category_title">Умножение</string>
+    <string name="division_category_title">Деление</string>
+</resources>
