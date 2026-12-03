@@ -200,9 +200,9 @@ class SimpleTestFragment : Fragment() {
     }
 
     private fun initButton() = with(binding) {
-        val answer = taskAnswerEditText.text.toString().toInt() ?: -1
 
         submitAnswerButton.setOnClickListener {
+            val answer = taskAnswerEditText.text.toString().toInt() ?: -1
             if (answer < 0) {
                 taskAnswerEditText.background = resources.getDrawable(R.drawable.answer_input_error_background)
             } else {
