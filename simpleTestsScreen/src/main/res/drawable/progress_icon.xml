@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Левый столбец (низкий) -->
+    <path
+        android:pathData="M5,19L5,14"
+        android:strokeWidth="3.5"
+        android:strokeColor="#66FF9800"
+        android:strokeLineCap="round" />
+
+    <!-- Средний столбец -->
+    <path
+        android:pathData="M12,19L12,9"
+        android:strokeWidth="3.5"
+        android:strokeColor="#99FF9800"
+        android:strokeLineCap="round" />
+
+    <!-- Правый столбец (высокий, активный) -->
+    <path
+        android:pathData="M19,19L19,5"
+        android:strokeWidth="3.5"
+        android:strokeColor="#FF9800"
+        android:strokeLineCap="round" />
+
+</vector>
+

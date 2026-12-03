@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="test_encouragement_top_margin">4dp</dimen>
+    <dimen name="test_encouragement_text_size">18sp</dimen>
+    <dimen name="test_task_card_elevation">4dp</dimen>
+    <dimen name="test_task_card_vertical_margin">18dp</dimen>
+    <dimen name="test_task_card_padding">8dp</dimen>
+    <dimen name="horizontal_margin_between_task_elements">18dp</dimen>
+    <dimen name="test_category_title_size">26sp</dimen>
+    <dimen name="submit_button_text_size">24sp</dimen>
+    <dimen name="task_info_card_padding">8dp</dimen>
+    <dimen name="task_info_card_text_size">24sp</dimen>
+    <dimen name="small_vertical_margin_between_views">8dp</dimen>
+    <dimen name="test_progress_indicator_corner_radius">4dp</dimen>
+    <dimen name="test_progress_indicator_thickness">8dp</dimen>
+    <dimen name="test_task_card_text_size">48sp</dimen>
+</resources>

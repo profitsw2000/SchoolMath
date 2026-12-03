@@ -35,116 +35,115 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:visibility="visible"
-                    app:constraint_referenced_ids="math_test_result_first_linear_layout, math_test_result_second_linear_layout, math_test_result_third_linear_layout"
-                    />
+                    app:constraint_referenced_ids="math_test_result_first_linear_layout, math_test_result_second_linear_layout, math_test_result_third_linear_layout" />
 
                 <TextView
                     android:id="@+id/math_test_results_history_card_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:fontFamily="@font/yanone_caffesatz"
-                    app:fontVariationSettings="'wght' 600"
-                    android:text="@string/math_test_result_history_card_title_text"
                     android:layout_marginBottom="@dimen/math_test_category_details_card_title_margin_bottom"
+                    android:text="@string/math_test_result_history_card_title_text"
                     android:textColor="@color/oslo_gray"
-                    android:textSize="@dimen/math_test_category_details_card_title_text_size" />
+                    android:textSize="@dimen/math_test_category_details_card_title_text_size"
+                    app:fontFamily="@font/yanone_caffesatz"
+                    app:fontVariationSettings="'wght' 600" />
 
                 <TextView
                     android:id="@+id/no_last_tests_results_error_message_text_view"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:fontFamily="@font/yanone_caffesatz"
-                    app:fontVariationSettings="'wght' 400"
+                    android:layout_marginEnd="@dimen/math_test_category_details_card_inner_horizontal_margin"
                     android:text="@string/last_test_results_load_error_message_text"
                     android:textColor="@color/wood_smoke"
                     android:textSize="@dimen/math_test_category_details_card_item_text_size"
-                    android:layout_marginEnd="@dimen/math_test_category_details_card_inner_horizontal_margin"
-                    android:visibility="gone"/>
-
-            <LinearLayout
-                android:id="@+id/math_test_result_first_linear_layout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/card_items_bottom_margin"
-                android:visibility="gone"
-                android:orientation="vertical">
+                    android:visibility="gone"
+                    app:fontFamily="@font/yanone_caffesatz"
+                    app:fontVariationSettings="'wght' 400" />
 
                 <LinearLayout
+                    android:id="@+id/math_test_result_first_linear_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:layout_marginBottom="@dimen/card_items_bottom_margin"
+                    android:orientation="vertical"
+                    android:visibility="gone">
 
-                    <ImageView
-                        android:id="@+id/math_test_result_first_raw_image_view"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:contentDescription="@string/test_results_item_content_description"
-                        android:src="@drawable/subtraction_icon"
-                        android:layout_marginEnd="@dimen/math_test_category_details_card_inner_horizontal_margin"/>
+                        android:orientation="horizontal">
 
-                    <TextView
-                        android:id="@+id/assessment_title_first_text_view"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:fontFamily="@font/yanone_caffesatz"
-                        app:fontVariationSettings="'wght' 400"
-                        android:text="@string/assessment_item_text"
-                        android:textColor="@color/wood_smoke"
-                        android:textSize="@dimen/math_test_category_details_card_item_text_size"
-                        android:layout_marginEnd="@dimen/math_test_category_details_card_inner_horizontal_margin"
-                        android:textStyle="bold" />
+                        <ImageView
+                            android:id="@+id/math_test_result_first_raw_image_view"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/math_test_category_details_card_inner_horizontal_margin"
+                            android:contentDescription="@string/test_results_item_content_description"
+                            android:src="@drawable/subtraction_icon" />
 
-                    <TextView
-                        android:id="@+id/assessment_first_text_view"
-                        android:layout_width="wrap_content"
+                        <TextView
+                            android:id="@+id/assessment_title_first_text_view"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/math_test_category_details_card_inner_horizontal_margin"
+                            android:text="@string/assessment_item_text"
+                            android:textColor="@color/wood_smoke"
+                            android:textSize="@dimen/math_test_category_details_card_item_text_size"
+                            android:textStyle="bold"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400" />
+
+                        <TextView
+                            android:id="@+id/assessment_first_text_view"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/wood_smoke"
+                            android:textSize="@dimen/math_test_category_details_card_item_text_size"
+                            android:textStyle="bold"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400"
+                            tools:text="4 (9/10)" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        app:fontFamily="@font/yanone_caffesatz"
-                        app:fontVariationSettings="'wght' 400"
-                        tools:text="4 (9/10)"
-                        android:textColor="@color/wood_smoke"
-                        android:textSize="@dimen/math_test_category_details_card_item_text_size"
-                        android:textStyle="bold" />
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/time_title_first_text_view"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="42dp"
+                            android:layout_marginEnd="@dimen/math_test_category_details_card_inner_horizontal_margin"
+                            android:text="@string/time_item_text"
+                            android:textColor="@color/wood_smoke"
+                            android:textSize="@dimen/math_test_category_details_card_item_text_size"
+                            android:textStyle="bold"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400" />
+
+                        <TextView
+                            android:id="@+id/time_first_text_view"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/wood_smoke"
+                            android:textSize="@dimen/math_test_category_details_card_item_text_size"
+                            android:textStyle="bold"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400"
+                            tools:text="2:35" />
+                    </LinearLayout>
+
                 </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/time_title_first_text_view"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:fontFamily="@font/yanone_caffesatz"
-                        app:fontVariationSettings="'wght' 400"
-                        android:text="@string/time_item_text"
-                        android:textColor="@color/wood_smoke"
-                        android:textSize="@dimen/math_test_category_details_card_item_text_size"
-                        android:layout_marginStart="42dp"
-                        android:layout_marginEnd="@dimen/math_test_category_details_card_inner_horizontal_margin"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/time_first_text_view"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:fontFamily="@font/yanone_caffesatz"
-                        app:fontVariationSettings="'wght' 400"
-                        tools:text="2:35"
-                        android:textColor="@color/wood_smoke"
-                        android:textSize="@dimen/math_test_category_details_card_item_text_size"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-            </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/math_test_result_second_linear_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="@dimen/card_items_bottom_margin"
-                    android:visibility="gone"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:visibility="gone">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -156,32 +155,32 @@
                             android:id="@+id/math_test_result_second_raw_image_view"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:contentDescription="@string/test_results_item_content_description"
                             android:layout_marginEnd="@dimen/math_test_category_details_card_inner_horizontal_margin"
+                            android:contentDescription="@string/test_results_item_content_description"
                             android:src="@drawable/multiplication_icon" />
 
                         <TextView
                             android:id="@+id/assessment_title_second_text_view"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            app:fontFamily="@font/yanone_caffesatz"
-                            app:fontVariationSettings="'wght' 400"
+                            android:layout_marginEnd="@dimen/math_test_category_details_card_inner_horizontal_margin"
                             android:text="@string/assessment_item_text"
                             android:textColor="@color/wood_smoke"
                             android:textSize="@dimen/math_test_category_details_card_item_text_size"
-                            android:layout_marginEnd="@dimen/math_test_category_details_card_inner_horizontal_margin"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400" />
 
                         <TextView
                             android:id="@+id/assessment_second_text_view"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            app:fontFamily="@font/yanone_caffesatz"
-                            app:fontVariationSettings="'wght' 400"
-                            tools:text="3 (8/10)"
                             android:textColor="@color/wood_smoke"
                             android:textSize="@dimen/math_test_category_details_card_item_text_size"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400"
+                            tools:text="3 (8/10)" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -193,25 +192,25 @@
                             android:id="@+id/time_title_second_text_view"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            app:fontFamily="@font/yanone_caffesatz"
-                            app:fontVariationSettings="'wght' 400"
                             android:layout_marginStart="42dp"
                             android:layout_marginEnd="@dimen/math_test_category_details_card_inner_horizontal_margin"
                             android:text="@string/time_item_text"
                             android:textColor="@color/wood_smoke"
                             android:textSize="@dimen/math_test_category_details_card_item_text_size"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400" />
 
                         <TextView
                             android:id="@+id/time_second_text_view"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            app:fontFamily="@font/yanone_caffesatz"
-                            app:fontVariationSettings="'wght' 400"
-                            tools:text="2:03"
                             android:textColor="@color/wood_smoke"
                             android:textSize="@dimen/math_test_category_details_card_item_text_size"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400"
+                            tools:text="2:03" />
                     </LinearLayout>
 
                 </LinearLayout>
@@ -221,8 +220,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="@dimen/card_items_bottom_margin"
-                    android:visibility="gone"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:visibility="gone">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -233,32 +232,32 @@
                             android:id="@+id/math_test_result_third_raw_image_view"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/math_test_category_details_card_inner_horizontal_margin"
                             android:contentDescription="@string/test_results_item_content_description"
-                            android:src="@drawable/division_icon"
-                            android:layout_marginEnd="@dimen/math_test_category_details_card_inner_horizontal_margin"/>
+                            android:src="@drawable/division_icon" />
 
                         <TextView
                             android:id="@+id/assessment_title_third_text_view"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            app:fontFamily="@font/yanone_caffesatz"
-                            app:fontVariationSettings="'wght' 400"
+                            android:layout_marginEnd="@dimen/math_test_category_details_card_inner_horizontal_margin"
                             android:text="@string/assessment_item_text"
                             android:textColor="@color/wood_smoke"
                             android:textSize="@dimen/math_test_category_details_card_item_text_size"
-                            android:layout_marginEnd="@dimen/math_test_category_details_card_inner_horizontal_margin"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400" />
 
                         <TextView
                             android:id="@+id/assessment_third_text_view"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            app:fontFamily="@font/yanone_caffesatz"
-                            app:fontVariationSettings="'wght' 400"
-                            tools:text="5 (10/10)"
                             android:textColor="@color/wood_smoke"
                             android:textSize="@dimen/math_test_category_details_card_item_text_size"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400"
+                            tools:text="5 (10/10)" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -270,25 +269,25 @@
                             android:id="@+id/time_title_third_text_view"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            app:fontFamily="@font/yanone_caffesatz"
-                            app:fontVariationSettings="'wght' 400"
+                            android:layout_marginStart="42dp"
+                            android:layout_marginEnd="@dimen/math_test_category_details_card_inner_horizontal_margin"
                             android:text="@string/time_item_text"
                             android:textColor="@color/wood_smoke"
                             android:textSize="@dimen/math_test_category_details_card_item_text_size"
-                            android:layout_marginStart="42dp"
-                            android:layout_marginEnd="@dimen/math_test_category_details_card_inner_horizontal_margin"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400" />
 
                         <TextView
                             android:id="@+id/time_third_text_view"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            app:fontFamily="@font/yanone_caffesatz"
-                            app:fontVariationSettings="'wght' 400"
-                            tools:text="3:21"
                             android:textColor="@color/wood_smoke"
                             android:textSize="@dimen/math_test_category_details_card_item_text_size"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            app:fontFamily="@font/yanone_caffesatz"
+                            app:fontVariationSettings="'wght' 400"
+                            tools:text="3:21" />
                     </LinearLayout>
 
                 </LinearLayout>

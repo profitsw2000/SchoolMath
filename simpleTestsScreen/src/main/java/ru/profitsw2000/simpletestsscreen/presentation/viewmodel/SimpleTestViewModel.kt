@@ -58,12 +58,14 @@ class SimpleTestViewModel(
     private var testJob: Job? = null
 
     fun startTest(primitiveMathOperationType: PrimitiveMathOperationType) {
-        testJob?.cancel()
+        if (primitiveTestUiStateFlow.value.testIsCompleted) {
+            testJob?.cancel()
 
-        viewModelScope.launch {
-            setInitialState(primitiveMathOperationType)
-            updateTask(primitiveTestUiStateFlow.value.testComplexity)
-            runTimerLoop()
+            viewModelScope.launch {
+                setInitialState(primitiveMathOperationType)
+                updateTask(primitiveTestUiStateFlow.value.testComplexity)
+                runTimerLoop()
+            }
         }
     }
 

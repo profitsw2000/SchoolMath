@@ -1,6 +1,7 @@
 package ru.profitsw2000.mainscreen.presentation.view
 
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -60,7 +61,7 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
     private fun initViews() = with(binding) {
         initIcons()
         newTestButton.setOnClickListener {
-
+            navigator.navigateToSimpleTestScreen(mainViewModel.selectedPrimitiveMathOperationTypeCode)
         }
     }
 
@@ -172,18 +173,21 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
     ) = with(binding) {
         settingsGroup.visibility = View.VISIBLE
         settingsErrorMessageTextView.visibility = View.GONE
-        taskCountValueTextView.text = primitiveTestSettingsCardModel.testTaskNumber.toString()
-        taskTimeValueTextView.text = primitiveTestSettingsCardModel.testTaskTime
+        taskCountValueTextView.text = " ${primitiveTestSettingsCardModel.testTaskNumber}"
+        taskTimeValueTextView.text = " ${primitiveTestSettingsCardModel.testTaskTime}"
         taskComplexityItemTextView.text =
             getTaskComplexityString(primitiveTestSettingsCardModel.complexityLevelCode)
         if (primitiveTestSettingsCardModel.extraFieldNumber == null)
             taskExtraFieldItemTextView.visibility = View.GONE
-        else
+        else {
+            extraFieldLinearLayout.visibility = View.VISIBLE
             taskExtraFieldItemTextView.text =
                 getExtraFieldSettingsString(
                     mainViewModel.selectedPrimitiveMathOperationTypeCode,
                     primitiveTestSettingsCardModel.extraFieldNumber
                 )
+        }
+
     }
 
     private fun getTaskComplexityString(taskComplexityCode: Int): String {
