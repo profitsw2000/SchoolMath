@@ -7,6 +7,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.ui.setupActionBarWithNavController
 import org.koin.android.ext.android.inject
 import ru.profitsw2000.schoolmath.R
 import ru.profitsw2000.schoolmath.navigation.AppNavigator
@@ -23,6 +24,7 @@ class MainActivity : AppCompatActivity() {
             .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         navController = navHostFragment.navController
 
+        setupActionBarWithNavController(navController)
         appNavigator.bind(navController)
     }
 

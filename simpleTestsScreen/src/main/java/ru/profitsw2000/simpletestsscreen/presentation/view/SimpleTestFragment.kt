@@ -3,11 +3,17 @@ package ru.profitsw2000.simpletestsscreen.presentation.view
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.OnBackPressedCallback
+import androidx.core.view.MenuProvider
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -24,6 +30,7 @@ import ru.profitsw2000.simpletestsscreen.presentation.viewmodel.SimpleTestViewMo
 
 class SimpleTestFragment : Fragment() {
 
+    private lateinit var backCallback: OnBackPressedCallback
     private var _binding: FragmentSimpleTestBinding? = null
     private val binding
         get() = _binding!!
@@ -45,6 +52,7 @@ class SimpleTestFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        backPressSettings()
         val categoryId = requireArguments().getInt("categoryId")
         simpleTestViewModel.startTest(
             getOperationTypeFromCategoryId(
@@ -53,6 +61,64 @@ class SimpleTestFragment : Fragment() {
         )
         initViews()
         observeFlows()
+    }
+
+    private fun backPressSettings() {
+        systemBackPressSettings()
+        appBarArrowBackPressSettings()
+    }
+
+    private fun systemBackPressSettings() {
+        backCallback = object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                showTestInterruptionDialog()
+            }
+        }
+        requireActivity().onBackPressedDispatcher.addCallback(
+            viewLifecycleOwner,
+            backCallback
+        )
+    }
+
+    private fun appBarArrowBackPressSettings() {
+        requireActivity().addMenuProvider(object : MenuProvider{
+            override fun onCreateMenu(
+                menu: Menu,
+                menuInflater: MenuInflater
+            ) {
+                //Пусто, так как меню не меняем
+            }
+
+            override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+                return if (menuItem.itemId == android.R.id.home) {
+                    showTestInterruptionDialog()
+                    true
+                } else {
+                    false
+                }
+            }
+
+        }, viewLifecycleOwner, Lifecycle.State.RESUMED
+        )
+    }
+
+    private fun showTestInterruptionDialog() {
+        MaterialAlertDialogBuilder(requireActivity())
+            .setTitle(getString(R.string.primitive_test_interruption_dialog_title))
+            .setMessage(getString(R.string.primitive_test_interruption_dialog_message))
+            .setPositiveButton(getString(R.string.dialog_positive_button_text)) { _, _ ->
+                stopPrimitiveTestAndExit()
+            }
+            .setNegativeButton(getString(R.string.dialog_negative_button_text)) { dialog, _ ->
+                dialog.dismiss()
+            }
+            .create()
+            .show()
+    }
+
+    private fun stopPrimitiveTestAndExit() {
+        backCallback.isEnabled = false
+        navigator.navigateUp()
     }
 
     private fun initViews() {
