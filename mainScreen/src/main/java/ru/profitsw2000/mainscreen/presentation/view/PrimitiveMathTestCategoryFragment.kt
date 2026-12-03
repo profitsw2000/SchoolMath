@@ -61,7 +61,7 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
     private fun initViews() = with(binding) {
         initIcons()
         newTestButton.setOnClickListener {
-
+            navigator.navigateToSimpleTestScreen(mainViewModel.selectedPrimitiveMathOperationTypeCode)
         }
     }
 

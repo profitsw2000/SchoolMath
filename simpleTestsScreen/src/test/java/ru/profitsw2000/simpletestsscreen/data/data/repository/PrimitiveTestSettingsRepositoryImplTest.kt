@@ -21,7 +21,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import ru.profitsw2000.core.data.repository.PrimitiveTestSettingsRepositoryImpl
-import ru.profitsw2000.core.data.repository.settingsDataStore
 import ru.profitsw2000.core.model.PrimitiveTestSettingsModel
 import ru.profitsw2000.core.utils.ADDITION_TEST_UNDER_TWENTY_RESULT_HIGH_COMPLEXITY
 import java.io.File
