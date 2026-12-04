@@ -2,6 +2,7 @@ package ru.profitsw2000.simpletestsscreen.presentation.view
 
 import android.content.Context
 import android.os.Bundle
+import android.os.Looper
 import android.view.inputmethod.InputMethodManager
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -10,7 +11,9 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions.*
 import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.matcher.RootMatchers.isDialog
 import androidx.test.espresso.matcher.ViewMatchers.hasFocus
+import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -29,6 +32,7 @@ import org.junit.runner.RunWith
 import org.koin.core.context.GlobalContext.startKoin
 import org.koin.core.context.GlobalContext.stopKoin
 import org.koin.dsl.module
+import org.robolectric.Shadows
 import org.robolectric.Shadows.shadowOf
 import ru.profitsw2000.core.R
 import ru.profitsw2000.core.utils.ADDITION_CATEGORY_CODE
@@ -253,6 +257,33 @@ class SimpleTestFragmentTest {
             testIsCompleted = true,
             testSettingsIsLoaded = true
         )
+
+        verify(exactly = 1) { mockNavigator.navigateUp() }
+    }
+
+    @Test
+    fun `реакция на нажатие кнопки назад`() {
+        val args = Bundle().apply { putInt("categoryId", ADDITION_CATEGORY_CODE) }
+        val scenario = launchFragmentInContainer<SimpleTestFragment>(
+            fragmentArgs = args,
+            themeResId = R.style.Theme_SchoolMath
+        )
+        scenario.onFragment { fragment ->
+            fragment.requireActivity().onBackPressedDispatcher.onBackPressed()
+        }
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
+
+/*        pressBack()
+        shadowOf(Looper.getMainLooper()).idle()*/
+
+// Проверяем наличие диалога и нажимаем "Да"
+        onView(withText(ru.profitsw2000.simpletestsscreen.R.string.primitive_test_interruption_dialog_title))
+            .inRoot(isDialog())
+            .check(matches(isDisplayed()))
+
+        onView(withText(ru.profitsw2000.simpletestsscreen.R.string.dialog_positive_button_text))
+            .inRoot(isDialog())
+            .perform(click())
 
         verify(exactly = 1) { mockNavigator.navigateUp() }
     }
