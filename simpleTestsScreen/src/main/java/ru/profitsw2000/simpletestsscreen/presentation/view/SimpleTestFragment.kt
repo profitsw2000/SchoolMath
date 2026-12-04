@@ -223,6 +223,7 @@ class SimpleTestFragment : Fragment() {
     }
 
     private fun clearEditText(editText: EditText) {
+        editText.background = resources.getDrawable(R.drawable.answer_input_background)
         editText.text.clear()
         editText.clearFocus()
         WindowCompat.getInsetsController(requireActivity().window, editText)

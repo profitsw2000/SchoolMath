@@ -190,6 +190,7 @@ class SimpleTestFragmentTest {
 
     @Test
     fun `вью модель принимает введённый в поле ответ и поле очищается, а клава убирается`() {
+        val customMatcher = CustomMatcher()
         val args = Bundle().apply { putInt("categoryId", ADDITION_CATEGORY_CODE) }
         val scenario = launchFragmentInContainer<SimpleTestFragment>(
             fragmentArgs = args,
@@ -210,6 +211,8 @@ class SimpleTestFragmentTest {
         assertFalse("Keyboard should be hidden after clearing", shadowImm.isSoftInputVisible)
 
         verify(exactly = 1) { mockViewModel.appendAnswerResult(42) }
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.task_answer_edit_text))
+            .check(matches(customMatcher.withBackgroundDrawable(ru.profitsw2000.simpletestsscreen.R.drawable.answer_input_background)))
 
         scenario.onFragment { fragment ->
             val insets = ViewCompat.getRootWindowInsets(fragment.requireActivity().window.decorView)
@@ -217,6 +220,41 @@ class SimpleTestFragmentTest {
             assertFalse("WindowInsets IME visibility should be false", isImeVisible)
         }
         scenario.close()
+    }
+
+    @Test
+    fun `ответ с пустым полем ввода`() {
+        val customMatcher = CustomMatcher()
+        val args = Bundle().apply { putInt("categoryId", ADDITION_CATEGORY_CODE) }
+        launchFragmentInContainer<SimpleTestFragment>(
+            fragmentArgs = args,
+            themeResId = R.style.Theme_SchoolMath
+        )
+
+// Нажимаем кнопку при пустом поле ввода
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.submit_answer_button))
+            .perform(click())
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.task_answer_edit_text))
+            .check(matches(customMatcher.withBackgroundDrawable(ru.profitsw2000.simpletestsscreen.R.drawable.answer_input_error_background)))
+
+
+        verify(exactly = 0) { mockViewModel.appendAnswerResult(any()) }
+    }
+
+    @Test
+    fun `при завершении теста переход на другой фрагмент`() {
+        val args = Bundle().apply { putInt("categoryId", ADDITION_CATEGORY_CODE) }
+        launchFragmentInContainer<SimpleTestFragment>(
+            fragmentArgs = args,
+            themeResId = R.style.Theme_SchoolMath
+        )
+
+        uiStateFlow.value = PrimitiveTestUiStateModel(
+            testIsCompleted = true,
+            testSettingsIsLoaded = true
+        )
+
+        verify(exactly = 1) { mockNavigator.navigateUp() }
     }
 
 }
