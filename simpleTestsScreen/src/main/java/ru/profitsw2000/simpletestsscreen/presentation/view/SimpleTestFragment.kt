@@ -8,8 +8,11 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import android.widget.EditText
 import androidx.activity.OnBackPressedCallback
 import androidx.core.view.MenuProvider
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -173,9 +176,9 @@ class SimpleTestFragment : Fragment() {
         taskTimerTextView.text = resources.getString(
             R.string.test_task_time_text,
             taskTime/60,
-            taskTime%60,
+            taskTime.toSecondString(),
             totalTaskTime/60,
-            totalTaskTime%60
+            totalTaskTime.toSecondString()
         )
     }
 
@@ -202,15 +205,28 @@ class SimpleTestFragment : Fragment() {
     private fun initButton() = with(binding) {
 
         submitAnswerButton.setOnClickListener {
-            val answer = taskAnswerEditText.text.toString().toInt() ?: -1
+            val answer = try {
+                taskAnswerEditText.text.toString().toInt()
+            } catch (_: Exception) {
+                -1
+            }
+
             if (answer < 0) {
                 taskAnswerEditText.background = resources.getDrawable(R.drawable.answer_input_error_background)
             } else {
+                clearEditText(taskAnswerEditText)
                 simpleTestViewModel.appendAnswerResult(
                     answer
                 )
             }
         }
+    }
+
+    private fun clearEditText(editText: EditText) {
+        editText.text.clear()
+        editText.clearFocus()
+        WindowCompat.getInsetsController(requireActivity().window, editText)
+            .hide(WindowInsetsCompat.Type.ime())
     }
 
     private fun getOperationTypeFromCategoryId(categoryId: Int): PrimitiveMathOperationType {
@@ -220,6 +236,14 @@ class SimpleTestFragment : Fragment() {
             MULTIPLICATION_CATEGORY_CODE -> PrimitiveMathOperationType.MULTIPLICATION
             DIVISION_CATEGORY_CODE -> PrimitiveMathOperationType.DIVISION
             else -> PrimitiveMathOperationType.ADDITION
+        }
+    }
+
+    private fun Int.toSecondString(): String {
+        return if (this%60 < 10) {
+            "0${this%60}"
+        } else {
+            (this%60).toString()
         }
     }
 

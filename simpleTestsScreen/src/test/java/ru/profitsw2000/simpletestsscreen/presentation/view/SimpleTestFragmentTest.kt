@@ -1,13 +1,26 @@
 package ru.profitsw2000.simpletestsscreen.presentation.view
 
+import android.content.Context
 import android.os.Bundle
+import android.view.inputmethod.InputMethodManager
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.testing.launchFragmentInContainer
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.espresso.Espresso.onView
+import androidx.test.espresso.action.ViewActions.*
+import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.matcher.ViewMatchers.hasFocus
+import androidx.test.espresso.matcher.ViewMatchers.withId
+import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.ibm.icu.impl.locale.KeyTypeData
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.flow.MutableStateFlow
+import org.hamcrest.Matchers.allOf
+import org.hamcrest.Matchers.not
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -16,12 +29,14 @@ import org.junit.runner.RunWith
 import org.koin.core.context.GlobalContext.startKoin
 import org.koin.core.context.GlobalContext.stopKoin
 import org.koin.dsl.module
+import org.robolectric.Shadows.shadowOf
 import ru.profitsw2000.core.R
 import ru.profitsw2000.core.utils.ADDITION_CATEGORY_CODE
 import ru.profitsw2000.core.utils.PrimitiveMathOperationType
 import ru.profitsw2000.navigator.Navigator
 import ru.profitsw2000.simpletestsscreen.data.domain.model.PrimitiveTestUiStateModel
 import ru.profitsw2000.simpletestsscreen.presentation.viewmodel.SimpleTestViewModel
+import ru.profitsw2000.simpletestsscreen.utils.CustomMatcher
 
 @RunWith(AndroidJUnit4::class)
 class SimpleTestFragmentTest {
@@ -63,6 +78,145 @@ class SimpleTestFragmentTest {
         verify(exactly = 1) {
             mockViewModel.startTest(PrimitiveMathOperationType.ADDITION)
         }
+    }
+
+    @Test
+    fun `отображение данных теста с количеством секунд менее 10`() {
+        val customMatcher = CustomMatcher()
+        val args = Bundle().apply { putInt("categoryId", ADDITION_CATEGORY_CODE) }
+        launchFragmentInContainer<SimpleTestFragment>(
+            fragmentArgs = args,
+            themeResId = R.style.Theme_SchoolMath
+        )
+
+        uiStateFlow.value = PrimitiveTestUiStateModel(
+            taskNumber = 5,
+            totalTaskNumber = 20,
+            taskTime = 65, // 1 мин 5 сек
+            totalTaskTime = 120, // 2 мин 0 сек
+            firstOperand = 15,
+            secondOperand = 27,
+            primitiveMathOperationType = PrimitiveMathOperationType.MULTIPLICATION,
+            testIsCompleted = false,
+            testSettingsIsLoaded = true
+        )
+
+// Проверяем отображение операндов и знака
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.test_number_linear_progress_indicator))
+            .check(
+                matches(
+                    allOf(
+                        customMatcher.withMax(20),
+                        customMatcher.withProgress(5)
+                    )
+                )
+            )
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.task_counter_text_view))
+            .check(matches(withText("5/20")))
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.task_time_linear_progress_indicator))
+            .check(
+                matches(
+                    allOf(
+                        customMatcher.withMax(120),
+                        customMatcher.withProgress(65)
+                    )
+                )
+            )
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.task_timer_text_view))
+            .check(
+                matches(withText("1:05/2:00"))
+            )
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.first_operand_text_view))
+            .check(matches(withText("15")))
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.second_operator_text_view))
+            .check(matches(withText("27")))
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.primitive_math_operation_sign_text_view))
+            .check(matches(withText("x")))
+    }
+
+    @Test
+    fun `отображение данных теста с количеством секунд более 10`() {
+        val customMatcher = CustomMatcher()
+        val args = Bundle().apply { putInt("categoryId", ADDITION_CATEGORY_CODE) }
+        launchFragmentInContainer<SimpleTestFragment>(
+            fragmentArgs = args,
+            themeResId = R.style.Theme_SchoolMath
+        )
+
+        uiStateFlow.value = PrimitiveTestUiStateModel(
+            taskNumber = 5,
+            totalTaskNumber = 20,
+            taskTime = 11, // 1 мин 5 сек
+            totalTaskTime = 20, // 2 мин 0 сек
+            firstOperand = 15,
+            secondOperand = 27,
+            primitiveMathOperationType = PrimitiveMathOperationType.MULTIPLICATION,
+            testIsCompleted = false,
+            testSettingsIsLoaded = true
+        )
+
+// Проверяем отображение операндов и знака
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.test_number_linear_progress_indicator))
+            .check(
+                matches(
+                    allOf(
+                        customMatcher.withMax(20),
+                        customMatcher.withProgress(5)
+                    )
+                )
+            )
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.task_counter_text_view))
+            .check(matches(withText("5/20")))
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.task_time_linear_progress_indicator))
+            .check(
+                matches(
+                    allOf(
+                        customMatcher.withMax(20),
+                        customMatcher.withProgress(11)
+                    )
+                )
+            )
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.task_timer_text_view))
+            .check(
+                matches(withText("0:11/0:20"))
+            )
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.first_operand_text_view))
+            .check(matches(withText("15")))
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.second_operator_text_view))
+            .check(matches(withText("27")))
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.primitive_math_operation_sign_text_view))
+            .check(matches(withText("x")))
+    }
+
+    @Test
+    fun `вью модель принимает введённый в поле ответ и поле очищается, а клава убирается`() {
+        val args = Bundle().apply { putInt("categoryId", ADDITION_CATEGORY_CODE) }
+        val scenario = launchFragmentInContainer<SimpleTestFragment>(
+            fragmentArgs = args,
+            themeResId = R.style.Theme_SchoolMath
+        )
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        val shadowImm = shadowOf(imm)
+
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.task_answer_edit_text))
+            .perform(typeText("42"), closeSoftKeyboard())
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.submit_answer_button))
+            .perform(click())
+
+        onView(withId(ru.profitsw2000.simpletestsscreen.R.id.task_answer_edit_text))
+            .check(matches(withText("")))
+            .check(matches(not(hasFocus())))
+        assertFalse("Keyboard should be hidden after clearing", shadowImm.isSoftInputVisible)
+
+        verify(exactly = 1) { mockViewModel.appendAnswerResult(42) }
+
+        scenario.onFragment { fragment ->
+            val insets = ViewCompat.getRootWindowInsets(fragment.requireActivity().window.decorView)
+            val isImeVisible = insets?.isVisible(WindowInsetsCompat.Type.ime()) ?: false
+            assertFalse("WindowInsets IME visibility should be false", isImeVisible)
+        }
+        scenario.close()
     }
 
 }
