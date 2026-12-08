@@ -9,4 +9,5 @@
     <string name="dialog_negative_button_text">Нет</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="total_task_number_item_title">Заданий:</string>
 </resources>

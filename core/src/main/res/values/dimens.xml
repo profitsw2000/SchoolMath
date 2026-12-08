@@ -2,4 +2,12 @@
 <resources>
     <dimen name="screen_standard_padding">24dp</dimen>
     <dimen name="math_test_category_title_text_size">24sp</dimen>
+    <dimen name="math_test_card_margin">8dp</dimen>
+    <dimen name="math_test_card_corner_radius">32dp</dimen>
+    <dimen name="math_test_card_elevation">4dp</dimen>
+    <dimen name="math_test_card_stroke_width">2dp</dimen>
+    <dimen name="details_card_standard_padding">18dp</dimen>
+    <dimen name="card_layouts_standard_vertical_margin">8dp</dimen>
+    <dimen name="card_layouts_item_standard_horizontal_margin">18dp</dimen>
+    <dimen name="card_layouts_item_text_size">18sp</dimen>
 </resources>
