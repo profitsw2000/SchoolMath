@@ -10,4 +10,8 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="total_task_number_item_title">Заданий:</string>
+    <string name="right_answer_tasks_number_title_text">Решено:</string>
+    <string name="test_assessment_title_text">Оценка:</string>
+    <string name="test_exec_time_title_text">Время выполнения:</string>
+    <string name="test_complexity_level_title_text">Уровень:</string>
 </resources>

@@ -5,4 +5,9 @@
     <string name="subtraction_category_title">Вычитание</string>
     <string name="multiplication_category_title">Умножение</string>
     <string name="division_category_title">Деление</string>
+    <string name="light_complexity_task_settings_text">Лёгкий</string>
+    <string name="normal_complexity_task_settings_text">Нормальный</string>
+    <string name="middle_complexity_task_settings_text">Средний</string>
+    <string name="hard_complexity_task_settings_text">Сложный</string>
+    <string name="primitive_test_extra_settings_sum_under">Сумма не более %1$d</string>
 </resources>
