@@ -12,13 +12,12 @@
         android:id="@+id/root_constraint_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:padding="18dp">
+        android:padding="@dimen/standard_screen_padding">
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/main_result_info_card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/math_test_card_margin"
             app:cardBackgroundColor="@color/white"
             app:cardCornerRadius="@dimen/math_test_card_corner_radius"
             app:cardElevation="@dimen/math_test_card_elevation"
@@ -294,6 +293,76 @@
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/primitive_test_result_details_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/math_test_card_margin"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="@dimen/math_test_card_corner_radius"
+            app:cardElevation="@dimen/math_test_card_elevation"
+            app:strokeColor="@color/athens_gray"
+            app:strokeWidth="@dimen/math_test_card_stroke_width"
+            app:layout_constraintTop_toBottomOf="@id/main_result_info_card"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <LinearLayout
+                android:id="@+id/primitive_test_result_details_vertical_linear_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/details_card_standard_padding">
+
+                <LinearLayout
+                    android:id="@+id/more_details_linear_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/card_layouts_standard_vertical_margin"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/more_details_text_view"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="@dimen/card_layouts_item_standard_horizontal_margin"
+                        tools:text="@string/more_details_text"
+                        android:textColor="@color/wood_smoke"
+                        android:textSize="@dimen/card_layouts_item_text_size"
+                        app:fontFamily="@font/yanone_caffesatz"
+                        app:fontVariationSettings="'wght' 600" />
+
+                    <ImageView
+                        android:id="@+id/more_details_image_view"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="More details icon"
+                        android:src="@drawable/more_details_icon" />
+
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/new_test_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/math_test_card_margin"
+            app:fontFamily="@font/yanone_caffesatz"
+            app:fontVariationSettings="'wght' 600"
+            android:text="@string/new_test_button_text"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            app:backgroundTint="@color/rust_orange"
+            app:layout_constraintTop_toBottomOf="@id/primitive_test_result_details_card"
+            app:layout_constraintEnd_toEndOf="parent"
+            />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

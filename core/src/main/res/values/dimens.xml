@@ -10,4 +10,5 @@
     <dimen name="card_layouts_standard_vertical_margin">8dp</dimen>
     <dimen name="card_layouts_item_standard_horizontal_margin">18dp</dimen>
     <dimen name="card_layouts_item_text_size">18sp</dimen>
+    <dimen name="standard_screen_padding">18dp</dimen>
 </resources>

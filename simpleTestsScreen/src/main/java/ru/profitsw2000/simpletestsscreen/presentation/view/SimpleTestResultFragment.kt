@@ -18,3 +18,21 @@ class SimpleTestResultFragment : Fragment() {
     }
 
 }
+
+/**
+ * var isExpanded = false
+ *
+ * headerLayout.setOnClickListener {
+ *     isExpanded = !isExpanded
+ *
+ *     // 1. Плавный поворот иконки на 180 градусов
+ *     ivArrow.animate()
+ *         .rotation(if (isExpanded) 180f else 0f)
+ *         .setDuration(250)
+ *         .start()
+ *
+ *     // 2. Показ или скрытие блока с информацией
+ *     contentLayout.visibility = if (isExpanded) View.VISIBLE else View.GONE
+ * }
+ *
+ */
