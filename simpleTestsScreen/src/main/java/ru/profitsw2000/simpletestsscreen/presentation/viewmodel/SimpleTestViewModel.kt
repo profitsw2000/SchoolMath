@@ -24,6 +24,7 @@ import ru.profitsw2000.simpletestsscreen.data.domain.model.PrimitiveTestUiStateM
 import ru.profitsw2000.simpletestsscreen.data.domain.usecase.PrimitiveTestResultDbWriteUseCase
 import ru.profitsw2000.simpletestsscreen.data.domain.usecase.PrimitiveTestResultUseCase
 import ru.profitsw2000.core.domain.usecase.PrimitiveTestSettingsUseCase
+import ru.profitsw2000.simpletestsscreen.data.domain.model.PrimitiveTestResultUiModel
 import ru.profitsw2000.simpletestsscreen.data.domain.usecase.PrimitiveTestTaskGeneratorUseCase
 import ru.profitsw2000.simpletestsscreen.utils.FIVE_ASSESSMENT
 import ru.profitsw2000.simpletestsscreen.utils.FIVE_ASSESSMENT_RIGHT_ANSWERS_PERCENTAGE
@@ -33,6 +34,8 @@ import ru.profitsw2000.simpletestsscreen.utils.THREE_ASSESSMENT
 import ru.profitsw2000.simpletestsscreen.utils.THREE_ASSESSMENT_RIGHT_ANSWERS_PERCENTAGE
 import ru.profitsw2000.simpletestsscreen.utils.TWO_ASSESSMENT
 import ru.profitsw2000.simpletestsscreen.utils.TWO_ASSESSMENT_RIGHT_ANSWERS_PERCENTAGE
+import java.time.LocalDate
+import java.util.Date
 
 class SimpleTestViewModel(
     private val primitiveTestSettingsUseCase: PrimitiveTestSettingsUseCase,
@@ -48,18 +51,20 @@ class SimpleTestViewModel(
     val primitiveTestTaskResultModelList: MutableList<PrimitiveMathTaskModel> = mutableListOf()
     val testResultsList: MutableList<Int> = mutableListOf()
     val taskTimeList: MutableList<Int> = mutableListOf()
+    private lateinit var testDate: Date
 
     private val _primitiveTestUiStateFlow = MutableStateFlow(PrimitiveTestUiStateModel())
     val primitiveTestUiStateFlow: StateFlow<PrimitiveTestUiStateModel> = _primitiveTestUiStateFlow.asStateFlow()
 
-    private val _primitiveTestResultStateFlow = MutableStateFlow<PrimitiveTestResultModel?>(null)
-    val primitiveTestResultStateFlow: StateFlow<PrimitiveTestResultModel?> = _primitiveTestResultStateFlow.asStateFlow()
+    private val _primitiveTestResultStateFlow = MutableStateFlow<PrimitiveTestResultUiModel?>(null)
+    val primitiveTestResultStateFlow: StateFlow<PrimitiveTestResultUiModel?> = _primitiveTestResultStateFlow.asStateFlow()
 
     private var testJob: Job? = null
 
     fun startTest(primitiveMathOperationType: PrimitiveMathOperationType) {
         if (primitiveTestUiStateFlow.value.testIsCompleted) {
             testJob?.cancel()
+            testDate = Date()
 
             viewModelScope.launch {
                 setInitialState(primitiveMathOperationType)
@@ -177,11 +182,15 @@ class SimpleTestViewModel(
             primitiveMathOperationType = primitiveMathTaskModel.primitiveMathOperationType,
             primitiveMathTaskModelList = primitiveTestTaskResultModelList,
             testResultsList = testResultsList,
-            testTasksTimeList = taskTimeList
+            testTasksTimeList = taskTimeList,
+            testDate = testDate
+        )
+/*        _primitiveTestResultStateFlow.value = PrimitiveTestResultUiModel(
+            testDate =
         )
         _primitiveTestResultStateFlow.update {
-            result
-        }
+            it.copy()
+        }*/
         return result
     }
 
