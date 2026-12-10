@@ -205,7 +205,11 @@ class SimpleTestViewModel(
                 result.primitiveMathOperationType,
                 result.settingsModel.testComplexityLevel
             ).toString() ?: "",
-            taskList =
+            taskList = getTaskListString(
+                result.primitiveMathTaskModelList,
+                result.testResultsList
+            ),
+            taskTimeExecutionList = getTaskExecutionTimeStringList(result.testTasksTimeList)
         )
         return result
     }
@@ -256,17 +260,21 @@ class SimpleTestViewModel(
     ): List<String> {
         val taskListString = mutableListOf<String>()
         if (taskList.size <= taskResulList.size) {
-            taskList.forEach { task ->
+            taskList.forEachIndexed { index, task ->
                 taskListString.add(
                     "${task.firstOperand} " +
                     "${getOperationSign(task.primitiveMathOperationType)} " +
-                    "${task.secondOperand}"
+                    "${task.secondOperand} = " +
+                    "${taskResulList[index]}"
                 )
             }
         } else {
-            taskResulList.forEach { task ->
+            taskResulList.forEachIndexed { index, result ->
                 taskListString.add(
-                    "$task"
+                    "${taskList[index].firstOperand} " +
+                    "${getOperationSign(taskList[index].primitiveMathOperationType)} " +
+                    "${taskList[index].secondOperand} = " +
+                    "$result"
                 )
             }
         }
@@ -280,6 +288,17 @@ class SimpleTestViewModel(
             PrimitiveMathOperationType.MULTIPLICATION -> ":"
             PrimitiveMathOperationType.DIVISION -> "x"
         }
+    }
+
+    private fun getTaskExecutionTimeStringList(timeList: List<Int>): List<String> {
+        val timeListString = mutableListOf<String>()
+
+        timeList.forEach { time ->
+            timeListString.add(
+                "${time/60}:${time.toSecondString()}"
+            )
+        }
+        return timeListString
     }
 
     override fun onCleared() {
@@ -299,6 +318,14 @@ class SimpleTestViewModel(
 
     private fun Date.toTimeString(): String {
         return SimpleDateFormat("HH:mm", Locale.getDefault()).format(this)
+    }
+
+    private fun Int.toSecondString(): String {
+        return if (this%60 < 10) {
+            "0${this%60}"
+        } else {
+            (this%60).toString()
+        }
     }
 
 }
