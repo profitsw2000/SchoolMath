@@ -8,7 +8,7 @@ data class PrimitiveTestResultUiModel(
     val testAssessment: String,
     val taskTime: String,
     val testTotalTimeExecution: String,
-    val testComplexityLevel: String,
+    val testComplexityLevel: Int,
     val extraFieldNumber: String,
     val taskList: List<String>,
     val taskTimeExecutionList: List<String>

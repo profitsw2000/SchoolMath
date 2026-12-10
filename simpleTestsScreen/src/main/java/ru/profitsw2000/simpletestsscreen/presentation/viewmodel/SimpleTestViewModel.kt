@@ -30,12 +30,15 @@ import ru.profitsw2000.simpletestsscreen.utils.FIVE_ASSESSMENT
 import ru.profitsw2000.simpletestsscreen.utils.FIVE_ASSESSMENT_RIGHT_ANSWERS_PERCENTAGE
 import ru.profitsw2000.simpletestsscreen.utils.FOUR_ASSESSMENT
 import ru.profitsw2000.simpletestsscreen.utils.FOUR_ASSESSMENT_RIGHT_ANSWERS_PERCENTAGE
+import ru.profitsw2000.simpletestsscreen.utils.PrimitiveTestSettingsMapper
 import ru.profitsw2000.simpletestsscreen.utils.THREE_ASSESSMENT
 import ru.profitsw2000.simpletestsscreen.utils.THREE_ASSESSMENT_RIGHT_ANSWERS_PERCENTAGE
 import ru.profitsw2000.simpletestsscreen.utils.TWO_ASSESSMENT
 import ru.profitsw2000.simpletestsscreen.utils.TWO_ASSESSMENT_RIGHT_ANSWERS_PERCENTAGE
+import java.text.SimpleDateFormat
 import java.time.LocalDate
 import java.util.Date
+import java.util.Locale
 
 class SimpleTestViewModel(
     private val primitiveTestSettingsUseCase: PrimitiveTestSettingsUseCase,
@@ -52,6 +55,7 @@ class SimpleTestViewModel(
     val testResultsList: MutableList<Int> = mutableListOf()
     val taskTimeList: MutableList<Int> = mutableListOf()
     private lateinit var testDate: Date
+    private val primitiveTestSettingsMapper = PrimitiveTestSettingsMapper()
 
     private val _primitiveTestUiStateFlow = MutableStateFlow(PrimitiveTestUiStateModel())
     val primitiveTestUiStateFlow: StateFlow<PrimitiveTestUiStateModel> = _primitiveTestUiStateFlow.asStateFlow()
@@ -185,12 +189,24 @@ class SimpleTestViewModel(
             testTasksTimeList = taskTimeList,
             testDate = testDate
         )
-/*        _primitiveTestResultStateFlow.value = PrimitiveTestResultUiModel(
-            testDate =
+        _primitiveTestResultStateFlow.value = PrimitiveTestResultUiModel(
+            testDate = result.testDate.toDateString(),
+            testTime = result.testDate.toTimeString(),
+            testTotalTaskNumber = result.settingsModel.testTasksNumber.toString(),
+            testRightAnswersNumber = result.correctAnswersNumber.toString(),
+            testAssessment = result.testAssessment.toString(),
+            taskTime = result.settingsModel.taskDurationTimeSeconds.toString(),
+            testTotalTimeExecution = result.totalTimeSeconds.toString(),
+            testComplexityLevel = primitiveTestSettingsMapper.getTestComplexityCode(
+                result.primitiveMathOperationType,
+                result.settingsModel.testComplexityLevel
+            ),
+            extraFieldNumber = primitiveTestSettingsMapper.getExtraFieldNumber(
+                result.primitiveMathOperationType,
+                result.settingsModel.testComplexityLevel
+            ).toString() ?: "",
+            taskList =
         )
-        _primitiveTestResultStateFlow.update {
-            it.copy()
-        }*/
         return result
     }
 
@@ -234,6 +250,38 @@ class SimpleTestViewModel(
         _primitiveTestUiStateFlow.update { PrimitiveTestUiStateModel() }
     }
 
+    private fun getTaskListString(
+        taskList: List<PrimitiveMathTaskModel>,
+        taskResulList: List<Int>
+    ): List<String> {
+        val taskListString = mutableListOf<String>()
+        if (taskList.size <= taskResulList.size) {
+            taskList.forEach { task ->
+                taskListString.add(
+                    "${task.firstOperand} " +
+                    "${getOperationSign(task.primitiveMathOperationType)} " +
+                    "${task.secondOperand}"
+                )
+            }
+        } else {
+            taskResulList.forEach { task ->
+                taskListString.add(
+                    "$task"
+                )
+            }
+        }
+        return taskListString
+    }
+
+    private fun getOperationSign(primitiveMathOperationType: PrimitiveMathOperationType): String {
+        return when(primitiveMathOperationType) {
+            PrimitiveMathOperationType.ADDITION -> "+"
+            PrimitiveMathOperationType.SUBTRACTION -> "-"
+            PrimitiveMathOperationType.MULTIPLICATION -> ":"
+            PrimitiveMathOperationType.DIVISION -> "x"
+        }
+    }
+
     override fun onCleared() {
         super.onCleared()
         if (!primitiveTestUiStateFlow.value.testIsCompleted) {
@@ -243,6 +291,14 @@ class SimpleTestViewModel(
                 }
             }
         }
+    }
+
+    private fun Date.toDateString(): String {
+        return SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(this)
+    }
+
+    private fun Date.toTimeString(): String {
+        return SimpleDateFormat("HH:mm", Locale.getDefault()).format(this)
     }
 
 }
