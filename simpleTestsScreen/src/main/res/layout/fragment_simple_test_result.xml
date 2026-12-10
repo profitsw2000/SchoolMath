@@ -358,11 +358,28 @@
             app:fontVariationSettings="'wght' 600"
             android:text="@string/new_test_button_text"
             android:textColor="@color/white"
-            android:textSize="20sp"
+            android:textSize="@dimen/test_result_screen_button_text_size"
             app:backgroundTint="@color/rust_orange"
             app:layout_constraintTop_toBottomOf="@id/primitive_test_result_details_card"
             app:layout_constraintEnd_toEndOf="parent"
             />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/exit_tests_button"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/math_test_card_margin"
+            android:text="@string/exit_button_text"
+            android:textColor="@color/rust_orange"
+            android:textSize="@dimen/test_result_screen_button_text_size"
+            app:fontFamily="@font/yanone_caffesatz"
+            app:fontVariationSettings="'wght' 600"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/primitive_test_result_details_card"
+            app:rippleColor="@color/rust_orange"
+            app:strokeColor="@color/rust_orange"
+            app:strokeWidth="@dimen/outlined_button_stroke_color" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

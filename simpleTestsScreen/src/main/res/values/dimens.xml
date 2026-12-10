@@ -14,4 +14,6 @@
     <dimen name="test_progress_indicator_corner_radius">4dp</dimen>
     <dimen name="test_progress_indicator_thickness">8dp</dimen>
     <dimen name="test_task_card_text_size">48sp</dimen>
+    <dimen name="test_result_screen_button_text_size">20sp</dimen>
+    <dimen name="outlined_button_stroke_color">2dp</dimen>
 </resources>
