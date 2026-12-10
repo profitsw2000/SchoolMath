@@ -5,16 +5,34 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import org.koin.android.ext.android.inject
+import org.koin.androidx.navigation.koinNavGraphViewModel
+import org.koin.androidx.viewmodel.ext.android.viewModel
+import ru.profitsw2000.navigator.Navigator
 import ru.profitsw2000.simpletestsscreen.R
+import ru.profitsw2000.simpletestsscreen.databinding.FragmentSimpleTestResultBinding
+import ru.profitsw2000.simpletestsscreen.presentation.viewmodel.SimpleTestViewModel
 
 class SimpleTestResultFragment : Fragment() {
+
+    private var _binding: FragmentSimpleTestResultBinding? = null
+    private val binding
+        get() = _binding!!
+    private val simpleTestViewModel: SimpleTestViewModel by viewModel()
+    private val navigator: Navigator by inject()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_simple_test_result, container, false)
+        _binding = FragmentSimpleTestResultBinding.bind(inflater.inflate(R.layout.fragment_simple_test_result, container, false))
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?){
+        super.onViewCreated(view, savedInstanceState)
+
     }
 
 }
