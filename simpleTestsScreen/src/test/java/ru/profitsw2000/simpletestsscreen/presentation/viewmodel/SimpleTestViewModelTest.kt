@@ -28,6 +28,8 @@ import ru.profitsw2000.simpletestsscreen.data.domain.usecase.PrimitiveTestResult
 import ru.profitsw2000.simpletestsscreen.data.domain.usecase.PrimitiveTestResultUseCase
 import ru.profitsw2000.core.domain.usecase.PrimitiveTestSettingsUseCase
 import ru.profitsw2000.simpletestsscreen.data.domain.usecase.PrimitiveTestTaskGeneratorUseCase
+import java.time.Instant
+import java.util.Date
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SimpleTestViewModelTest {
@@ -272,7 +274,8 @@ class SimpleTestViewModelTest {
             primitiveMathOperationType = PrimitiveMathOperationType.ADDITION,
             primitiveMathTaskModelList = listOf(task, task, task, task, task),
             testResultsList = listOf(4, 4, 4, 4, -1),
-            testTasksTimeList = listOf(3,3,3,3,10)
+            testTasksTimeList = listOf(3,3,3,3,10),
+            testDate = Date.from(Instant.parse("2026-12-10T12:00:00Z"))
         )
 
         coEvery { primitiveTestSettingsUseCase.getTestSettings(operation) } returns primitiveTestSettingsModel
@@ -339,7 +342,8 @@ class SimpleTestViewModelTest {
             primitiveMathOperationType = PrimitiveMathOperationType.ADDITION,
             primitiveMathTaskModelList = listOf(task, task, task, task, task, task, task, task, task, task),
             testResultsList = listOf(4, 4, 4, 4, -1, 4, 4, 4, 4, 5),
-            testTasksTimeList = listOf(3,3,3,3,10,3,3,3,3,3)
+            testTasksTimeList = listOf(3,3,3,3,10,3,3,3,3,3),
+            testDate = Date.from(Instant.parse("2026-12-10T12:00:00Z"))
         )
 
         coEvery { primitiveTestSettingsUseCase.getTestSettings(operation) } returns primitiveTestSettingsModel
@@ -421,7 +425,8 @@ class SimpleTestViewModelTest {
             primitiveMathOperationType = PrimitiveMathOperationType.ADDITION,
             primitiveMathTaskModelList = listOf(task, task, task, task, task, task, task, task, task, task),
             testResultsList = listOf(4, 4, 4, 4, 4, 4, 4, 4, 4, 5),
-            testTasksTimeList = listOf(3,3,3,3,3,3,3,3,3,3)
+            testTasksTimeList = listOf(3,3,3,3,3,3,3,3,3,3),
+            testDate = Date.from(Instant.parse("2026-12-10T12:00:00Z"))
         )
 
         coEvery { primitiveTestSettingsUseCase.getTestSettings(operation) } returns primitiveTestSettingsModel
@@ -503,7 +508,8 @@ class SimpleTestViewModelTest {
             primitiveMathOperationType = PrimitiveMathOperationType.ADDITION,
             primitiveMathTaskModelList = listOf(task, task, task, task, task, task, task, task, task, task),
             testResultsList = listOf(4, 4, 4, 4, 4, 4, 4, 4, 4, 4),
-            testTasksTimeList = listOf(3,3,5,5,3,3,3,3,3,3)
+            testTasksTimeList = listOf(3,3,5,5,3,3,3,3,3,3),
+            testDate = Date.from(Instant.parse("2026-12-10T12:00:00Z"))
         )
 
         coEvery { primitiveTestSettingsUseCase.getTestSettings(operation) } returns primitiveTestSettingsModel
