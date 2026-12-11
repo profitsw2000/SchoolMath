@@ -5,11 +5,20 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.navigation.koinNavGraphViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import ru.profitsw2000.core.utils.GENERAL_TEST_HARD_COMPLEXITY_CODE
+import ru.profitsw2000.core.utils.GENERAL_TEST_LIGHT_COMPLEXITY_CODE
+import ru.profitsw2000.core.utils.GENERAL_TEST_MIDDLE_COMPLEXITY_CODE
+import ru.profitsw2000.core.utils.GENERAL_TEST_NORMAL_COMPLEXITY_CODE
 import ru.profitsw2000.navigator.Navigator
 import ru.profitsw2000.simpletestsscreen.R
+import ru.profitsw2000.simpletestsscreen.data.domain.model.PrimitiveTestResultUiModel
 import ru.profitsw2000.simpletestsscreen.databinding.FragmentSimpleTestResultBinding
 import ru.profitsw2000.simpletestsscreen.presentation.viewmodel.SimpleTestViewModel
 
@@ -33,6 +42,46 @@ class SimpleTestResultFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?){
         super.onViewCreated(view, savedInstanceState)
 
+    }
+
+    private fun initViews() {
+
+    }
+
+    private fun observeFlows() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                simpleTestViewModel.primitiveTestResultStateFlow.collect { testResultUiState ->
+                    renderData(testResultUiState)
+                }
+            }
+        }
+    }
+
+    private fun renderData(result: PrimitiveTestResultUiModel?) {
+        result?.let {
+            populateMainViews(it)
+        }
+    }
+
+    private fun populateMainViews(result: PrimitiveTestResultUiModel) = with(binding) {
+        testDateTextView.text = result.testDate
+        testTimeTextView.text = result.testTime
+        totalTasksNumberTextView.text = result.testTotalTaskNumber
+        rightAnswerTasksNumberTextView.text = result.testRightAnswersNumber
+        testAssessmentTextView.text = result.testAssessment
+        testExecTimeTextView.text = result.testTotalTimeExecution
+        testComplexityLevelTextView.text = getTestComplexityString(result.testComplexityLevel)
+    }
+
+    private fun getTestComplexityString(complexityCode: Int): String {
+        return when(complexityCode) {
+            GENERAL_TEST_LIGHT_COMPLEXITY_CODE -> resources.getString(ru.profitsw2000.core.R.string.light_complexity_task_settings_text)
+            GENERAL_TEST_NORMAL_COMPLEXITY_CODE -> resources.getString(ru.profitsw2000.core.R.string.normal_complexity_task_settings_text)
+            GENERAL_TEST_MIDDLE_COMPLEXITY_CODE -> resources.getString(ru.profitsw2000.core.R.string.middle_complexity_task_settings_text)
+            GENERAL_TEST_HARD_COMPLEXITY_CODE -> resources.getString(ru.profitsw2000.core.R.string.hard_complexity_task_settings_text)
+            else -> resources.getString(ru.profitsw2000.core.R.string.light_complexity_task_settings_text)
+        }
     }
 
 }
