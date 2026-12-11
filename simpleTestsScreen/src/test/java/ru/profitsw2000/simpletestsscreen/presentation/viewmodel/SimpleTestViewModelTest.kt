@@ -27,9 +27,11 @@ import ru.profitsw2000.core.model.PrimitiveTestResultModel
 import ru.profitsw2000.simpletestsscreen.data.domain.usecase.PrimitiveTestResultDbWriteUseCase
 import ru.profitsw2000.simpletestsscreen.data.domain.usecase.PrimitiveTestResultUseCase
 import ru.profitsw2000.core.domain.usecase.PrimitiveTestSettingsUseCase
+import ru.profitsw2000.simpletestsscreen.data.domain.model.PrimitiveTestResultUiModel
 import ru.profitsw2000.simpletestsscreen.data.domain.usecase.PrimitiveTestTaskGeneratorUseCase
 import java.time.Instant
 import java.util.Date
+import java.util.TimeZone
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SimpleTestViewModelTest {
@@ -50,6 +52,8 @@ class SimpleTestViewModelTest {
         //Dispatchers.setMain(testDispatcher)
 
         viewModelStore = ViewModelStore()
+        TimeZone.setDefault(TimeZone.getTimeZone("UTC"))
+        val fixedDate = Date.from(Instant.parse("2026-12-10T12:00:00Z"))
         val factory = object : ViewModelProvider.Factory{
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return SimpleTestViewModel(
@@ -58,7 +62,8 @@ class SimpleTestViewModelTest {
                     primitiveTestResultUseCase,
                     primitiveTestResultDbWriteUseCase,
                     mainDispatcherRule.testDispatcher,
-                    TestScope(mainDispatcherRule.testDispatcher)
+                    TestScope(mainDispatcherRule.testDispatcher),
+                    { fixedDate }
                 ) as T
             }
         }
@@ -70,6 +75,7 @@ class SimpleTestViewModelTest {
     @After
     fun tearDown() {
         //Dispatchers.resetMain()
+        TimeZone.setDefault(TimeZone.getDefault())
         viewModelStore.clear()
     }
 
@@ -572,6 +578,124 @@ class SimpleTestViewModelTest {
         val capturedResult = resultSlot.captured
 
         assertEquals(expectedResult, capturedResult)
+    }
+
+    @Test
+    fun `проверка потока с данными для отображения`() = runTest(mainDispatcherRule.testDispatcher) {
+        val operation = PrimitiveMathOperationType.ADDITION
+        val primitiveTestSettingsModel = PrimitiveTestSettingsModel(
+            testTasksNumber = 10,
+            taskDurationTimeSeconds = 65,
+            testComplexityLevel = 1
+        )
+        val task = PrimitiveMathTaskModel(2, 2, operation)
+        val expectedResult = PrimitiveTestResultModel(
+            settingsModel = primitiveTestSettingsModel,
+            correctAnswersNumber = 9,
+            testAssessment = 4,
+            totalTimeSeconds = 30,
+            primitiveMathOperationType = PrimitiveMathOperationType.ADDITION,
+            primitiveMathTaskModelList = listOf(task, task, task, task, task, task, task, task, task, task),
+            testResultsList = listOf(4, 4, 4, 4, 4, 4, 4, 4, 4, 5),
+            testTasksTimeList = listOf(3,3,3,3,3,3,3,3,3,3),
+            testDate = Date.from(Instant.parse("2026-12-10T12:00:00Z"))
+        )
+        val expectedValue = PrimitiveTestResultUiModel(
+            testDate = "10.12.2026",
+            testTime = "12:00",
+            testTotalTaskNumber = "10",
+            testRightAnswersNumber = "9",
+            testAssessment = "4",
+            taskTime = "1:05",
+            testTotalTimeExecution = "0:30",
+            testComplexityLevel = 1,
+            extraFieldNumber = 10,
+            taskList = listOf(
+                "2 + 2 = 4",
+                "2 + 2 = 4",
+                "2 + 2 = 4",
+                "2 + 2 = 4",
+                "2 + 2 = 4",
+                "2 + 2 = 4",
+                "2 + 2 = 4",
+                "2 + 2 = 4",
+                "2 + 2 = 4",
+                "2 + 2 = 5",
+            ),
+            taskTimeExecutionList = listOf(
+                "0:03",
+                "0:03",
+                "0:03",
+                "0:03",
+                "0:03",
+                "0:03",
+                "0:03",
+                "0:03",
+                "0:03",
+                "0:03"
+            )
+        )
+
+        coEvery { primitiveTestSettingsUseCase.getTestSettings(operation) } returns primitiveTestSettingsModel
+        coEvery { primitiveTestTaskGeneratorUseCase.getAdditionTask(any()) } returns task
+        coEvery { primitiveTestResultUseCase.checkCalculationResult(any(), 4) } returns true
+        coEvery { primitiveTestResultUseCase.checkCalculationResult(any(), 5) } returns false
+        coEvery { primitiveTestResultUseCase.checkCalculationResult(any(), -1) } returns false
+
+        val resultSlot = slot<PrimitiveTestResultModel>()
+
+        coEvery { primitiveTestResultDbWriteUseCase.writeTestResultToDatabase(capture(resultSlot)) } returns Unit
+
+        simpleTestViewModel.startTest(operation)
+        runCurrent()
+
+        advanceTimeBy(3100)
+        simpleTestViewModel.appendAnswerResult(4)
+        runCurrent()
+
+        advanceTimeBy(3100)
+        simpleTestViewModel.appendAnswerResult(4)
+        runCurrent()
+
+        advanceTimeBy(3100)
+        simpleTestViewModel.appendAnswerResult(4)
+        runCurrent()
+
+        advanceTimeBy(3100)
+        simpleTestViewModel.appendAnswerResult(4)
+        runCurrent()
+
+        advanceTimeBy(3100)
+        simpleTestViewModel.appendAnswerResult(4)
+        runCurrent()
+
+        advanceTimeBy(3100)
+        simpleTestViewModel.appendAnswerResult(4)
+        runCurrent()
+
+        advanceTimeBy(3100)
+        simpleTestViewModel.appendAnswerResult(4)
+        runCurrent()
+
+        advanceTimeBy(3100)
+        simpleTestViewModel.appendAnswerResult(4)
+        runCurrent()
+
+        advanceTimeBy(3100)
+        simpleTestViewModel.appendAnswerResult(4)
+        runCurrent()
+
+        advanceTimeBy(3100)
+        simpleTestViewModel.appendAnswerResult(5)
+        advanceUntilIdle()
+
+        coVerify(exactly = 1) {
+            primitiveTestResultDbWriteUseCase.writeTestResultToDatabase(any())
+        }
+
+        val capturedResult = simpleTestViewModel.primitiveTestResultStateFlow.value
+
+        assertEquals(expectedValue, capturedResult)
     }
 
 }

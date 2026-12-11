@@ -197,8 +197,8 @@ class SimpleTestViewModel(
             testTotalTaskNumber = result.settingsModel.testTasksNumber.toString(),
             testRightAnswersNumber = result.correctAnswersNumber.toString(),
             testAssessment = result.testAssessment.toString(),
-            taskTime = result.settingsModel.taskDurationTimeSeconds.toString(),
-            testTotalTimeExecution = result.totalTimeSeconds.toString(),
+            taskTime = intTimeToMinSecFormatString(result.settingsModel.taskDurationTimeSeconds),
+            testTotalTimeExecution = intTimeToMinSecFormatString(result.totalTimeSeconds),
             testComplexityLevel = primitiveTestSettingsMapper.getTestComplexityCode(
                 result.primitiveMathOperationType,
                 result.settingsModel.testComplexityLevel
@@ -206,7 +206,7 @@ class SimpleTestViewModel(
             extraFieldNumber = primitiveTestSettingsMapper.getExtraFieldNumber(
                 result.primitiveMathOperationType,
                 result.settingsModel.testComplexityLevel
-            ).toString() ?: "",
+            ),
             taskList = getTaskListString(
                 result.primitiveMathTaskModelList,
                 result.testResultsList
@@ -301,6 +301,10 @@ class SimpleTestViewModel(
             )
         }
         return timeListString
+    }
+
+    private fun intTimeToMinSecFormatString(time: Int): String {
+        return "${time/60}:${time.toSecondString()}"
     }
 
     override fun onCleared() {
