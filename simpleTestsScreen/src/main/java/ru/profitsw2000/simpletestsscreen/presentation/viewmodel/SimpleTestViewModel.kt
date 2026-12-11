@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import ru.profitsw2000.core.domain.time.DateProvider
 import ru.profitsw2000.core.model.PrimitiveTestSettingsModel
 import ru.profitsw2000.core.utils.PrimitiveMathOperationType
 import ru.profitsw2000.core.model.PrimitiveMathTaskModel
@@ -46,7 +47,8 @@ class SimpleTestViewModel(
     private val primitiveTestResultUseCase: PrimitiveTestResultUseCase,
     private val primitiveTestResultDbWriteUseCase: PrimitiveTestResultDbWriteUseCase,
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val externalScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val externalScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
+    private val dateProvider: DateProvider
 ): ViewModel() {
     private var primitiveMathTaskModel: PrimitiveMathTaskModel =
         PrimitiveMathTaskModel(0, 0, PrimitiveMathOperationType.ADDITION)
@@ -68,7 +70,7 @@ class SimpleTestViewModel(
     fun startTest(primitiveMathOperationType: PrimitiveMathOperationType) {
         if (primitiveTestUiStateFlow.value.testIsCompleted) {
             testJob?.cancel()
-            testDate = Date()
+            testDate = dateProvider.now()
 
             viewModelScope.launch {
                 setInitialState(primitiveMathOperationType)
