@@ -10,5 +10,6 @@
     <string name="middle_complexity_task_settings_text">Средний</string>
     <string name="hard_complexity_task_settings_text">Сложный</string>
     <string name="primitive_test_extra_settings_sum_under">Сумма не более %1$d</string>
+    <string name="primitive_test_extra_settings_limit_number">До %1$d</string>
     <string name="new_test_button_text">НОВЫЙ ТЕСТ</string>
 </resources>

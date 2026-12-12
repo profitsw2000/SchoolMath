@@ -29,6 +29,9 @@ class SimpleTestResultFragment : Fragment() {
         get() = _binding!!
     private val simpleTestViewModel: SimpleTestViewModel by viewModel()
     private val navigator: Navigator by inject()
+    private lateinit var tasksList: List<String>
+    private lateinit var taskTimeList: List<String>
+    var isExpanded = false
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -61,6 +64,8 @@ class SimpleTestResultFragment : Fragment() {
     private fun renderData(result: PrimitiveTestResultUiModel?) {
         result?.let {
             populateMainViews(it)
+            tasksList = it.taskList
+            taskTimeList = it.taskTimeExecutionList
         }
     }
 
@@ -72,6 +77,10 @@ class SimpleTestResultFragment : Fragment() {
         testAssessmentTextView.text = result.testAssessment
         testExecTimeTextView.text = result.testTotalTimeExecution
         testComplexityLevelTextView.text = getTestComplexityString(result.testComplexityLevel)
+        result.extraFieldNumber.let {
+            extraFieldTitleTextView.text = it.toString()
+            extraFieldTitleTextView.visibility = View.VISIBLE
+        }
     }
 
     private fun getTestComplexityString(complexityCode: Int): String {

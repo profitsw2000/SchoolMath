@@ -65,6 +65,9 @@ class SimpleTestViewModel(
     private val _primitiveTestResultStateFlow = MutableStateFlow<PrimitiveTestResultUiModel?>(null)
     val primitiveTestResultStateFlow: StateFlow<PrimitiveTestResultUiModel?> = _primitiveTestResultStateFlow.asStateFlow()
 
+    private val _taskDetailsIsExpandedFlow = MutableStateFlow(false)
+    val taskDetailsIsExpandedFlow = _taskDetailsIsExpandedFlow.asStateFlow()
+
     private var testJob: Job? = null
 
     fun startTest(primitiveMathOperationType: PrimitiveMathOperationType) {
@@ -85,6 +88,12 @@ class SimpleTestViewModel(
 
         viewModelScope.launch {
             nextTask(taskResult)
+        }
+    }
+
+    fun showHideDetails() {
+        _taskDetailsIsExpandedFlow.update {
+            !it
         }
     }
 
