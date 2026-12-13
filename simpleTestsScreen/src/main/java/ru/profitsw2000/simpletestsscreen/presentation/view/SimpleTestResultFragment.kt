@@ -20,6 +20,7 @@ import ru.profitsw2000.navigator.Navigator
 import ru.profitsw2000.simpletestsscreen.R
 import ru.profitsw2000.simpletestsscreen.data.domain.model.PrimitiveTestResultUiModel
 import ru.profitsw2000.simpletestsscreen.databinding.FragmentSimpleTestResultBinding
+import ru.profitsw2000.simpletestsscreen.databinding.TaskDetailsItemBinding
 import ru.profitsw2000.simpletestsscreen.presentation.viewmodel.SimpleTestViewModel
 
 class SimpleTestResultFragment : Fragment() {
@@ -59,15 +60,52 @@ class SimpleTestResultFragment : Fragment() {
                 }
             }
         }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                simpleTestViewModel.taskDetailsIsExpandedFlow.collect { isExpanded ->
+                    renderTaskDetailsData(isExpanded)
+                }
+            }
+        }
     }
 
     private fun renderData(result: PrimitiveTestResultUiModel?) {
         result?.let {
             populateMainViews(it)
-            tasksList = it.taskList
-            taskTimeList = it.taskTimeExecutionList
+            populateTaskDetails(it.taskList, it.taskTimeExecutionList)
         }
     }
+
+    private fun renderTaskDetailsData(isExpanded: Boolean) = with(binding) {
+        moreDetailsImageView.animate()
+                 .rotation(if (isExpanded) 180f else 0f)
+                 .setDuration(250)
+                 .start()
+        taskDetailsLinearLayout.visibility = if (isExpanded) View.VISIBLE else View.GONE
+    }
+
+    private fun populateTaskDetails(taskList: List<String>, timeExecList: List<String>) {
+        val container = binding.taskDetailsLinearLayout
+
+        // 1. Очищаем старые View, чтобы они не дублировались при перерисовке
+        container.removeAllViews()
+
+        val inflater = LayoutInflater.from(requireContext())
+
+        // 2. Проходим по спискам (zip безопасно объединяет два списка по минимальной длине)
+        taskList.zip(timeExecList).forEach { (task, time) ->
+            // "Надуваем" XML-макет через сгенерированный Binding
+            val itemBinding = TaskDetailsItemBinding.inflate(inflater, container, false)
+
+            // Заполняем данными
+            itemBinding.taskTextView.text = task
+            itemBinding.taskTimeExecTextView.text = time
+
+            // 3. Добавляем готовый LinearLayout в контейнер
+            container.addView(itemBinding.root)
+        }
+    }
+
 
     private fun populateMainViews(result: PrimitiveTestResultUiModel) = with(binding) {
         testDateTextView.text = result.testDate

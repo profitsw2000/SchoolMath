@@ -331,7 +331,7 @@
                         android:layout_marginEnd="@dimen/card_layouts_item_standard_horizontal_margin"
                         tools:text="@string/more_details_text"
                         android:textColor="@color/wood_smoke"
-                        android:textSize="@dimen/card_layouts_item_text_size"
+                        android:textSize="@dimen/card_layouts_title_text_size"
                         app:fontFamily="@font/yanone_caffesatz"
                         app:fontVariationSettings="'wght' 600" />
 
@@ -344,6 +344,12 @@
 
                 </LinearLayout>
 
+                <LinearLayout
+                    android:id="@+id/task_details_linear_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:orientation="vertical"/>
 
             </LinearLayout>
 

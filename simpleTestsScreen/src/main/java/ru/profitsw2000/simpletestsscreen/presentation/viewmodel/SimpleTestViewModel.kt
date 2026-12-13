@@ -97,6 +97,12 @@ class SimpleTestViewModel(
         }
     }
 
+    fun hideDetails() {
+        _taskDetailsIsExpandedFlow.update {
+            false
+        }
+    }
+
     private suspend fun setInitialState(
         primitiveMathOperationType: PrimitiveMathOperationType
     ) {
