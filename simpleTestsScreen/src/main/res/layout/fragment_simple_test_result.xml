@@ -339,6 +339,9 @@
                         android:id="@+id/more_details_image_view"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:minWidth="@dimen/more_details_arrow_icon_size"
+                        android:minHeight="@dimen/more_details_arrow_icon_size"
+                        android:padding="@dimen/more_details_arrow_icon_padding"
                         android:contentDescription="More details icon"
                         android:src="@drawable/more_details_icon" />
 

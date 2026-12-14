@@ -45,6 +45,7 @@ class SimpleTestResultFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?){
         super.onViewCreated(view, savedInstanceState)
+        systemBackPressSettings()
         initViews()
         observeFlows()
     }
@@ -147,10 +148,10 @@ class SimpleTestResultFragment : Fragment() {
         testAssessmentTextView.text = result.testAssessment
         testExecTimeTextView.text = result.testTotalTimeExecution
         testComplexityLevelTextView.text = getTestComplexityString(result.testComplexityLevel)
-        result.extraFieldNumber.let {
-            extraFieldTitleTextView.text = it.toString()
+        result.extraFieldNumber?.let {
+            extraFieldTitleTextView.text = resources.getString(ru.profitsw2000.core.R.string.primitive_test_extra_settings_limit_number, it)
             extraFieldTitleTextView.visibility = View.VISIBLE
-        }
+        } ?: run { extraFieldTitleTextView.visibility = View.GONE }
     }
 
     private fun getTestComplexityString(complexityCode: Int): String {
@@ -197,27 +198,9 @@ class SimpleTestResultFragment : Fragment() {
             .show()
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
+    override fun onDestroyView() {
+        super.onDestroyView()
         _binding = null
     }
 
 }
-
-/**
- * var isExpanded = false
- *
- * headerLayout.setOnClickListener {
- *     isExpanded = !isExpanded
- *
- *     // 1. Плавный поворот иконки на 180 градусов
- *     ivArrow.animate()
- *         .rotation(if (isExpanded) 180f else 0f)
- *         .setDuration(250)
- *         .start()
- *
- *     // 2. Показ или скрытие блока с информацией
- *     contentLayout.visibility = if (isExpanded) View.VISIBLE else View.GONE
- * }
- *
- */
