@@ -5,6 +5,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -32,6 +33,7 @@ class SimpleTestResultFragment : Fragment() {
     private val navigator: Navigator by inject()
     private lateinit var tasksList: List<String>
     private lateinit var taskTimeList: List<String>
+    private lateinit var backCallback: OnBackPressedCallback
     var isExpanded = false
 
     override fun onCreateView(
@@ -75,9 +77,9 @@ class SimpleTestResultFragment : Fragment() {
         }
     }
 
-    private fun initQuitButton() = with(binding) {
+    private fun initExitButton() = with(binding) {
         exitTestsButton.setOnClickListener {
-
+            navigator.returnToCategoryDetails()
         }
     }
 
@@ -147,6 +149,23 @@ class SimpleTestResultFragment : Fragment() {
             GENERAL_TEST_HARD_COMPLEXITY_CODE -> resources.getString(ru.profitsw2000.core.R.string.hard_complexity_task_settings_text)
             else -> resources.getString(ru.profitsw2000.core.R.string.light_complexity_task_settings_text)
         }
+    }
+
+    private fun systemBackPressSettings() {
+        backCallback = object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                navigator.returnToCategoryDetails()
+            }
+        }
+        requireActivity().onBackPressedDispatcher.addCallback(
+            viewLifecycleOwner,
+            backCallback
+        )
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        _binding = null
     }
 
 }

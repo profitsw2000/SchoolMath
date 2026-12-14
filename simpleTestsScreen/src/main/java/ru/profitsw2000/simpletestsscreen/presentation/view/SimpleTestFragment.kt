@@ -144,7 +144,7 @@ class SimpleTestFragment : Fragment() {
     }
 
     private fun checkTestCompletion(state: PrimitiveTestUiStateModel) {
-        if (state.testIsCompleted && state.testSettingsIsLoaded) navigator.navigateUp()
+        if (state.testIsCompleted && state.testSettingsIsLoaded) navigator.navigateToSimpleTestResultScreen()
     }
 
     private fun populateViews(state: PrimitiveTestUiStateModel) {
