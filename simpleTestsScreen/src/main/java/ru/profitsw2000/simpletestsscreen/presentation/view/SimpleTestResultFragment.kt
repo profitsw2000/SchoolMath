@@ -149,7 +149,7 @@ class SimpleTestResultFragment : Fragment() {
         testExecTimeTextView.text = result.testTotalTimeExecution
         testComplexityLevelTextView.text = getTestComplexityString(result.testComplexityLevel)
         result.extraFieldNumber?.let {
-            extraFieldTitleTextView.text = it.toString()
+            extraFieldTitleTextView.text = resources.getString(ru.profitsw2000.core.R.string.primitive_test_extra_settings_limit_number, it)
             extraFieldTitleTextView.visibility = View.VISIBLE
         } ?: run { extraFieldTitleTextView.visibility = View.VISIBLE }
     }
