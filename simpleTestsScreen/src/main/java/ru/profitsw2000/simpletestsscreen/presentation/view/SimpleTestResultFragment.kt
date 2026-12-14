@@ -9,6 +9,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.navigation.koinNavGraphViewModel
@@ -31,10 +32,7 @@ class SimpleTestResultFragment : Fragment() {
         get() = _binding!!
     private val simpleTestViewModel: SimpleTestViewModel by viewModel()
     private val navigator: Navigator by inject()
-    private lateinit var tasksList: List<String>
-    private lateinit var taskTimeList: List<String>
     private lateinit var backCallback: OnBackPressedCallback
-    var isExpanded = false
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -79,13 +77,21 @@ class SimpleTestResultFragment : Fragment() {
 
     private fun initExitButton() = with(binding) {
         exitTestsButton.setOnClickListener {
-            navigator.returnToCategoryDetails()
+            showDialog(
+                getString(R.string.exit_dialog_title),
+                getString(R.string.exit_dialog_message_text),
+                { navigator.returnToCategoryDetails() }
+            )
         }
     }
 
     private fun initNewTestButton() = with(binding) {
         newTestButton.setOnClickListener {
-            navigator.navigateUp()
+            showDialog(
+                getString(R.string.new_test_dialog_title),
+                getString(R.string.new_test_dialog_message_text),
+                { navigator.navigateUp() }
+            )
         }
     }
 
@@ -154,13 +160,35 @@ class SimpleTestResultFragment : Fragment() {
     private fun systemBackPressSettings() {
         backCallback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                navigator.returnToCategoryDetails()
+                showDialog(
+                    getString(R.string.exit_dialog_title),
+                    getString(R.string.exit_dialog_message_text),
+                    { navigator.returnToCategoryDetails() }
+                )
             }
         }
         requireActivity().onBackPressedDispatcher.addCallback(
             viewLifecycleOwner,
             backCallback
         )
+    }
+
+    private fun showDialog(
+        title: String,
+        message: String,
+        navigation: () -> Unit
+    ) {
+        MaterialAlertDialogBuilder(requireActivity())
+            .setTitle(title)
+            .setMessage(message)
+            .setPositiveButton(getString(R.string.dialog_positive_button_text)) { _, _ ->
+                navigation.invoke()
+            }
+            .setNegativeButton(getString(R.string.dialog_negative_button_text)) { dialog, _ ->
+                dialog.dismiss()
+            }
+            .create()
+            .show()
     }
 
     override fun onDestroy() {
