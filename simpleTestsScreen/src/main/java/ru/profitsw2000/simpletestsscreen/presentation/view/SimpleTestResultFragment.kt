@@ -69,6 +69,24 @@ class SimpleTestResultFragment : Fragment() {
         }
     }
 
+    private fun initExpandDetailsImageView() = with(binding) {
+        moreDetailsImageView.setOnClickListener {
+            simpleTestViewModel.showHideDetails()
+        }
+    }
+
+    private fun initQuitButton() = with(binding) {
+        exitTestsButton.setOnClickListener {
+
+        }
+    }
+
+    private fun initNewTestButton() = with(binding) {
+        newTestButton.setOnClickListener {
+            navigator.navigateUp()
+        }
+    }
+
     private fun renderData(result: PrimitiveTestResultUiModel?) {
         result?.let {
             populateMainViews(it)
