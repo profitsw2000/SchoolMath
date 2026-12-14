@@ -30,6 +30,10 @@ class AppNavigator : Navigator {
         navController?.navigate(R.id.action_category_test_to_simple_test_screen, bundle)
     }
 
+    override fun navigateToSimpleTestResultScreen() {
+        navController?.navigate(ru.profitsw2000.simpletestsscreen.R.id.action_test_to_test_result)
+    }
+
     override fun returnToCategoryDetails() {
         navController?.popBackStack(
             destinationId = ru.profitsw2000.mainscreen.R.id.category_details_screen,
