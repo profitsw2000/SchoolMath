@@ -7,4 +7,17 @@
     <string name="primitive_test_interruption_dialog_message">Вы действительно хотите выйти и завершить тест?</string>
     <string name="dialog_positive_button_text">Да</string>
     <string name="dialog_negative_button_text">Нет</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="total_task_number_item_title">Заданий:</string>
+    <string name="right_answer_tasks_number_title_text">Решено:</string>
+    <string name="test_assessment_title_text">Оценка:</string>
+    <string name="test_exec_time_title_text">Время выполнения:</string>
+    <string name="test_complexity_level_title_text">Уровень:</string>
+    <string name="more_details_text">Подробнее</string>
+    <string name="exit_button_text">ВЫЙТИ</string>
+    <string name="exit_dialog_title">Выход</string>
+    <string name="exit_dialog_message_text">Вы уверены, что хотите выйти?</string>
+    <string name="new_test_dialog_title">Новый тест</string>
+    <string name="new_test_dialog_message_text">Вы уверены, что хотите начать новый тест?</string>
 </resources>

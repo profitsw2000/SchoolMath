@@ -10,4 +10,7 @@ interface Navigator {
 
     fun navigateToSimpleTestScreen(categoryId: Int)
 
+    fun navigateToSimpleTestResultScreen()
+
+    fun returnToCategoryDetails()
 }

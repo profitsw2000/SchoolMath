@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/simple_test_graph"
     app:startDestination="@id/simple_test_screen">
 
@@ -13,6 +14,16 @@
             android:name="categoryId"
             app:argType="integer"/>
 
+        <action
+            android:id="@+id/action_test_to_test_result"
+            app:destination="@+id/simple_test_result_screen"/>
+
     </fragment>
+
+    <fragment
+        android:id="@+id/simple_test_result_screen"
+        android:name="ru.profitsw2000.simpletestsscreen.presentation.view.SimpleTestResultFragment"
+        android:label="Результат"
+        tools:layout="@layout/fragment_simple_test_result"/>
 
 </navigation>

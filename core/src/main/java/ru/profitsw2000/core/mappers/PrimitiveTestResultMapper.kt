@@ -18,7 +18,8 @@ class PrimitiveTestResultMapper {
             firstOperandsList = firstOperandListFromModel(primitiveTestResultModel.primitiveMathTaskModelList),
             secondOperandList = secondOperandListFromModel(primitiveTestResultModel.primitiveMathTaskModelList),
             testResultList = primitiveTestResultModel.testResultsList,
-            testTasksTimeList = primitiveTestResultModel.testTasksTimeList
+            testTasksTimeList = primitiveTestResultModel.testTasksTimeList,
+            date = primitiveTestResultModel.testDate
         )
     }
 
@@ -36,7 +37,8 @@ class PrimitiveTestResultMapper {
                 primitiveTestResultEntity.primitiveMathOperationType
             ),
             testResultsList = primitiveTestResultEntity.testResultList,
-            testTasksTimeList = primitiveTestResultEntity.testTasksTimeList
+            testTasksTimeList = primitiveTestResultEntity.testTasksTimeList,
+            testDate = primitiveTestResultEntity.date
         )
     }
 

@@ -7,6 +7,7 @@ import androidx.room.TypeConverters
 import ru.profitsw2000.core.model.PrimitiveTestSettingsModel
 import ru.profitsw2000.core.room.mappers.MathOperationTypeConverter
 import ru.profitsw2000.core.utils.PrimitiveMathOperationType
+import java.util.Date
 
 @Entity(tableName = "test results")
 data class PrimitiveTestResultEntity(
@@ -22,5 +23,6 @@ data class PrimitiveTestResultEntity(
     val firstOperandsList: List<Int>,
     val secondOperandList: List<Int>,
     val testResultList: List<Int>,
-    val testTasksTimeList: List<Int>
+    val testTasksTimeList: List<Int>,
+    val date: Date
 )
