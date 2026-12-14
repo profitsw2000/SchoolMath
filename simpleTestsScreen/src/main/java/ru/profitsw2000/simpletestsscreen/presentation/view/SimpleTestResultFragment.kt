@@ -45,11 +45,14 @@ class SimpleTestResultFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?){
         super.onViewCreated(view, savedInstanceState)
-
+        initViews()
+        observeFlows()
     }
 
     private fun initViews() {
-
+        initExpandDetailsImageView()
+        initExitButton()
+        initNewTestButton()
     }
 
     private fun observeFlows() {
@@ -90,7 +93,10 @@ class SimpleTestResultFragment : Fragment() {
             showDialog(
                 getString(R.string.new_test_dialog_title),
                 getString(R.string.new_test_dialog_message_text),
-                { navigator.navigateUp() }
+                {
+                    backCallback.isEnabled = false
+                    navigator.navigateUp()
+                }
             )
         }
     }
