@@ -7,6 +7,7 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import ru.profitsw2000.core.room.dao.PrimitiveTestResultDao
 import ru.profitsw2000.core.room.entity.PrimitiveTestResultEntity
+import ru.profitsw2000.core.room.mappers.DateConverter
 import ru.profitsw2000.core.room.mappers.IntListConverter
 import ru.profitsw2000.core.room.mappers.MathOperationTypeConverter
 
@@ -17,7 +18,8 @@ import ru.profitsw2000.core.room.mappers.MathOperationTypeConverter
 )
 @TypeConverters(
     MathOperationTypeConverter::class,
-    IntListConverter::class
+    IntListConverter::class,
+    DateConverter::class
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract val primitiveTestResultDao: PrimitiveTestResultDao
