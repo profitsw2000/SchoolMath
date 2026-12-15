@@ -11,5 +11,6 @@ data class PrimitiveTestResultUiModel(
     val testComplexityLevel: Int,
     val extraFieldNumber: Int?,
     val taskList: List<String>,
-    val taskTimeExecutionList: List<String>
+    val taskTimeExecutionList: List<String>,
+    val isCorrectTaskResultList: List<Boolean>
 )
