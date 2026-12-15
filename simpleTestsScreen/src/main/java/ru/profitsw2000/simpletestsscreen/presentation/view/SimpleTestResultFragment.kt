@@ -1,5 +1,6 @@
 package ru.profitsw2000.simpletestsscreen.presentation.view
 
+import android.content.res.Resources
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -146,8 +147,11 @@ class SimpleTestResultFragment : Fragment() {
         totalTasksNumberTextView.text = result.testTotalTaskNumber
         rightAnswerTasksNumberTextView.text = result.testRightAnswersNumber
         testAssessmentTextView.text = result.testAssessment
+        testAssessmentTitleTextView.setTextColor(getAssessmentTextColor(result.testAssessment))
+        testAssessmentTextView.setTextColor(getAssessmentTextColor(result.testAssessment))
         testExecTimeTextView.text = result.testTotalTimeExecution
         testComplexityLevelTextView.text = getTestComplexityString(result.testComplexityLevel)
+        testComplexityLevelTextView.setTextColor(resources.getColor(ru.profitsw2000.core.R.color.emerald_green))
         result.extraFieldNumber?.let {
             extraFieldTitleTextView.text = resources.getString(ru.profitsw2000.core.R.string.primitive_test_extra_settings_limit_number, it)
             extraFieldTitleTextView.visibility = View.VISIBLE
@@ -161,6 +165,16 @@ class SimpleTestResultFragment : Fragment() {
             GENERAL_TEST_MIDDLE_COMPLEXITY_CODE -> resources.getString(ru.profitsw2000.core.R.string.middle_complexity_task_settings_text)
             GENERAL_TEST_HARD_COMPLEXITY_CODE -> resources.getString(ru.profitsw2000.core.R.string.hard_complexity_task_settings_text)
             else -> resources.getString(ru.profitsw2000.core.R.string.light_complexity_task_settings_text)
+        }
+    }
+
+    private fun getAssessmentTextColor(assessmentText: String): Int {
+        return when(assessmentText) {
+            "2" -> resources.getColor(ru.profitsw2000.core.R.color.red)
+            "3" -> resources.getColor(ru.profitsw2000.core.R.color.royal_blue)
+            "4" -> resources.getColor(ru.profitsw2000.core.R.color.yellow)
+            "5" -> resources.getColor(ru.profitsw2000.core.R.color.emerald_green)
+            else -> resources.getColor(ru.profitsw2000.core.R.color.red)
         }
     }
 
