@@ -148,7 +148,7 @@ class SimpleTestViewModel(
                     it.copy(taskTime = currentTaskTime)
                 }
                 if (currentTaskTime >= totalTaskTime) {
-                    nextTask(-1)
+                    appendAnswerResult(-1)
                     break
                 }
             }
