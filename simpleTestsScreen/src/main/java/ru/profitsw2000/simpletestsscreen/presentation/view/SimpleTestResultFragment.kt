@@ -95,7 +95,7 @@ class SimpleTestResultFragment : Fragment() {
                 getString(R.string.new_test_dialog_title),
                 getString(R.string.new_test_dialog_message_text),
                 {
-                    backCallback.isEnabled = false
+                    //backCallback.isEnabled = false
                     navigator.navigateUp()
                 }
             )
@@ -185,11 +185,14 @@ class SimpleTestResultFragment : Fragment() {
         message: String,
         navigation: () -> Unit
     ) {
-        MaterialAlertDialogBuilder(requireActivity())
+        MaterialAlertDialogBuilder(requireContext())
             .setTitle(title)
             .setMessage(message)
-            .setPositiveButton(getString(R.string.dialog_positive_button_text)) { _, _ ->
-                navigation.invoke()
+            .setPositiveButton(getString(R.string.dialog_positive_button_text)) { dialog, _ ->
+                dialog.dismiss()
+                view?.post {
+                    navigation.invoke()
+                }
             }
             .setNegativeButton(getString(R.string.dialog_negative_button_text)) { dialog, _ ->
                 dialog.dismiss()

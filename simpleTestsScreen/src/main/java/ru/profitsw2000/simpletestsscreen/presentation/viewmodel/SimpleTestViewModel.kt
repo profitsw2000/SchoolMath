@@ -37,7 +37,6 @@ import ru.profitsw2000.simpletestsscreen.utils.THREE_ASSESSMENT_RIGHT_ANSWERS_PE
 import ru.profitsw2000.simpletestsscreen.utils.TWO_ASSESSMENT
 import ru.profitsw2000.simpletestsscreen.utils.TWO_ASSESSMENT_RIGHT_ANSWERS_PERCENTAGE
 import java.text.SimpleDateFormat
-import java.time.LocalDate
 import java.util.Date
 import java.util.Locale
 
@@ -101,6 +100,10 @@ class SimpleTestViewModel(
         _taskDetailsIsExpandedFlow.update {
             false
         }
+    }
+
+    fun resetUiFlow() {
+        _primitiveTestUiStateFlow.update { PrimitiveTestUiStateModel() }
     }
 
     private suspend fun setInitialState(

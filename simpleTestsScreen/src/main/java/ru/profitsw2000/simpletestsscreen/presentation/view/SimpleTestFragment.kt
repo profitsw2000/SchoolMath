@@ -1,7 +1,6 @@
 package ru.profitsw2000.simpletestsscreen.presentation.view
 
 import android.os.Bundle
-import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.Menu
@@ -12,8 +11,6 @@ import android.view.ViewGroup
 import android.widget.EditText
 import androidx.activity.OnBackPressedCallback
 import androidx.core.view.MenuProvider
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -21,7 +18,6 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.navigation.koinNavGraphViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.profitsw2000.core.utils.ADDITION_CATEGORY_CODE
 import ru.profitsw2000.core.utils.DIVISION_CATEGORY_CODE
 import ru.profitsw2000.core.utils.MULTIPLICATION_CATEGORY_CODE
@@ -147,7 +143,7 @@ class SimpleTestFragment : Fragment() {
 
     private fun checkTestCompletion(state: PrimitiveTestUiStateModel) {
         if (state.testIsCompleted && state.testSettingsIsLoaded) {
-            Log.d("VVV", "checkTestCompletion: ")
+            simpleTestViewModel.resetUiFlow()
             navigator.navigateToSimpleTestResultScreen()
         }
     }
@@ -230,9 +226,9 @@ class SimpleTestFragment : Fragment() {
     private fun clearEditText(editText: EditText) {
         editText.background = resources.getDrawable(R.drawable.answer_input_background)
         editText.text.clear()
-        editText.clearFocus()
+/*        editText.clearFocus()
         WindowCompat.getInsetsController(requireActivity().window, editText)
-            .hide(WindowInsetsCompat.Type.ime())
+            .hide(WindowInsetsCompat.Type.ime())*/
     }
 
     private fun getOperationTypeFromCategoryId(categoryId: Int): PrimitiveMathOperationType {
