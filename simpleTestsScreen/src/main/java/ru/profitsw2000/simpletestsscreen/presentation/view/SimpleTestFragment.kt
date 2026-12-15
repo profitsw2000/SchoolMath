@@ -1,6 +1,7 @@
 package ru.profitsw2000.simpletestsscreen.presentation.view
 
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.Menu
@@ -19,6 +20,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
+import org.koin.androidx.navigation.koinNavGraphViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.profitsw2000.core.utils.ADDITION_CATEGORY_CODE
 import ru.profitsw2000.core.utils.DIVISION_CATEGORY_CODE
@@ -37,7 +39,7 @@ class SimpleTestFragment : Fragment() {
     private var _binding: FragmentSimpleTestBinding? = null
     private val binding
         get() = _binding!!
-    private val simpleTestViewModel: SimpleTestViewModel by viewModel()
+    private val simpleTestViewModel: SimpleTestViewModel by koinNavGraphViewModel(R.id.simple_test_graph)
     private val navigator: Navigator by inject()
 
     override fun onCreateView(
@@ -144,7 +146,10 @@ class SimpleTestFragment : Fragment() {
     }
 
     private fun checkTestCompletion(state: PrimitiveTestUiStateModel) {
-        if (state.testIsCompleted && state.testSettingsIsLoaded) navigator.navigateToSimpleTestResultScreen()
+        if (state.testIsCompleted && state.testSettingsIsLoaded) {
+            Log.d("VVV", "checkTestCompletion: ")
+            navigator.navigateToSimpleTestResultScreen()
+        }
     }
 
     private fun populateViews(state: PrimitiveTestUiStateModel) {

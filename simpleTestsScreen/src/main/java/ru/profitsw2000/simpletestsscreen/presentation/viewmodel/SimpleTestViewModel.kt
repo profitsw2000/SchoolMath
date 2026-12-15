@@ -185,11 +185,12 @@ class SimpleTestViewModel(
         testJob?.cancel()
         _primitiveTestUiStateFlow.update {
             it.copy(
-                testSettingsIsLoaded = false,
+                testSettingsIsLoaded = true,
                 testIsCompleted = true
             )
         }
-        saveResultToDatabase()
+        getPrimitiveTestResultModel()
+        //saveResultToDatabase()
         resetAll()
     }
 
@@ -268,7 +269,7 @@ class SimpleTestViewModel(
     private fun resetAll() {
         testJob?.cancel()
         testJob = null
-        _primitiveTestUiStateFlow.update { PrimitiveTestUiStateModel() }
+        //_primitiveTestUiStateFlow.update { PrimitiveTestUiStateModel() }
     }
 
     private fun getTaskListString(

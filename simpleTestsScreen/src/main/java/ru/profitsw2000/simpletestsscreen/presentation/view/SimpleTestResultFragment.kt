@@ -30,7 +30,7 @@ class SimpleTestResultFragment : Fragment() {
     private var _binding: FragmentSimpleTestResultBinding? = null
     private val binding
         get() = _binding!!
-    private val simpleTestViewModel: SimpleTestViewModel by viewModel()
+    private val simpleTestViewModel: SimpleTestViewModel by koinNavGraphViewModel(R.id.simple_test_graph)
     private val navigator: Navigator by inject()
     private lateinit var backCallback: OnBackPressedCallback
 
