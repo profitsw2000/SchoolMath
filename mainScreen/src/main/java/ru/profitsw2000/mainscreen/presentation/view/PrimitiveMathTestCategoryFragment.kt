@@ -11,6 +11,7 @@ import android.widget.TextView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.navigation.koinNavGraphViewModel
@@ -62,7 +63,8 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
     private fun initViews() = with(binding) {
         initIcons()
         newTestButton.setOnClickListener {
-            navigator.navigateToSimpleTestScreen(mainViewModel.selectedPrimitiveMathOperationTypeCode)
+            //navigator.navigateToSimpleTestScreen(mainViewModel.selectedPrimitiveMathOperationTypeCode)
+            chooseAction(mainViewModel.selectedPrimitiveMathOperationTypeCode)
         }
     }
 
@@ -216,6 +218,23 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
             DIVISION_CATEGORY_CODE -> ""
             else -> ""
         }
+    }
+
+    private fun chooseAction(categoryCode: Int) {
+        when(categoryCode) {
+           ADDITION_CATEGORY_CODE -> navigator.navigateToSimpleTestScreen(categoryCode)
+           else -> showSuspensionDialog()
+        }
+    }
+
+    private fun showSuspensionDialog() {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(getString(R.string.info_dialog_title))
+            .setMessage(getString(R.string.suspension_info_dialog_message))
+            .setNeutralButton(getString(R.string.dialog_button_text)) { dialog, _ ->
+                dialog.dismiss()
+            }
+            .show()
     }
 
     override fun onDestroyView() {
