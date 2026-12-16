@@ -43,10 +43,11 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
     private val mainViewModel: MainViewModel by koinNavGraphViewModel(R.id.main_screen_graph)
     private val navigator: Navigator by inject()
 
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         _binding =
             FragmentPrimitiveMathTestCategoryBinding.bind(
                 inflater.inflate(R.layout.fragment_primitive_math_test_category, container, false)
@@ -56,6 +57,11 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        if (savedInstanceState == null) {
+            mainViewModel.loadCategoryHistory()
+            mainViewModel.loadCategorySettings()
+            Log.d("VVV", "onViewCreated: ")
+        }
         initViews()
         observeFlows()
     }

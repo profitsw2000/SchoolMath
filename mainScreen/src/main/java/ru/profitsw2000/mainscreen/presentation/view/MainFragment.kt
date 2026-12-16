@@ -32,8 +32,6 @@ class MainFragment : Fragment() {
     private val navigator: Navigator by inject()
     private val adapter = CategoriesAdapter { categoryId ->
         mainViewModel.setCategory(categoryId)
-        mainViewModel.loadCategoryHistory()
-        mainViewModel.loadCategorySettings()
         navigator.navigateToCategoryDetails()
     }
 
