@@ -26,6 +26,9 @@ dependencies {
     implementation(libs.androidx.paging)
     implementation(libs.kotlinx.serialization)
     implementation(libs.datastore.preferences)
+    //Koin
+    implementation(libs.koin)
+    implementation(libs.koin.insert)
     //Тесты
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

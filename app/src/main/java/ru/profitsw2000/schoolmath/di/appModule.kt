@@ -7,10 +7,6 @@ import ru.profitsw2000.navigator.Navigator
 import ru.profitsw2000.schoolmath.navigation.AppNavigator
 
 val appModule = module {
-    single {
-        AppDatabase.create(androidContext())
-        AppDatabase.getInstance()
-    }
     single { AppNavigator() }
     single<Navigator> { get<AppNavigator>() }
 }

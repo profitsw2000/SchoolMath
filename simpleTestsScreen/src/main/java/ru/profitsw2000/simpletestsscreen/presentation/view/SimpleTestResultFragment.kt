@@ -1,5 +1,6 @@
 package ru.profitsw2000.simpletestsscreen.presentation.view
 
+import android.content.res.Resources
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -24,13 +25,14 @@ import ru.profitsw2000.simpletestsscreen.data.domain.model.PrimitiveTestResultUi
 import ru.profitsw2000.simpletestsscreen.databinding.FragmentSimpleTestResultBinding
 import ru.profitsw2000.simpletestsscreen.databinding.TaskDetailsItemBinding
 import ru.profitsw2000.simpletestsscreen.presentation.viewmodel.SimpleTestViewModel
+import java.util.TimerTask
 
 class SimpleTestResultFragment : Fragment() {
 
     private var _binding: FragmentSimpleTestResultBinding? = null
     private val binding
         get() = _binding!!
-    private val simpleTestViewModel: SimpleTestViewModel by viewModel()
+    private val simpleTestViewModel: SimpleTestViewModel by koinNavGraphViewModel(R.id.simple_test_graph)
     private val navigator: Navigator by inject()
     private lateinit var backCallback: OnBackPressedCallback
 
@@ -95,7 +97,7 @@ class SimpleTestResultFragment : Fragment() {
                 getString(R.string.new_test_dialog_title),
                 getString(R.string.new_test_dialog_message_text),
                 {
-                    backCallback.isEnabled = false
+                    //backCallback.isEnabled = false
                     navigator.navigateUp()
                 }
             )
@@ -105,7 +107,7 @@ class SimpleTestResultFragment : Fragment() {
     private fun renderData(result: PrimitiveTestResultUiModel?) {
         result?.let {
             populateMainViews(it)
-            populateTaskDetails(it.taskList, it.taskTimeExecutionList)
+            populateTaskDetails(it.taskList, it.taskTimeExecutionList, it.isCorrectTaskResultList)
         }
     }
 
@@ -117,7 +119,11 @@ class SimpleTestResultFragment : Fragment() {
         taskDetailsLinearLayout.visibility = if (isExpanded) View.VISIBLE else View.GONE
     }
 
-    private fun populateTaskDetails(taskList: List<String>, timeExecList: List<String>) {
+    private fun populateTaskDetails(
+        taskList: List<String>,
+        timeExecList: List<String>,
+        taskCorrectnessList: List<Boolean>
+    ) {
         val container = binding.taskDetailsLinearLayout
 
         // 1. Очищаем старые View, чтобы они не дублировались при перерисовке
@@ -126,13 +132,17 @@ class SimpleTestResultFragment : Fragment() {
         val inflater = LayoutInflater.from(requireContext())
 
         // 2. Проходим по спискам (zip безопасно объединяет два списка по минимальной длине)
-        taskList.zip(timeExecList).forEach { (task, time) ->
+        taskList.forEachIndexed { index, task ->
             // "Надуваем" XML-макет через сгенерированный Binding
             val itemBinding = TaskDetailsItemBinding.inflate(inflater, container, false)
 
             // Заполняем данными
             itemBinding.taskTextView.text = task
-            itemBinding.taskTimeExecTextView.text = time
+            itemBinding.taskTimeExecTextView.text = timeExecList[index]
+            if (!taskCorrectnessList[index]) {
+                itemBinding.taskTextView.setTextColor(resources.getColor(ru.profitsw2000.core.R.color.red))
+                itemBinding.taskTimeExecTextView.setTextColor(resources.getColor(ru.profitsw2000.core.R.color.red))
+            }
 
             // 3. Добавляем готовый LinearLayout в контейнер
             container.addView(itemBinding.root)
@@ -146,8 +156,11 @@ class SimpleTestResultFragment : Fragment() {
         totalTasksNumberTextView.text = result.testTotalTaskNumber
         rightAnswerTasksNumberTextView.text = result.testRightAnswersNumber
         testAssessmentTextView.text = result.testAssessment
+        testAssessmentTitleTextView.setTextColor(getAssessmentTextColor(result.testAssessment))
+        testAssessmentTextView.setTextColor(getAssessmentTextColor(result.testAssessment))
         testExecTimeTextView.text = result.testTotalTimeExecution
         testComplexityLevelTextView.text = getTestComplexityString(result.testComplexityLevel)
+        testComplexityLevelTextView.setTextColor(resources.getColor(ru.profitsw2000.core.R.color.emerald_green))
         result.extraFieldNumber?.let {
             extraFieldTitleTextView.text = resources.getString(ru.profitsw2000.core.R.string.primitive_test_extra_settings_limit_number, it)
             extraFieldTitleTextView.visibility = View.VISIBLE
@@ -161,6 +174,16 @@ class SimpleTestResultFragment : Fragment() {
             GENERAL_TEST_MIDDLE_COMPLEXITY_CODE -> resources.getString(ru.profitsw2000.core.R.string.middle_complexity_task_settings_text)
             GENERAL_TEST_HARD_COMPLEXITY_CODE -> resources.getString(ru.profitsw2000.core.R.string.hard_complexity_task_settings_text)
             else -> resources.getString(ru.profitsw2000.core.R.string.light_complexity_task_settings_text)
+        }
+    }
+
+    private fun getAssessmentTextColor(assessmentText: String): Int {
+        return when(assessmentText) {
+            "2" -> resources.getColor(ru.profitsw2000.core.R.color.red)
+            "3" -> resources.getColor(ru.profitsw2000.core.R.color.royal_blue)
+            "4" -> resources.getColor(ru.profitsw2000.core.R.color.yellow)
+            "5" -> resources.getColor(ru.profitsw2000.core.R.color.emerald_green)
+            else -> resources.getColor(ru.profitsw2000.core.R.color.red)
         }
     }
 
@@ -185,11 +208,14 @@ class SimpleTestResultFragment : Fragment() {
         message: String,
         navigation: () -> Unit
     ) {
-        MaterialAlertDialogBuilder(requireActivity())
+        MaterialAlertDialogBuilder(requireContext())
             .setTitle(title)
             .setMessage(message)
-            .setPositiveButton(getString(R.string.dialog_positive_button_text)) { _, _ ->
-                navigation.invoke()
+            .setPositiveButton(getString(R.string.dialog_positive_button_text)) { dialog, _ ->
+                dialog.dismiss()
+                view?.post {
+                    navigation.invoke()
+                }
             }
             .setNegativeButton(getString(R.string.dialog_negative_button_text)) { dialog, _ ->
                 dialog.dismiss()

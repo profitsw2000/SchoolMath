@@ -18,7 +18,7 @@ class AppNavigator : Navigator {
     }
 
     override fun navigateUp() {
-        navController?.navigateUp()
+        navController?.popBackStack()
     }
 
     override fun navigateToCategoryDetails() {

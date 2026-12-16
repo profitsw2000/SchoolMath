@@ -319,7 +319,6 @@
                     android:id="@+id/more_details_linear_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="@dimen/card_layouts_standard_vertical_margin"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
@@ -329,7 +328,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="@dimen/card_layouts_item_standard_horizontal_margin"
-                        tools:text="@string/more_details_text"
+                        android:text="@string/more_details_text"
                         android:textColor="@color/wood_smoke"
                         android:textSize="@dimen/card_layouts_title_text_size"
                         app:fontFamily="@font/yanone_caffesatz"
@@ -351,6 +350,7 @@
                     android:id="@+id/task_details_linear_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/card_layouts_standard_vertical_margin"
                     android:visibility="gone"
                     android:orientation="vertical"/>
 

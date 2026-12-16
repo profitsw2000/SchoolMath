@@ -11,15 +11,13 @@ import android.view.ViewGroup
 import android.widget.EditText
 import androidx.activity.OnBackPressedCallback
 import androidx.core.view.MenuProvider
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import org.koin.androidx.navigation.koinNavGraphViewModel
 import ru.profitsw2000.core.utils.ADDITION_CATEGORY_CODE
 import ru.profitsw2000.core.utils.DIVISION_CATEGORY_CODE
 import ru.profitsw2000.core.utils.MULTIPLICATION_CATEGORY_CODE
@@ -37,7 +35,7 @@ class SimpleTestFragment : Fragment() {
     private var _binding: FragmentSimpleTestBinding? = null
     private val binding
         get() = _binding!!
-    private val simpleTestViewModel: SimpleTestViewModel by viewModel()
+    private val simpleTestViewModel: SimpleTestViewModel by koinNavGraphViewModel(R.id.simple_test_graph)
     private val navigator: Navigator by inject()
 
     override fun onCreateView(
@@ -144,7 +142,10 @@ class SimpleTestFragment : Fragment() {
     }
 
     private fun checkTestCompletion(state: PrimitiveTestUiStateModel) {
-        if (state.testIsCompleted && state.testSettingsIsLoaded) navigator.navigateToSimpleTestResultScreen()
+        if (state.testIsCompleted && state.testSettingsIsLoaded) {
+            simpleTestViewModel.resetUiFlow()
+            navigator.navigateToSimpleTestResultScreen()
+        }
     }
 
     private fun populateViews(state: PrimitiveTestUiStateModel) {
@@ -225,9 +226,9 @@ class SimpleTestFragment : Fragment() {
     private fun clearEditText(editText: EditText) {
         editText.background = resources.getDrawable(R.drawable.answer_input_background)
         editText.text.clear()
-        editText.clearFocus()
+/*        editText.clearFocus()
         WindowCompat.getInsetsController(requireActivity().window, editText)
-            .hide(WindowInsetsCompat.Type.ime())
+            .hide(WindowInsetsCompat.Type.ime())*/
     }
 
     private fun getOperationTypeFromCategoryId(categoryId: Int): PrimitiveMathOperationType {
