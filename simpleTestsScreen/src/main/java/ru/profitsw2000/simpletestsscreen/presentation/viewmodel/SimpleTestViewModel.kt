@@ -37,7 +37,6 @@ import ru.profitsw2000.simpletestsscreen.utils.THREE_ASSESSMENT_RIGHT_ANSWERS_PE
 import ru.profitsw2000.simpletestsscreen.utils.TWO_ASSESSMENT
 import ru.profitsw2000.simpletestsscreen.utils.TWO_ASSESSMENT_RIGHT_ANSWERS_PERCENTAGE
 import java.text.SimpleDateFormat
-import java.time.LocalDate
 import java.util.Date
 import java.util.Locale
 
@@ -103,6 +102,10 @@ class SimpleTestViewModel(
         }
     }
 
+    fun resetUiFlow() {
+        _primitiveTestUiStateFlow.update { PrimitiveTestUiStateModel() }
+    }
+
     private suspend fun setInitialState(
         primitiveMathOperationType: PrimitiveMathOperationType
     ) {
@@ -148,7 +151,7 @@ class SimpleTestViewModel(
                     it.copy(taskTime = currentTaskTime)
                 }
                 if (currentTaskTime >= totalTaskTime) {
-                    nextTask(-1)
+                    appendAnswerResult(-1)
                     break
                 }
             }
@@ -185,10 +188,11 @@ class SimpleTestViewModel(
         testJob?.cancel()
         _primitiveTestUiStateFlow.update {
             it.copy(
-                testSettingsIsLoaded = false,
+                testSettingsIsLoaded = true,
                 testIsCompleted = true
             )
         }
+        getPrimitiveTestResultModel()
         saveResultToDatabase()
         resetAll()
     }
@@ -226,7 +230,8 @@ class SimpleTestViewModel(
                 result.primitiveMathTaskModelList,
                 result.testResultsList
             ),
-            taskTimeExecutionList = getTaskExecutionTimeStringList(result.testTasksTimeList)
+            taskTimeExecutionList = getTaskExecutionTimeStringList(result.testTasksTimeList),
+            isCorrectTaskResultList = getTaskCorrectnessList(result.primitiveMathTaskModelList, result.testResultsList)
         )
         return result
     }
@@ -268,7 +273,6 @@ class SimpleTestViewModel(
     private fun resetAll() {
         testJob?.cancel()
         testJob = null
-        _primitiveTestUiStateFlow.update { PrimitiveTestUiStateModel() }
     }
 
     private fun getTaskListString(
@@ -296,6 +300,33 @@ class SimpleTestViewModel(
             }
         }
         return taskListString
+    }
+
+    private fun getTaskCorrectnessList(
+        taskList: List<PrimitiveMathTaskModel>,
+        taskResulList: List<Int>
+    ): List<Boolean> {
+        val taskCorrectnessList = mutableListOf<Boolean>()
+
+        taskList.zip(taskResulList).forEach { (task, result) ->
+            taskCorrectnessList.add(
+                getPrimitiveMathOperationResult(task.firstOperand, task.secondOperand, task.primitiveMathOperationType) == result
+            )
+        }
+        return taskCorrectnessList
+    }
+
+    private fun getPrimitiveMathOperationResult(
+        firstOperand: Int,
+        secondOperand: Int,
+        primitiveMathOperationType: PrimitiveMathOperationType
+    ): Int {
+        return when(primitiveMathOperationType) {
+            PrimitiveMathOperationType.ADDITION -> firstOperand + secondOperand
+            PrimitiveMathOperationType.SUBTRACTION -> firstOperand - secondOperand
+            PrimitiveMathOperationType.MULTIPLICATION -> firstOperand * secondOperand
+            PrimitiveMathOperationType.DIVISION -> firstOperand/secondOperand
+        }
     }
 
     private fun getOperationSign(primitiveMathOperationType: PrimitiveMathOperationType): String {

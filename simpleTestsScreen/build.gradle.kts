@@ -24,4 +24,9 @@ dependencies {
     //Koin
     implementation(libs.koin)
     implementation(libs.koin.insert)
+    //Room
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
+    implementation(libs.room.paging)
+    ksp(libs.androidx.room.compiler)
 }

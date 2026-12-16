@@ -11,6 +11,7 @@ import android.widget.TextView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.navigation.koinNavGraphViewModel
@@ -25,6 +26,7 @@ import ru.profitsw2000.core.utils.GENERAL_TEST_NORMAL_COMPLEXITY_CODE
 import ru.profitsw2000.core.utils.MULTIPLICATION_CATEGORY_CODE
 import ru.profitsw2000.core.utils.SUBTRACTION_CATEGORY_CODE
 import ru.profitsw2000.mainscreen.R
+import ru.profitsw2000.mainscreen.data.model.PrimitiveTestHistoryCardModel
 import ru.profitsw2000.mainscreen.data.model.PrimitiveTestSettingsCardModel
 import ru.profitsw2000.mainscreen.databinding.FragmentPrimitiveMathTestCategoryBinding
 import ru.profitsw2000.mainscreen.presentation.uiState.CategoryHistoryUiState
@@ -41,10 +43,11 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
     private val mainViewModel: MainViewModel by koinNavGraphViewModel(R.id.main_screen_graph)
     private val navigator: Navigator by inject()
 
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         _binding =
             FragmentPrimitiveMathTestCategoryBinding.bind(
                 inflater.inflate(R.layout.fragment_primitive_math_test_category, container, false)
@@ -54,6 +57,11 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        if (savedInstanceState == null) {
+            mainViewModel.loadCategoryHistory()
+            mainViewModel.loadCategorySettings()
+            Log.d("VVV", "onViewCreated: ")
+        }
         initViews()
         observeFlows()
     }
@@ -61,7 +69,8 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
     private fun initViews() = with(binding) {
         initIcons()
         newTestButton.setOnClickListener {
-            navigator.navigateToSimpleTestScreen(mainViewModel.selectedPrimitiveMathOperationTypeCode)
+            //navigator.navigateToSimpleTestScreen(mainViewModel.selectedPrimitiveMathOperationTypeCode)
+            chooseAction(mainViewModel.selectedPrimitiveMathOperationTypeCode)
         }
     }
 
@@ -101,7 +110,7 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
         when(categoryHistoryUiState) {
             CategoryHistoryUiState.Error -> handleHistoryError()
             CategoryHistoryUiState.Loading -> {}
-            is CategoryHistoryUiState.Success -> setHistoryViews(categoryHistoryUiState.primitiveTestResultModelList)
+            is CategoryHistoryUiState.Success -> setHistoryViews(categoryHistoryUiState.primitiveTestHistoryCardModelList)
         }
     }
 
@@ -123,34 +132,37 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
         settingsErrorMessageTextView.visibility = View.VISIBLE
     }
 
-    private fun setHistoryViews(primitiveTestResultModelList: List<PrimitiveTestResultModel>) {
-        when(primitiveTestResultModelList.size) {
+    private fun setHistoryViews(primitiveTestHistoryCardModelList: List<PrimitiveTestHistoryCardModel>) {
+        when(primitiveTestHistoryCardModelList.size) {
             0 -> handleHistoryError()
-            else -> setHistoryLayouts(primitiveTestResultModelList)
+            else -> setHistoryLayouts(primitiveTestHistoryCardModelList)
         }
     }
 
     private fun setHistoryLayouts(
-        primitiveTestResultModelList: List<PrimitiveTestResultModel>
+        primitiveTestHistoryCardModelList: List<PrimitiveTestHistoryCardModel>
     ) = with(binding) {
         testResultsGroup.visibility = View.VISIBLE
         noLastTestsResultsErrorMessageTextView.visibility = View.GONE
 
-        primitiveTestResultModelList.forEachIndexed { index, model ->
+        primitiveTestHistoryCardModelList.forEachIndexed { index, model ->
             when(index) {
                 0 -> setHistoryView(
                     mathTestResultFirstLinearLayout,
                     assessmentFirstTextView,
+                    timeFirstTextView,
                     model
                 )
                 1 -> setHistoryView(
                     mathTestResultSecondLinearLayout,
                     assessmentSecondTextView,
+                    timeSecondTextView,
                     model
                 )
                 2 -> setHistoryView(
                     mathTestResultThirdLinearLayout,
                     assessmentThirdTextView,
+                    timeThirdTextView,
                     model
                 )
                 else -> {}
@@ -160,12 +172,13 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
 
     private fun setHistoryView(
         linearLayout: LinearLayout,
-        textView: TextView,
-        primitiveTestResultModel: PrimitiveTestResultModel
+        assessmentTextView: TextView,
+        timeTextView: TextView,
+        primitiveTestHistoryCardModel: PrimitiveTestHistoryCardModel
     ) {
         linearLayout.visibility = View.VISIBLE
-        textView.text =
-            "${primitiveTestResultModel.testAssessment} (${primitiveTestResultModel.correctAnswersNumber}/${primitiveTestResultModel.settingsModel.testTasksNumber})"
+        assessmentTextView.text = primitiveTestHistoryCardModel.assessment
+        timeTextView.text = primitiveTestHistoryCardModel.totalTimeExecution
     }
 
     private fun setSettingsViews(
@@ -192,11 +205,11 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
 
     private fun getTaskComplexityString(taskComplexityCode: Int): String {
         return when(taskComplexityCode) {
-            GENERAL_TEST_LIGHT_COMPLEXITY_CODE -> resources.getString(R.string.light_complexity_task_settings_text)
-            GENERAL_TEST_NORMAL_COMPLEXITY_CODE -> resources.getString(R.string.normal_complexity_task_settings_text)
-            GENERAL_TEST_MIDDLE_COMPLEXITY_CODE -> resources.getString(R.string.middle_complexity_task_settings_text)
-            GENERAL_TEST_HARD_COMPLEXITY_CODE -> resources.getString(R.string.hard_complexity_task_settings_text)
-            else -> resources.getString(R.string.light_complexity_task_settings_text)
+            GENERAL_TEST_LIGHT_COMPLEXITY_CODE -> resources.getString(ru.profitsw2000.core.R.string.light_complexity_task_settings_text)
+            GENERAL_TEST_NORMAL_COMPLEXITY_CODE -> resources.getString(ru.profitsw2000.core.R.string.normal_complexity_task_settings_text)
+            GENERAL_TEST_MIDDLE_COMPLEXITY_CODE -> resources.getString(ru.profitsw2000.core.R.string.middle_complexity_task_settings_text)
+            GENERAL_TEST_HARD_COMPLEXITY_CODE -> resources.getString(ru.profitsw2000.core.R.string.hard_complexity_task_settings_text)
+            else -> resources.getString(ru.profitsw2000.core.R.string.light_complexity_task_settings_text)
         }
     }
 
@@ -205,12 +218,29 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
         extraFieldNumber: Int
     ): String {
         return when(categoryCode) {
-            ADDITION_CATEGORY_CODE -> resources.getString(R.string.primitive_test_extra_settings_sum_under, extraFieldNumber)
+            ADDITION_CATEGORY_CODE -> resources.getString(ru.profitsw2000.core.R.string.primitive_test_extra_settings_sum_under, extraFieldNumber)
             SUBTRACTION_CATEGORY_CODE -> ""
             MULTIPLICATION_CATEGORY_CODE -> ""
             DIVISION_CATEGORY_CODE -> ""
             else -> ""
         }
+    }
+
+    private fun chooseAction(categoryCode: Int) {
+        when(categoryCode) {
+           ADDITION_CATEGORY_CODE -> navigator.navigateToSimpleTestScreen(categoryCode)
+           else -> showSuspensionDialog()
+        }
+    }
+
+    private fun showSuspensionDialog() {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(getString(R.string.info_dialog_title))
+            .setMessage(getString(R.string.suspension_info_dialog_message))
+            .setNeutralButton(getString(R.string.dialog_button_text)) { dialog, _ ->
+                dialog.dismiss()
+            }
+            .show()
     }
 
     override fun onDestroyView() {
