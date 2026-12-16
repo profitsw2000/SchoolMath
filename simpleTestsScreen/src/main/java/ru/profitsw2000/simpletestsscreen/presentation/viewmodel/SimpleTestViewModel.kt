@@ -193,7 +193,7 @@ class SimpleTestViewModel(
             )
         }
         getPrimitiveTestResultModel()
-        //saveResultToDatabase()
+        saveResultToDatabase()
         resetAll()
     }
 

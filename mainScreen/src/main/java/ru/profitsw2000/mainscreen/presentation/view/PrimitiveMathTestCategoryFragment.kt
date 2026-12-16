@@ -25,6 +25,7 @@ import ru.profitsw2000.core.utils.GENERAL_TEST_NORMAL_COMPLEXITY_CODE
 import ru.profitsw2000.core.utils.MULTIPLICATION_CATEGORY_CODE
 import ru.profitsw2000.core.utils.SUBTRACTION_CATEGORY_CODE
 import ru.profitsw2000.mainscreen.R
+import ru.profitsw2000.mainscreen.data.model.PrimitiveTestHistoryCardModel
 import ru.profitsw2000.mainscreen.data.model.PrimitiveTestSettingsCardModel
 import ru.profitsw2000.mainscreen.databinding.FragmentPrimitiveMathTestCategoryBinding
 import ru.profitsw2000.mainscreen.presentation.uiState.CategoryHistoryUiState
@@ -101,7 +102,7 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
         when(categoryHistoryUiState) {
             CategoryHistoryUiState.Error -> handleHistoryError()
             CategoryHistoryUiState.Loading -> {}
-            is CategoryHistoryUiState.Success -> setHistoryViews(categoryHistoryUiState.primitiveTestResultModelList)
+            is CategoryHistoryUiState.Success -> setHistoryViews(categoryHistoryUiState.primitiveTestHistoryCardModelList)
         }
     }
 
@@ -123,34 +124,37 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
         settingsErrorMessageTextView.visibility = View.VISIBLE
     }
 
-    private fun setHistoryViews(primitiveTestResultModelList: List<PrimitiveTestResultModel>) {
-        when(primitiveTestResultModelList.size) {
+    private fun setHistoryViews(primitiveTestHistoryCardModelList: List<PrimitiveTestHistoryCardModel>) {
+        when(primitiveTestHistoryCardModelList.size) {
             0 -> handleHistoryError()
-            else -> setHistoryLayouts(primitiveTestResultModelList)
+            else -> setHistoryLayouts(primitiveTestHistoryCardModelList)
         }
     }
 
     private fun setHistoryLayouts(
-        primitiveTestResultModelList: List<PrimitiveTestResultModel>
+        primitiveTestHistoryCardModelList: List<PrimitiveTestHistoryCardModel>
     ) = with(binding) {
         testResultsGroup.visibility = View.VISIBLE
         noLastTestsResultsErrorMessageTextView.visibility = View.GONE
 
-        primitiveTestResultModelList.forEachIndexed { index, model ->
+        primitiveTestHistoryCardModelList.forEachIndexed { index, model ->
             when(index) {
                 0 -> setHistoryView(
                     mathTestResultFirstLinearLayout,
                     assessmentFirstTextView,
+                    timeFirstTextView,
                     model
                 )
                 1 -> setHistoryView(
                     mathTestResultSecondLinearLayout,
                     assessmentSecondTextView,
+                    timeSecondTextView,
                     model
                 )
                 2 -> setHistoryView(
                     mathTestResultThirdLinearLayout,
                     assessmentThirdTextView,
+                    timeThirdTextView,
                     model
                 )
                 else -> {}
@@ -160,12 +164,13 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
 
     private fun setHistoryView(
         linearLayout: LinearLayout,
-        textView: TextView,
-        primitiveTestResultModel: PrimitiveTestResultModel
+        assessmentTextView: TextView,
+        timeTextView: TextView,
+        primitiveTestHistoryCardModel: PrimitiveTestHistoryCardModel
     ) {
         linearLayout.visibility = View.VISIBLE
-        textView.text =
-            "${primitiveTestResultModel.testAssessment} (${primitiveTestResultModel.correctAnswersNumber}/${primitiveTestResultModel.settingsModel.testTasksNumber})"
+        assessmentTextView.text = primitiveTestHistoryCardModel.assessment
+        timeTextView.text = primitiveTestHistoryCardModel.totalTimeExecution
     }
 
     private fun setSettingsViews(
