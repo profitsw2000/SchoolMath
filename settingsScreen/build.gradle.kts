@@ -8,6 +8,7 @@ android {
 
 dependencies {
     implementation(project(":core"))
+    implementation(project(":navigator"))
 
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
@@ -17,6 +18,9 @@ dependencies {
     //Shared Preferences
     implementation(libs.kotlinx.serialization)
     implementation(libs.datastore.preferences)
+    //Koin
+    implementation(libs.koin)
+    implementation(libs.koin.insert)
     //Тесты
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.io.mockk)
