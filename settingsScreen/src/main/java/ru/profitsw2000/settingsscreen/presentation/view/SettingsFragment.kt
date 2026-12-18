@@ -128,6 +128,64 @@ class SettingsFragment : Fragment() {
     private fun populateTaskNumberChipGroup(
         testTasksNumberPairList: List<Pair<Int, Boolean>>
     ) = with(binding) {
-
+        populateChipGroup(
+            tasksNumberChipGroup,
+            testTasksNumberPairList,
+            { selectedTag ->
+                selectedTag?.let {
+                    settingsViewModel.updateTestTasksNumber(it)
+                }
+            }
+        )
     }
+
+    private fun populateTaskTimeChipGroup(
+        testTaskTimePairList: List<Pair<Int, Boolean>>
+    ) = with(binding) {
+        populateChipGroup(
+            tasksTimeChipGroup,
+            testTaskTimePairList,
+            { selectedTag ->
+                selectedTag?.let {
+                    settingsViewModel.updateTaskTime(it)
+                }
+            }
+        )
+    }
+
+    private fun populateTestComplexityChipGroup(
+        testTaskComplexityCodesPairList: List<Pair<Int, Boolean>>
+    ) = with(binding) {
+        populateChipGroup(
+            testComplexityLevelChipGroup,
+            testTaskComplexityCodesPairList,
+            { selectedTag ->
+                selectedTag?.let {
+                    settingsViewModel.updateTestComplexityCode(it)
+                }
+            },
+            { selectedTag ->
+                complexityMapper(selectedTag)
+            }
+        )
+    }
+
+    private fun populateExtraFieldChipGroup(
+        extraFieldNumbersList: List<Pair<Int, Boolean>>
+    ) = with(binding) {
+        primitiveTestExtraFieldSettingsCard.visibility = View.VISIBLE
+        if (extraFieldNumbersList.isNotEmpty()) {
+            populateChipGroup(
+                testComplexityLevelChipGroup,
+                extraFieldNumbersList,
+                { selectedTag ->
+                    selectedTag?.let {
+                        settingsViewModel.updateExtraFieldNumber(it)
+                    }
+                }
+            )
+        }
+    }
+
+
 }
