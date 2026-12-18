@@ -483,7 +483,7 @@
             android:layout_height="wrap_content"
             app:fontFamily="@font/yanone_caffesatz"
             app:fontVariationSettings="'wght' 600"
-            android:paddingVertical="@dimen/new_test_button_vertical_padding"
+            android:paddingVertical="@dimen/button_vertical_padding"
             android:text="@string/new_test_button_text"
             android:textColor="@color/white"
             android:textSize="@dimen/button_text_size"

@@ -3,6 +3,9 @@
     <style name="Base.Theme.SchoolMath" parent="Theme.Material3.DayNight">
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        
+        <item name="chipStyle">@style/customChipStyle</item>
+        
     </style>
 
     <style name="Theme.SchoolMath" parent="Base.Theme.SchoolMath" />
