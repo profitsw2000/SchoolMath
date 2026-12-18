@@ -21,6 +21,7 @@ import ru.profitsw2000.core.utils.GENERAL_TEST_LIGHT_COMPLEXITY_CODE
 import ru.profitsw2000.core.utils.GENERAL_TEST_MIDDLE_COMPLEXITY_CODE
 import ru.profitsw2000.core.utils.GENERAL_TEST_NORMAL_COMPLEXITY_CODE
 import ru.profitsw2000.core.utils.MULTIPLICATION_CATEGORY_CODE
+import ru.profitsw2000.core.utils.PrimitiveMathOperationType
 import ru.profitsw2000.core.utils.SUBTRACTION_CATEGORY_CODE
 import ru.profitsw2000.navigator.Navigator
 import ru.profitsw2000.settingsscreen.R
@@ -48,26 +49,101 @@ class SettingsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
+        if (savedInstanceState == null) {
+            val categoryId = requireArguments().getInt("categoryId")
+            settingsViewModel.loadSettings(categoryId)
+        }
+        observeFlow()
+        initViews()
     }
 
     private fun observeFlow() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 settingsViewModel.primitiveTestSettingsPairModel.collect {
-
+                    renderData(it)
                 }
             }
         }
     }
 
     private fun initViews() = with(binding) {
-
+        applySettingsButton.setOnClickListener {
+            settingsViewModel.writeTestSettings()
+            navigator.navigateUp()
+        }
     }
 
     private fun renderData(primitiveTestSettingsPairModel: PrimitiveTestSettingsPairModel?) {
         primitiveTestSettingsPairModel?.let {
+            populateTaskNumberChipGroup(it.testTasksNumberPairList)
+            populateTaskTimeChipGroup(it.testTaskTimePairList)
+            populateTestComplexityChipGroup(it.testTaskComplexityCodesPairList)
+            populateExtraFieldChipGroup(it.primitiveMathOperationType, it.extraFieldNumbersList)
+        }
+    }
 
+    private fun populateTaskNumberChipGroup(
+        testTasksNumberPairList: List<Pair<Int, Boolean>>
+    ) = with(binding) {
+        populateChipGroup(
+            tasksNumberChipGroup,
+            testTasksNumberPairList,
+            { selectedTag ->
+                selectedTag?.let {
+                    settingsViewModel.updateTestTasksNumber(it)
+                }
+            }
+        )
+    }
+
+    private fun populateTaskTimeChipGroup(
+        testTaskTimePairList: List<Pair<Int, Boolean>>
+    ) = with(binding) {
+        populateChipGroup(
+            tasksTimeChipGroup,
+            testTaskTimePairList,
+            { selectedTag ->
+                selectedTag?.let {
+                    settingsViewModel.updateTaskTime(it)
+                }
+            }
+        )
+    }
+
+    private fun populateTestComplexityChipGroup(
+        testTaskComplexityCodesPairList: List<Pair<Int, Boolean>>
+    ) = with(binding) {
+        populateChipGroup(
+            testComplexityLevelChipGroup,
+            testTaskComplexityCodesPairList,
+            { selectedTag ->
+                selectedTag?.let {
+                    settingsViewModel.updateTestComplexityCode(it)
+                }
+            },
+            { selectedTag ->
+                complexityMapper(selectedTag)
+            }
+        )
+    }
+
+    private fun populateExtraFieldChipGroup(
+        primitiveMathOperationType: PrimitiveMathOperationType,
+        extraFieldNumbersList: List<Pair<Int, Boolean>>
+    ) = with(binding) {
+        if (extraFieldNumbersList.isNotEmpty()) {
+            primitiveTestExtraFieldSettingsCard.visibility = View.VISIBLE
+            testExtraFieldTitleTextView.text = getExtraFieldTitleText(primitiveMathOperationType)
+            populateChipGroup(
+                testExtraFieldChipGroup,
+                extraFieldNumbersList,
+                { selectedTag ->
+                    selectedTag?.let {
+                        settingsViewModel.updateExtraFieldNumber(it)
+                    }
+                }
+            )
         }
     }
 
@@ -125,65 +201,12 @@ class SettingsFragment : Fragment() {
         }
     }
 
-    private fun populateTaskNumberChipGroup(
-        testTasksNumberPairList: List<Pair<Int, Boolean>>
-    ) = with(binding) {
-        populateChipGroup(
-            tasksNumberChipGroup,
-            testTasksNumberPairList,
-            { selectedTag ->
-                selectedTag?.let {
-                    settingsViewModel.updateTestTasksNumber(it)
-                }
-            }
-        )
-    }
-
-    private fun populateTaskTimeChipGroup(
-        testTaskTimePairList: List<Pair<Int, Boolean>>
-    ) = with(binding) {
-        populateChipGroup(
-            tasksTimeChipGroup,
-            testTaskTimePairList,
-            { selectedTag ->
-                selectedTag?.let {
-                    settingsViewModel.updateTaskTime(it)
-                }
-            }
-        )
-    }
-
-    private fun populateTestComplexityChipGroup(
-        testTaskComplexityCodesPairList: List<Pair<Int, Boolean>>
-    ) = with(binding) {
-        populateChipGroup(
-            testComplexityLevelChipGroup,
-            testTaskComplexityCodesPairList,
-            { selectedTag ->
-                selectedTag?.let {
-                    settingsViewModel.updateTestComplexityCode(it)
-                }
-            },
-            { selectedTag ->
-                complexityMapper(selectedTag)
-            }
-        )
-    }
-
-    private fun populateExtraFieldChipGroup(
-        extraFieldNumbersList: List<Pair<Int, Boolean>>
-    ) = with(binding) {
-        primitiveTestExtraFieldSettingsCard.visibility = View.VISIBLE
-        if (extraFieldNumbersList.isNotEmpty()) {
-            populateChipGroup(
-                testComplexityLevelChipGroup,
-                extraFieldNumbersList,
-                { selectedTag ->
-                    selectedTag?.let {
-                        settingsViewModel.updateExtraFieldNumber(it)
-                    }
-                }
-            )
+    private fun getExtraFieldTitleText(primitiveMathOperationType: PrimitiveMathOperationType): String {
+        return when(primitiveMathOperationType) {
+            PrimitiveMathOperationType.ADDITION -> "Сумма до:"
+            PrimitiveMathOperationType.SUBTRACTION -> "Вычитаемое до:"
+            PrimitiveMathOperationType.MULTIPLICATION -> "Произведение до:"
+            PrimitiveMathOperationType.DIVISION -> "Делимое до:"
         }
     }
 
