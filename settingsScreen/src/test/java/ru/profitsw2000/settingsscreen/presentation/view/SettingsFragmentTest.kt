@@ -5,10 +5,21 @@ import androidx.core.os.bundleOf
 import androidx.fragment.app.testing.FragmentScenario
 import androidx.fragment.app.testing.launchFragmentInContainer
 import androidx.lifecycle.Lifecycle
+import androidx.test.espresso.Espresso.onView
+import androidx.test.espresso.action.ViewActions.scrollTo
+import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.matcher.ViewMatchers.isChecked
+import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
+import androidx.test.espresso.matcher.ViewMatchers.isNotChecked
+import androidx.test.espresso.matcher.ViewMatchers.withId
+import androidx.test.espresso.matcher.ViewMatchers.withTagValue
+import androidx.test.espresso.matcher.ViewMatchers.withText
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.flow.MutableStateFlow
+import org.hamcrest.Matchers.allOf
+import org.hamcrest.Matchers.`is`
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -27,6 +38,7 @@ import ru.profitsw2000.core.utils.GENERAL_TEST_MIDDLE_COMPLEXITY_CODE
 import ru.profitsw2000.core.utils.GENERAL_TEST_NORMAL_COMPLEXITY_CODE
 import ru.profitsw2000.core.utils.PrimitiveMathOperationType
 import ru.profitsw2000.navigator.Navigator
+import ru.profitsw2000.settingsscreen.R
 import ru.profitsw2000.settingsscreen.data.domain.model.PrimitiveTestSettingsPairModel
 import ru.profitsw2000.settingsscreen.presentation.viewmodel.SettingsViewModel
 
@@ -83,17 +95,72 @@ class SettingsFragmentTest {
 
     @Test
     fun `видимые по умолчанию чипы с числом отображаются корректно`() {
+        launchFragment()
+        settingsStateFlow.value = createDefaultModel()
 
+        onView(allOf(withText("5"), withTagValue(`is`(5 as Any)))).check(matches(isNotChecked()))
+        onView(allOf(withText("10"), withTagValue(`is`(10 as Any)))).check(matches(isNotChecked()))
+        onView(allOf(withText("15"), withTagValue(`is`(15 as Any)))).check(matches(isNotChecked()))
+        onView(allOf(withText("20"), withTagValue(`is`(20 as Any)))).check(matches(isChecked()))
+        onView(allOf(withText("30"), withTagValue(`is`(30 as Any)))).check(matches(isNotChecked()))
+        onView(allOf(withText("40"), withTagValue(`is`(40 as Any)))).check(matches(isNotChecked()))
+
+        onView(allOf(withText("11"), withTagValue(`is`(11 as Any)))).check(matches(isNotChecked()))
+        onView(allOf(withText("21"), withTagValue(`is`(21 as Any)))).check(matches(isNotChecked()))
+        onView(allOf(withText("31"), withTagValue(`is`(31 as Any)))).check(matches(isChecked()))
+        onView(allOf(withText("61"), withTagValue(`is`(61 as Any)))).check(matches(isNotChecked()))
     }
 
     @Test
     fun `чипы с уровнем сложности отображаются корректно`() {
+        val scenario = launchFragment()
+        settingsStateFlow.value = createDefaultModel()
 
+        scenario.onFragment {
+            val expectedLight = "Лёгкий"
+            val expectedNormal = "Нормальный"
+            val expectedMiddle = "Средний"
+            val expectedHard = "Сложный"
+
+            onView(withText(expectedLight)).check(matches(isNotChecked()))
+            onView(withText(expectedNormal)).check(matches(isNotChecked()))
+            onView(withText(expectedMiddle)).check(matches(isNotChecked()))
+            onView(withText(expectedHard)).check(matches(isChecked()))
+        }
     }
 
     @Test
     fun `чипы с доп числом отображаются если они есть в настройках`() {
+        launchFragment()
 
+        val expectedTitles = mapOf(
+            PrimitiveMathOperationType.ADDITION to "Сумма до:",
+            PrimitiveMathOperationType.SUBTRACTION to "Вычитаемое до:",
+            PrimitiveMathOperationType.MULTIPLICATION to "Произведение до:",
+            PrimitiveMathOperationType.DIVISION to "Делимое до:"
+        )
+
+        expectedTitles.forEach { (primitiveMathOperationType, expectedTitle) ->
+            settingsStateFlow.value = createDefaultModel(
+                primitiveMathOperationType = primitiveMathOperationType
+            )
+
+            onView(withId(R.id.primitive_test_extra_field_settings_card))
+                .perform(scrollTo())
+                .check(matches(isDisplayed()))
+            onView(withId(R.id.test_extra_field_title_text_view))
+                .perform(scrollTo())
+                .check(matches(withText(expectedTitle)))
+            onView(withText("12"))
+                .perform(scrollTo())
+                .check(matches(isNotChecked()))
+            onView(withText("22"))
+                .perform(scrollTo())
+                .check(matches(isChecked()))
+            onView(withText("102"))
+                .perform(scrollTo())
+                .check(matches(isNotChecked()))
+        }
     }
 
     @Test
@@ -130,7 +197,7 @@ class SettingsFragmentTest {
 
     private fun createDefaultModel(
         primitiveMathOperationType: PrimitiveMathOperationType = PrimitiveMathOperationType.ADDITION,
-        extraFieldList: List<Pair<Int, Boolean>> = listOf(10 to false, 20 to true, 100 to false)
+        extraFieldList: List<Pair<Int, Boolean>> = listOf(12 to false, 22 to true, 102 to false)
     ): PrimitiveTestSettingsPairModel {
         return PrimitiveTestSettingsPairModel(
             primitiveMathOperationType = primitiveMathOperationType,
@@ -143,16 +210,16 @@ class SettingsFragmentTest {
                 40 to false
             ),
             testTaskTimePairList = listOf(
-                10 to false,
-                20 to false,
-                30 to true,
-                60 to false
+                11 to false,
+                21 to false,
+                31 to true,
+                61 to false
             ),
             testTaskComplexityCodesPairList = listOf(
                 GENERAL_TEST_LIGHT_COMPLEXITY_CODE to false,
-                GENERAL_TEST_NORMAL_COMPLEXITY_CODE to true,
+                GENERAL_TEST_NORMAL_COMPLEXITY_CODE to false,
                 GENERAL_TEST_MIDDLE_COMPLEXITY_CODE to false,
-                GENERAL_TEST_HARD_COMPLEXITY_CODE to false
+                GENERAL_TEST_HARD_COMPLEXITY_CODE to true
             ),
             extraFieldNumbersList = extraFieldList
         )
