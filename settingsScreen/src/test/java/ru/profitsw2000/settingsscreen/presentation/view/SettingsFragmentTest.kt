@@ -1,19 +1,26 @@
 package ru.profitsw2000.settingsscreen.presentation.view
 
 import android.os.Bundle
+import android.view.View
 import androidx.core.os.bundleOf
+import androidx.core.view.children
 import androidx.fragment.app.testing.FragmentScenario
 import androidx.fragment.app.testing.launchFragmentInContainer
 import androidx.lifecycle.Lifecycle
 import androidx.test.espresso.Espresso.onView
+import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.action.ViewActions.scrollTo
 import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.matcher.ViewMatchers
 import androidx.test.espresso.matcher.ViewMatchers.isChecked
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.isNotChecked
+import androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withTagValue
 import androidx.test.espresso.matcher.ViewMatchers.withText
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
@@ -165,22 +172,89 @@ class SettingsFragmentTest {
 
     @Test
     fun `карточка с настройками доп числа не отображается если в настройках нет доп числа`() {
+        launchFragment()
+        settingsStateFlow.value = createDefaultModel(extraFieldList = emptyList())
 
+        onView(withId(R.id.primitive_test_extra_field_settings_card))
+            .check(matches(withEffectiveVisibility(ViewMatchers.Visibility.GONE)))
     }
 
     @Test
     fun `нажатие на чипы вызывает соответствующие функции во вью моделе`() {
+        val scenario = launchFragment()
+        settingsStateFlow.value = createDefaultModel()
 
+        onView(allOf(withText("5"), withTagValue(`is`(5 as Any))))
+            .perform(scrollTo())
+            .perform(click())
+        verify(exactly = 1) { settingsViewModel.updateTestTasksNumber(5) }
+
+        onView(allOf(withText("61"), withTagValue(`is`(61 as Any))))
+            .perform(scrollTo())
+            .perform(click())
+        verify(exactly = 1) { settingsViewModel.updateTaskTime(61) }
+
+        scenario.onFragment { fragment ->
+            val hardText = fragment.getString(ru.profitsw2000.core.R.string.light_complexity_task_settings_text)
+            onView(withText(hardText))
+                .perform(scrollTo())
+                .perform(click())
+        }
+        verify(exactly = 1) { settingsViewModel.updateTestComplexityCode(GENERAL_TEST_LIGHT_COMPLEXITY_CODE) }
+
+        onView(allOf(withText("102"), withTagValue(`is`(102 as Any))))
+            .perform(scrollTo())
+            .perform(click())
+        verify(exactly = 1) { settingsViewModel.updateExtraFieldNumber(102) }
     }
 
     @Test
     fun `выбор другого чипа не запускает их пересоздание`() {
+        val scenario = launchFragment()
+        settingsStateFlow.value = createDefaultModel()
 
+        var initialFirstChipId = View.NO_ID
+        scenario.onFragment { fragment ->
+            val chipGroup = fragment.requireView().findViewById<ChipGroup>(R.id.tasks_number_chip_group)
+            initialFirstChipId = chipGroup.children.filterIsInstance<Chip>().first().id
+        }
+
+        onView(allOf(withText("40"), withTagValue(`is`(40 as Any)))).check(matches(isNotChecked()))
+        onView(allOf(withText("20"), withTagValue(`is`(20 as Any)))).check(matches(isChecked()))
+
+        settingsStateFlow.value = createDefaultModel().copy(
+            testTasksNumberPairList = listOf(
+                5 to false,
+                10 to false,
+                15 to false,
+                20 to false,
+                30 to false,
+                40 to true
+            )
+        )
+
+        scenario.onFragment { fragment ->
+            val chipGroup = fragment.requireView().findViewById<ChipGroup>(R.id.tasks_number_chip_group)
+            val updatedFirstChip = chipGroup.children.filterIsInstance<Chip>().first()
+            assertEquals(initialFirstChipId, updatedFirstChip.id)
+        }
+
+        onView(allOf(withText("40"), withTagValue(`is`(40 as Any)))).check(matches(isChecked()))
+        onView(allOf(withText("20"), withTagValue(`is`(20 as Any)))).check(matches(isNotChecked()))
     }
 
     @Test
     fun `нажатие на кнопку ПРИМЕНИТЬ записывает новые настройки и происходит возврат на предыдущий экран`() {
+        launchFragment()
 
+        onView(withId(R.id.apply_settings_button))
+            .perform(scrollTo())
+            .perform(click())
+
+        verify(exactly = 1) {
+            settingsViewModel.writeTestSettings()
+            navigator.navigateUp()
+        }
     }
 
     private fun launchFragment(
