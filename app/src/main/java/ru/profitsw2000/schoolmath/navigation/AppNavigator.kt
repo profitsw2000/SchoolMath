@@ -43,7 +43,7 @@ class AppNavigator : Navigator {
 
     override fun navigateToSettingsScreen(categoryId: Int) {
         val bundle = bundleOf("categoryId" to categoryId)
-        navController?.navigate(ru.profitsw2000.settingsscreen.R.id.settings_screen, bundle)
+        navController?.navigate(R.id.action_category_test_to_settings_screen, bundle)
     }
 
 
