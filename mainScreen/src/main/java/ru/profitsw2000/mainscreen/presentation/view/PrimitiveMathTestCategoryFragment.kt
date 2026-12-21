@@ -68,10 +68,15 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
 
     private fun initViews() = with(binding) {
         initIcons()
+        initButton()
+    }
+
+    private fun initButton() = with(binding) {
         newTestButton.setOnClickListener {
             //navigator.navigateToSimpleTestScreen(mainViewModel.selectedPrimitiveMathOperationTypeCode)
             chooseAction(mainViewModel.selectedPrimitiveMathOperationTypeCode)
         }
+
     }
 
     private fun initIcons() = with(binding) {
@@ -86,6 +91,18 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
         mathTestResultFirstRawImageView.setImageResource(imageId)
         mathTestResultSecondRawImageView.setImageResource(imageId)
         mathTestResultThirdRawImageView.setImageResource(imageId)
+    }
+
+    private fun initSettingsCard() = with(binding) {
+        settingsCard.setOnClickListener {
+
+        }
+    }
+
+    private fun initTestResultsCard() = with(binding) {
+        resultsHistoryCard.setOnClickListener {
+
+        }
     }
 
     private fun observeFlows() {
