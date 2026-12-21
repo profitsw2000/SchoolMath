@@ -13,6 +13,8 @@
     <string name="test_complexity_level_item_icon_content_description">Test complexity level item icon</string>
     <string name="last_test_results_load_error_message_text">По выбранной категории результатов не найдено</string>
     <string name="info_dialog_title">Информация</string>
-    <string name="suspension_info_dialog_message">"Данный тест в разработке и не может быть запущен. "</string>
+    <string name="suspension_info_dialog_message">Данный тест в разработке и не может быть запущен. Ляшник и ляшница, не мешайте доделывать приложение!!!</string>
+    <string name="settings_suspension_info_dialog_message">Тесты по этой категории ещё в разработке, настройки по ним не доступны. Ляшник и ляшница, не мешайте доделывать приложение!!!</string>
+    <string name="history_suspension_info_dialog_message">Экран с историей прохождения математических тестов ещё в разработке. Ляшник и ляшница, не мешайте доделывать приложение!!!</string>
     <string name="dialog_button_text">OK</string>
 </resources>

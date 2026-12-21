@@ -3,9 +3,11 @@ package ru.profitsw2000.settingsscreen.presentation.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.async
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.profitsw2000.core.domain.usecase.PrimitiveTestSettingsUseCase
@@ -44,6 +46,9 @@ class SettingsViewModel(
     private val mapper = PrimitiveMathOperationSettingsMapper()
     private val _primitiveTestSettingsPairFlow = MutableStateFlow<PrimitiveTestSettingsPairModel?>(null)
     val primitiveTestSettingsPairModel: StateFlow<PrimitiveTestSettingsPairModel?> = _primitiveTestSettingsPairFlow.asStateFlow()
+
+    private val _navigateBackEvent = Channel<Unit>(Channel.BUFFERED)
+    val navigateBackEvent = _navigateBackEvent.receiveAsFlow()
 
     fun loadSettings(categoryCode: Int) {
         viewModelScope.launch {
@@ -132,6 +137,7 @@ class SettingsViewModel(
                     taskDurationTimeSeconds = testTaskTime
                 )
             )
+            _navigateBackEvent.send(Unit)
         }
     }
 
