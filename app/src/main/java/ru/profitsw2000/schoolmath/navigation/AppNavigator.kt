@@ -41,5 +41,10 @@ class AppNavigator : Navigator {
         )
     }
 
+    override fun navigateToSettingsScreen(categoryId: Int) {
+        val bundle = bundleOf("categoryId" to categoryId)
+        navController?.navigate(R.id.action_category_test_to_settings_screen, bundle)
+    }
+
 
 }

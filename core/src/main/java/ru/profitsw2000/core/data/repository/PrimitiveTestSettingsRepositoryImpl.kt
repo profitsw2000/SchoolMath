@@ -1,5 +1,6 @@
 package ru.profitsw2000.core.data.repository
 import android.content.Context
+import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
@@ -51,9 +52,15 @@ class PrimitiveTestSettingsRepositoryImpl(
         getSettingsByKey(DIVISION_KEY)
 
     private suspend fun writeSettings(key: Preferences.Key<String>, model: PrimitiveTestSettingsModel) {
+        val encoded = json.encodeToString(model)
+        Log.d("DataStoreCheck", "Writing $key: $encoded")
         dataStore.edit { preferences ->
-            preferences[key] = json.encodeToString(model)
+            preferences[key] = encoded
         }
+        Log.d("DataStoreCheck", "Write completed")
+/*        dataStore.edit { preferences ->
+            preferences[key] = json.encodeToString(model)
+        }*/
     }
 
     override suspend fun writeAdditionTestSettings(primitiveTestSettingsModel: PrimitiveTestSettingsModel) = writeSettings(ADDITION_KEY, primitiveTestSettingsModel)
