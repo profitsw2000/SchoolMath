@@ -203,11 +203,16 @@ class SettingsFragment : Fragment() {
 
     private fun getExtraFieldTitleText(primitiveMathOperationType: PrimitiveMathOperationType): String {
         return when(primitiveMathOperationType) {
-            PrimitiveMathOperationType.ADDITION -> "Сумма до:"
-            PrimitiveMathOperationType.SUBTRACTION -> "Вычитаемое до:"
-            PrimitiveMathOperationType.MULTIPLICATION -> "Произведение до:"
-            PrimitiveMathOperationType.DIVISION -> "Делимое до:"
+            PrimitiveMathOperationType.ADDITION -> resources.getString(ru.profitsw2000.core.R.string.addition_sum_under_text)
+            PrimitiveMathOperationType.SUBTRACTION -> resources.getString(ru.profitsw2000.core.R.string.subtracted_number_under)
+            PrimitiveMathOperationType.MULTIPLICATION -> resources.getString(ru.profitsw2000.core.R.string.multiplication_result_under_text)
+            PrimitiveMathOperationType.DIVISION -> resources.getString(ru.profitsw2000.core.R.string.divided_number_under_text)
         }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 
 

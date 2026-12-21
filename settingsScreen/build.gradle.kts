@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.sm.main.lib.gradle.plugin)
+    alias(libs.plugins.sm.main.android.ui.convention.plugin)
 }
 
 android {
@@ -21,10 +22,4 @@ dependencies {
     //Koin
     implementation(libs.koin)
     implementation(libs.koin.insert)
-    //Тесты
-    testImplementation(libs.kotlinx.coroutines.test)
-    testImplementation(libs.io.mockk)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(libs.androidx.junit)
 }

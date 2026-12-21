@@ -17,7 +17,7 @@
     <style name="CustomChipTextAppearance" parent="TextAppearance.Material3.LabelLarge">
         <item name="fontFamily">@font/yanone_caffesatz</item>
         <item name="android:fontFamily">@font/yanone_caffesatz</item>
-        <item name="fontVariationSettings">'wght' 600</item>
+        <item name="fontVariationSettings">\'wght\' 600</item>
         <item name="android:textSize">16sp</item>
     </style>
 
