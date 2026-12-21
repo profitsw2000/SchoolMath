@@ -1,4 +1,4 @@
-package ru.profitsw2000.historyscreen.data.domain
+package ru.profitsw2000.historyscreen.data.domain.repository
 
 import androidx.paging.PagingData
 import kotlinx.coroutines.flow.Flow
