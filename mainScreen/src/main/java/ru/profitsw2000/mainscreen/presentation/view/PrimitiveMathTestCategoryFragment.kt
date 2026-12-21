@@ -69,6 +69,8 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
     private fun initViews() = with(binding) {
         initIcons()
         initButton()
+        initSettingsCard()
+        initTestResultsCard()
     }
 
     private fun initButton() = with(binding) {
@@ -95,13 +97,14 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
 
     private fun initSettingsCard() = with(binding) {
         settingsCard.setOnClickListener {
-
+            //navigator.navigateToSettingsScreen(mainViewModel.selectedPrimitiveMathOperationTypeCode)
+            chooseSettingsAction(mainViewModel.selectedPrimitiveMathOperationTypeCode)
         }
     }
 
     private fun initTestResultsCard() = with(binding) {
         resultsHistoryCard.setOnClickListener {
-
+            chooseHistoryAction(mainViewModel.selectedPrimitiveMathOperationTypeCode)
         }
     }
 
@@ -246,14 +249,28 @@ class PrimitiveMathTestCategoryFragment : Fragment() {
     private fun chooseAction(categoryCode: Int) {
         when(categoryCode) {
            ADDITION_CATEGORY_CODE -> navigator.navigateToSimpleTestScreen(categoryCode)
-           else -> showSuspensionDialog()
+           else -> showSuspensionDialog(getString(R.string.suspension_info_dialog_message))
         }
     }
 
-    private fun showSuspensionDialog() {
+    private fun chooseSettingsAction(categoryCode: Int) {
+        when(categoryCode) {
+            ADDITION_CATEGORY_CODE -> navigator.navigateToSettingsScreen(categoryCode)
+            else -> showSuspensionDialog(getString(R.string.settings_suspension_info_dialog_message))
+        }
+    }
+
+    private fun chooseHistoryAction(categoryCode: Int) {
+        when(categoryCode) {
+            ADDITION_CATEGORY_CODE -> showSuspensionDialog(getString(R.string.history_suspension_info_dialog_message))
+            else -> showSuspensionDialog(getString(R.string.history_suspension_info_dialog_message))
+        }
+    }
+
+    private fun showSuspensionDialog(message: String) {
         MaterialAlertDialogBuilder(requireContext())
             .setTitle(getString(R.string.info_dialog_title))
-            .setMessage(getString(R.string.suspension_info_dialog_message))
+            .setMessage(message)
             .setNeutralButton(getString(R.string.dialog_button_text)) { dialog, _ ->
                 dialog.dismiss()
             }
