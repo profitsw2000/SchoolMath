@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_nav_graph"
+    app:startDestination="@id/main_screen_graph">
+
+    <include
+        app:graph="@navigation/main_screen_graph"/>
+    <include
+        app:graph="@navigation/simple_test_graph"/>
+
+    <action
+        android:id="@+id/action_category_test_to_simple_test_screen"
+        app:destination="@+id/simple_test_graph"/>
+
+</navigation>
