@@ -14,15 +14,11 @@ import com.google.android.material.chip.ChipGroup
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import ru.profitsw2000.core.utils.ADDITION_CATEGORY_CODE
-import ru.profitsw2000.core.utils.DIVISION_CATEGORY_CODE
 import ru.profitsw2000.core.utils.GENERAL_TEST_HARD_COMPLEXITY_CODE
 import ru.profitsw2000.core.utils.GENERAL_TEST_LIGHT_COMPLEXITY_CODE
 import ru.profitsw2000.core.utils.GENERAL_TEST_MIDDLE_COMPLEXITY_CODE
 import ru.profitsw2000.core.utils.GENERAL_TEST_NORMAL_COMPLEXITY_CODE
-import ru.profitsw2000.core.utils.MULTIPLICATION_CATEGORY_CODE
 import ru.profitsw2000.core.utils.PrimitiveMathOperationType
-import ru.profitsw2000.core.utils.SUBTRACTION_CATEGORY_CODE
 import ru.profitsw2000.navigator.Navigator
 import ru.profitsw2000.settingsscreen.R
 import ru.profitsw2000.settingsscreen.data.domain.model.PrimitiveTestSettingsPairModel
@@ -53,15 +49,23 @@ class SettingsFragment : Fragment() {
             val categoryId = requireArguments().getInt("categoryId")
             settingsViewModel.loadSettings(categoryId)
         }
-        observeFlow()
+        observeFlows()
         initViews()
     }
 
-    private fun observeFlow() {
+    private fun observeFlows() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 settingsViewModel.primitiveTestSettingsPairModel.collect {
                     renderData(it)
+                }
+            }
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                settingsViewModel.navigateBackEvent.collect {
+                    navigator.navigateUp()
                 }
             }
         }
@@ -70,7 +74,7 @@ class SettingsFragment : Fragment() {
     private fun initViews() = with(binding) {
         applySettingsButton.setOnClickListener {
             settingsViewModel.writeTestSettings()
-            navigator.navigateUp()
+            //navigator.navigateUp()
         }
     }
 
