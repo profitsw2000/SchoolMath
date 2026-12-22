@@ -156,7 +156,7 @@ class PrimitiveTestSettingsMapper {
     fun getTestComplexityLevel(
         primitiveMathOperationType: PrimitiveMathOperationType,
         testComplexityCode: Int,
-        extraFieldNumber: Int
+        extraFieldNumber: Int?
     ): Int {
         return when(primitiveMathOperationType) {
             PrimitiveMathOperationType.ADDITION -> getAdditionTestComplexityLevel(testComplexityCode, extraFieldNumber)
@@ -168,7 +168,7 @@ class PrimitiveTestSettingsMapper {
 
     private fun getAdditionTestComplexityLevel(
         testComplexityCode: Int,
-        extraFieldNumber: Int
+        extraFieldNumber: Int?
     ): Int {
         return when(testComplexityCode) {
             GENERAL_TEST_LIGHT_COMPLEXITY_CODE -> getLightAdditionTestComplexityLevel(extraFieldNumber)
@@ -180,7 +180,7 @@ class PrimitiveTestSettingsMapper {
     }
 
     private fun getLightAdditionTestComplexityLevel(
-        extraFieldNumber: Int
+        extraFieldNumber: Int?
     ): Int {
         return when(extraFieldNumber) {
             10 -> ADDITION_TEST_UNDER_TEN_RESULT_SIMPLE
@@ -191,7 +191,7 @@ class PrimitiveTestSettingsMapper {
     }
 
     private fun getNormalAdditionTestComplexityLevel(
-        extraFieldNumber: Int
+        extraFieldNumber: Int?
     ): Int {
         return when(extraFieldNumber) {
             10 -> ADDITION_TEST_UNDER_TEN_RESULT_INTERMEDIATE
@@ -202,7 +202,7 @@ class PrimitiveTestSettingsMapper {
     }
 
     private fun getMiddleAdditionTestComplexityLevel(
-        extraFieldNumber: Int
+        extraFieldNumber: Int?
     ): Int {
         return when(extraFieldNumber) {
             10 -> ADDITION_TEST_UNDER_TEN_RESULT_COMPLEX
@@ -213,7 +213,7 @@ class PrimitiveTestSettingsMapper {
     }
 
     private fun getHardAdditionTestComplexityLevel(
-        extraFieldNumber: Int
+        extraFieldNumber: Int?
     ): Int {
         return when(extraFieldNumber) {
             10 -> ADDITION_TEST_UNDER_TEN_RESULT_HIGH_COMPLEXITY

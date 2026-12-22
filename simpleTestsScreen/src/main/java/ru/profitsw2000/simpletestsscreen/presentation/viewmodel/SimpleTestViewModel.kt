@@ -75,8 +75,13 @@ class SimpleTestViewModel(
             testDate = dateProvider.now()
 
             viewModelScope.launch {
+                val testComplexityLevel = primitiveTestSettingsMapper.getTestComplexityLevel(
+                    primitiveMathOperationType,
+                    primitiveTestSettingsModel.testComplexityCode,
+                    primitiveTestSettingsModel.extraFieldNumber
+                )
                 setInitialState(primitiveMathOperationType)
-                updateTask(primitiveTestUiStateFlow.value.testComplexity)
+                updateTask(testComplexityLevel)
                 runTimerLoop()
             }
         }
@@ -122,7 +127,6 @@ class SimpleTestViewModel(
                 totalTaskNumber = primitiveTestSettingsModel.testTasksNumber,
                 taskTime = 0,
                 taskNumber = 1,
-                testComplexity = primitiveTestSettingsModel.testComplexityLevel,
                 testSettingsIsLoaded = true,
                 testIsCompleted = false
             )
@@ -167,7 +171,12 @@ class SimpleTestViewModel(
         if (currentTaskNumber > totalTaskNumber) {
             finishTest()
         } else {
-            updateTask(primitiveTestUiStateFlow.value.testComplexity)
+            val testComplexityLevel = primitiveTestSettingsMapper.getTestComplexityLevel(
+                primitiveTestUiStateFlow.value.primitiveMathOperationType,
+                primitiveTestSettingsModel.testComplexityCode,
+                primitiveTestSettingsModel.extraFieldNumber
+            )
+            updateTask(testComplexityLevel)
             _primitiveTestUiStateFlow.update {
                 it.copy(
                     taskTime = 0,
@@ -218,14 +227,8 @@ class SimpleTestViewModel(
             testAssessment = result.testAssessment.toString(),
             taskTime = intTimeToMinSecFormatString(result.settingsModel.taskDurationTimeSeconds),
             testTotalTimeExecution = intTimeToMinSecFormatString(result.totalTimeSeconds),
-            testComplexityLevel = primitiveTestSettingsMapper.getTestComplexityCode(
-                result.primitiveMathOperationType,
-                result.settingsModel.testComplexityLevel
-            ),
-            extraFieldNumber = primitiveTestSettingsMapper.getExtraFieldNumber(
-                result.primitiveMathOperationType,
-                result.settingsModel.testComplexityLevel
-            ),
+            testComplexityCode = result.settingsModel.testComplexityCode,
+            extraFieldNumber = result.settingsModel.extraFieldNumber,
             taskList = getTaskListString(
                 result.primitiveMathTaskModelList,
                 result.testResultsList

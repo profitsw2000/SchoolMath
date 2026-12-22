@@ -10,7 +10,6 @@ data class PrimitiveTestUiStateModel(
     val totalTaskTime: Int = 10,
     val taskNumber: Int = 1,
     val totalTaskNumber: Int = 10,
-    val testComplexity: Int = 0,
     val testSettingsIsLoaded: Boolean = false,
     val testIsCompleted: Boolean = true
 )
