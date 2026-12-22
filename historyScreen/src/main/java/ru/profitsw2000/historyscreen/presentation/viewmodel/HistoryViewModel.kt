@@ -9,13 +9,17 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flatMapLatest
+import ru.profitsw2000.core.mappers.PrimitiveTestSettingsMapper
 import ru.profitsw2000.core.model.PrimitiveTestResultModel
 import ru.profitsw2000.historyscreen.data.domain.usecase.PrimitiveTestResultsHistoryUseCase
+import ru.profitsw2000.historyscreen.data.model.PrimitiveTestResultHistoryExtFilter
 import ru.profitsw2000.historyscreen.data.model.PrimitiveTestResultHistoryFilter
 
 class HistoryViewModel(
     private val primitiveTestResultsHistoryUseCase: PrimitiveTestResultsHistoryUseCase
 ) : ViewModel() {
+
+    private val mapper = PrimitiveTestSettingsMapper()
 
     private val _historyFilterState = MutableStateFlow(PrimitiveTestResultHistoryFilter())
     val historyFilterState = _historyFilterState.asStateFlow()
@@ -27,7 +31,17 @@ class HistoryViewModel(
         }
         .cachedIn(viewModelScope)
 
-    fun updateFilter(filter: PrimitiveTestResultHistoryFilter) {
+    fun updateFilter(extFilter: PrimitiveTestResultHistoryExtFilter) {
+        val filter = PrimitiveTestResultHistoryFilter(
+            primitiveMathOperationType = extFilter.primitiveMathOperationType,
+            tasksNumber = extFilter.tasksNumber,
+            complexityLevel = mapper.getTestComplexityLevel(
+                extFilter.primitiveMathOperationType,
+                extFilter.complexityCode,
+                extraFieldNumber = extFilter.extraFieldNumber
+            ),
+            taskDuration = extFilter.taskDuration
+        )
         _historyFilterState.value = filter
     }
 
