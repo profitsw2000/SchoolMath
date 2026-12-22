@@ -159,7 +159,7 @@ class SimpleTestResultFragment : Fragment() {
         testAssessmentTitleTextView.setTextColor(getAssessmentTextColor(result.testAssessment))
         testAssessmentTextView.setTextColor(getAssessmentTextColor(result.testAssessment))
         testExecTimeTextView.text = result.testTotalTimeExecution
-        testComplexityLevelTextView.text = getTestComplexityString(result.testComplexityLevel)
+        testComplexityLevelTextView.text = getTestComplexityString(result.testComplexityCode)
         testComplexityLevelTextView.setTextColor(resources.getColor(ru.profitsw2000.core.R.color.emerald_green))
         result.extraFieldNumber?.let {
             extraFieldTitleTextView.text = resources.getString(ru.profitsw2000.core.R.string.primitive_test_extra_settings_limit_number, it)

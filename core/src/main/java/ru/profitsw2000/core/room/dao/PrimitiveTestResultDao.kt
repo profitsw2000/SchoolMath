@@ -15,6 +15,7 @@ interface PrimitiveTestResultDao {
             "WHERE (:primitiveMathOperationType IS NULL OR primitiveMathOperationType = :primitiveMathOperationType) " +
             "AND (:testTasksNumber IS NULL OR testTasksNumber = :testTasksNumber) " +
             "AND (:testComplexityCode IS NULL OR testComplexityCode = :testComplexityCode) " +
+            "AND (:extraFieldNumber IS NULL OR extraFieldNumber = :extraFieldNumber) " +
             "AND (:testDurationTime IS NULL OR taskDurationTimeSeconds = :testDurationTime) " +
             "ORDER BY id DESC")
     fun getPagedTestResults(

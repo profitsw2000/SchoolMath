@@ -225,7 +225,7 @@ class PrimitiveTestSettingsMapper {
 
     fun setSelectedPairList(
         pairList: List<Pair<Int, Boolean>>,
-        targetNumber: Int
+        targetNumber: Int?
     ): List<Pair<Int, Boolean>> {
         return pairList.map { pair ->
             pair.copy(second = pair.first == targetNumber)

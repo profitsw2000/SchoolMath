@@ -47,8 +47,7 @@ class SettingsViewModel(
 
             createSettingsPair(
                 mapper.settingsItemsToPairsList(settingsItems),
-                selectedSettings,
-                categoryCode
+                selectedSettings
             )
         }
     }
@@ -88,20 +87,15 @@ class SettingsViewModel(
     fun writeTestSettings() {
         val operation =
             primitiveTestSettingsPairModel.value?.primitiveMathOperationType ?: PrimitiveMathOperationType.ADDITION
-        val testTaskNumber =
-            mapper.getSelectedFromPairList(
+        val testTaskNumber = mapper.getSelectedFromPairList(
                 primitiveTestSettingsPairModel.value?.testTasksNumberPairList
             )
-        val testComplexityLevel =
-            mapper.getTestComplexityLevel(
-                operation,
-                mapper.getSelectedFromPairList(
-                    _primitiveTestSettingsPairFlow.value?.testTaskComplexityCodesPairList
-                ),
-                mapper.getSelectedFromPairList(
-                    _primitiveTestSettingsPairFlow.value?.extraFieldNumbersList
-                )
-            )
+        val testComplexityCode = mapper.getSelectedFromPairList(
+            _primitiveTestSettingsPairFlow.value?.testTaskComplexityCodesPairList
+        )
+        val extraFieldNumber = mapper.getSelectedFromPairList(
+            _primitiveTestSettingsPairFlow.value?.extraFieldNumbersList
+        )
         val testTaskTime =
             mapper.getSelectedFromPairList(
                 _primitiveTestSettingsPairFlow.value?.testTaskTimePairList
@@ -112,7 +106,8 @@ class SettingsViewModel(
                 operation,
                 PrimitiveTestSettingsModel(
                     testTasksNumber = testTaskNumber,
-                    testComplexityLevel = testComplexityLevel,
+                    testComplexityCode = testComplexityCode,
+                    extraFieldNumber = extraFieldNumber,
                     taskDurationTimeSeconds = testTaskTime
                 )
             )
@@ -122,19 +117,18 @@ class SettingsViewModel(
 
     private fun createSettingsPair(
         settingsItems: PrimitiveTestSettingsPairModel,
-        selectedSettings: PrimitiveTestSettingsModel,
-        categoryCode: Int
+        selectedSettings: PrimitiveTestSettingsModel
     ) {
         _primitiveTestSettingsPairFlow.value = PrimitiveTestSettingsPairModel(
             testTaskTimePairList = mapper.setSelectedPairList(settingsItems.testTaskTimePairList, selectedSettings.taskDurationTimeSeconds),
             primitiveMathOperationType = settingsItems.primitiveMathOperationType,
             extraFieldNumbersList = mapper.setSelectedPairList(
                 settingsItems.extraFieldNumbersList,
-                mapper.getExtraFieldNumber(mapper.getPrimitiveMathOperationTypeFromCode(categoryCode), selectedSettings.testComplexityLevel)
+                selectedSettings.extraFieldNumber
             ),
             testTaskComplexityCodesPairList = mapper.setSelectedPairList(
                 settingsItems.testTaskComplexityCodesPairList,
-                mapper.getTestComplexityCode(mapper.getPrimitiveMathOperationTypeFromCode(categoryCode), selectedSettings.testComplexityLevel)
+                selectedSettings.testComplexityCode
             ),
             testTasksNumberPairList = mapper.setSelectedPairList(settingsItems.testTasksNumberPairList, selectedSettings.testTasksNumber)
         )
