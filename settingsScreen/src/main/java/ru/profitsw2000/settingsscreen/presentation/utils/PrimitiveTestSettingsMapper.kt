@@ -1,6 +1,5 @@
 package ru.profitsw2000.settingsscreen.presentation.utils
 
-import ru.profitsw2000.core.model.PrimitiveTestSettingsModel
 import ru.profitsw2000.core.utils.ADDITION_CATEGORY_CODE
 import ru.profitsw2000.core.utils.ADDITION_TEST_UNDER_HUNDRED_RESULT_COMPLEX
 import ru.profitsw2000.core.utils.ADDITION_TEST_UNDER_HUNDRED_RESULT_HIGH_COMPLEXITY
@@ -25,7 +24,57 @@ import ru.profitsw2000.core.utils.SUBTRACTION_CATEGORY_CODE
 import ru.profitsw2000.settingsscreen.data.domain.model.PrimitiveTestSettingsItemsModel
 import ru.profitsw2000.settingsscreen.data.domain.model.PrimitiveTestSettingsPairModel
 
-class PrimitiveMathOperationSettingsMapper {
+class PrimitiveTestSettingsMapper {
+
+    fun getTestComplexityCode(
+        categoryCode: Int,
+        testComplexityLevel: Int
+    ): Int {
+        return when(categoryCode) {
+            ADDITION_CATEGORY_CODE -> getAdditionTestComplexityCode(testComplexityLevel)
+            SUBTRACTION_CATEGORY_CODE -> GENERAL_TEST_LIGHT_COMPLEXITY_CODE
+            MULTIPLICATION_CATEGORY_CODE -> GENERAL_TEST_LIGHT_COMPLEXITY_CODE
+            DIVISION_CATEGORY_CODE -> GENERAL_TEST_LIGHT_COMPLEXITY_CODE
+            else -> GENERAL_TEST_LIGHT_COMPLEXITY_CODE
+        }
+    }
+
+    fun getTestComplexityCode(
+        primitiveMathOperationType: PrimitiveMathOperationType,
+        testComplexityLevel: Int
+    ): Int {
+        return when(primitiveMathOperationType) {
+            PrimitiveMathOperationType.ADDITION -> getAdditionTestComplexityCode(testComplexityLevel)
+            PrimitiveMathOperationType.SUBTRACTION -> TODO()
+            PrimitiveMathOperationType.MULTIPLICATION -> TODO()
+            PrimitiveMathOperationType.DIVISION -> TODO()
+        }
+    }
+
+    fun getExtraFieldNumber(
+        categoryCode: Int,
+        testComplexityLevel: Int
+    ): Int? {
+        return when(categoryCode) {
+            ADDITION_CATEGORY_CODE -> getAdditionExtraFieldNumber(testComplexityLevel)
+            SUBTRACTION_CATEGORY_CODE -> null
+            MULTIPLICATION_CATEGORY_CODE -> null
+            DIVISION_CATEGORY_CODE -> null
+            else -> null
+        }
+    }
+
+    fun getExtraFieldNumber(
+        primitiveMathOperationType: PrimitiveMathOperationType,
+        testComplexityLevel: Int
+    ): Int {
+        return when(primitiveMathOperationType) {
+            PrimitiveMathOperationType.ADDITION -> getAdditionExtraFieldNumber(testComplexityLevel)
+            PrimitiveMathOperationType.SUBTRACTION -> getSubtractionSettingsExtraFieldTargetNumber(testComplexityLevel)
+            PrimitiveMathOperationType.MULTIPLICATION -> TODO()
+            PrimitiveMathOperationType.DIVISION -> TODO()
+        }
+    }
 
     fun settingsItemsToPairsList(
         primitiveTestSettingsItemsModel: PrimitiveTestSettingsItemsModel
@@ -39,15 +88,6 @@ class PrimitiveMathOperationSettingsMapper {
         )
     }
 
-    private fun intListToPairs(intList: List<Int>): List<Pair<Int, Boolean>> {
-        val resultPairList: MutableList<Pair<Int, Boolean>> = mutableListOf()
-
-        intList.forEach { item ->
-            resultPairList.add(Pair(item, false))
-        }
-        return resultPairList
-    }
-
     fun getPrimitiveMathOperationTypeFromCode(categoryCode: Int): PrimitiveMathOperationType {
         return when(categoryCode) {
             ADDITION_CATEGORY_CODE -> PrimitiveMathOperationType.ADDITION
@@ -58,31 +98,16 @@ class PrimitiveMathOperationSettingsMapper {
         }
     }
 
-    fun getExtraFieldTargetNumber(
-        primitiveMathOperationType: PrimitiveMathOperationType,
-        testComplexityLevel: Int
-    ): Int {
-        return when(primitiveMathOperationType) {
-            PrimitiveMathOperationType.ADDITION -> getAdditionSettingsExtraFieldTargetNumber(testComplexityLevel)
-            PrimitiveMathOperationType.SUBTRACTION -> getSubtractionSettingsExtraFieldTargetNumber(testComplexityLevel)
-            PrimitiveMathOperationType.MULTIPLICATION -> TODO()
-            PrimitiveMathOperationType.DIVISION -> TODO()
+    private fun intListToPairs(intList: List<Int>): List<Pair<Int, Boolean>> {
+        val resultPairList: MutableList<Pair<Int, Boolean>> = mutableListOf()
+
+        intList.forEach { item ->
+            resultPairList.add(Pair(item, false))
         }
+        return resultPairList
     }
 
-    fun getComplexityCode(
-        primitiveMathOperationType: PrimitiveMathOperationType,
-        testComplexityLevel: Int
-    ): Int {
-        return when(primitiveMathOperationType) {
-            PrimitiveMathOperationType.ADDITION -> getAdditionTestComplexityCode(testComplexityLevel)
-            PrimitiveMathOperationType.SUBTRACTION -> TODO()
-            PrimitiveMathOperationType.MULTIPLICATION -> TODO()
-            PrimitiveMathOperationType.DIVISION -> TODO()
-        }
-    }
-
-    private fun getAdditionSettingsExtraFieldTargetNumber(
+    private fun getAdditionExtraFieldNumber(
         testComplexityLevel: Int
     ): Int {
         return when(testComplexityLevel) {

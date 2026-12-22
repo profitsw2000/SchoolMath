@@ -12,38 +12,17 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.profitsw2000.core.domain.usecase.PrimitiveTestSettingsUseCase
 import ru.profitsw2000.core.model.PrimitiveTestSettingsModel
-import ru.profitsw2000.core.utils.ADDITION_CATEGORY_CODE
-import ru.profitsw2000.core.utils.ADDITION_TEST_UNDER_HUNDRED_RESULT_COMPLEX
-import ru.profitsw2000.core.utils.ADDITION_TEST_UNDER_HUNDRED_RESULT_HIGH_COMPLEXITY
-import ru.profitsw2000.core.utils.ADDITION_TEST_UNDER_HUNDRED_RESULT_INTERMEDIATE
-import ru.profitsw2000.core.utils.ADDITION_TEST_UNDER_HUNDRED_RESULT_SIMPLE
-import ru.profitsw2000.core.utils.ADDITION_TEST_UNDER_TEN_RESULT_COMPLEX
-import ru.profitsw2000.core.utils.ADDITION_TEST_UNDER_TEN_RESULT_HIGH_COMPLEXITY
-import ru.profitsw2000.core.utils.ADDITION_TEST_UNDER_TEN_RESULT_INTERMEDIATE
-import ru.profitsw2000.core.utils.ADDITION_TEST_UNDER_TEN_RESULT_SIMPLE
-import ru.profitsw2000.core.utils.ADDITION_TEST_UNDER_TWENTY_RESULT_COMPLEX
-import ru.profitsw2000.core.utils.ADDITION_TEST_UNDER_TWENTY_RESULT_HIGH_COMPLEXITY
-import ru.profitsw2000.core.utils.ADDITION_TEST_UNDER_TWENTY_RESULT_INTERMEDIATE
-import ru.profitsw2000.core.utils.ADDITION_TEST_UNDER_TWENTY_RESULT_SIMPLE
-import ru.profitsw2000.core.utils.DIVISION_CATEGORY_CODE
-import ru.profitsw2000.core.utils.GENERAL_TEST_HARD_COMPLEXITY_CODE
-import ru.profitsw2000.core.utils.GENERAL_TEST_LIGHT_COMPLEXITY_CODE
-import ru.profitsw2000.core.utils.GENERAL_TEST_MIDDLE_COMPLEXITY_CODE
-import ru.profitsw2000.core.utils.GENERAL_TEST_NORMAL_COMPLEXITY_CODE
-import ru.profitsw2000.core.utils.MULTIPLICATION_CATEGORY_CODE
 import ru.profitsw2000.core.utils.PrimitiveMathOperationType
-import ru.profitsw2000.core.utils.SUBTRACTION_CATEGORY_CODE
-import ru.profitsw2000.settingsscreen.data.domain.model.PrimitiveTestSettingsItemsModel
 import ru.profitsw2000.settingsscreen.data.domain.model.PrimitiveTestSettingsPairModel
 import ru.profitsw2000.settingsscreen.data.domain.usecase.PrimitiveTestSettingsItemsUseCase
-import ru.profitsw2000.settingsscreen.presentation.utils.PrimitiveMathOperationSettingsMapper
+import ru.profitsw2000.settingsscreen.presentation.utils.PrimitiveTestSettingsMapper
 
 class SettingsViewModel(
     private val primitiveTestSettingsItemsUseCase: PrimitiveTestSettingsItemsUseCase,
     private val primitiveTestSettingsUseCase: PrimitiveTestSettingsUseCase
 ): ViewModel() {
 
-    private val mapper = PrimitiveMathOperationSettingsMapper()
+    private val mapper = PrimitiveTestSettingsMapper()
     private val _primitiveTestSettingsPairFlow = MutableStateFlow<PrimitiveTestSettingsPairModel?>(null)
     val primitiveTestSettingsPairModel: StateFlow<PrimitiveTestSettingsPairModel?> = _primitiveTestSettingsPairFlow.asStateFlow()
 
@@ -151,11 +130,11 @@ class SettingsViewModel(
             primitiveMathOperationType = settingsItems.primitiveMathOperationType,
             extraFieldNumbersList = mapper.setSelectedPairList(
                 settingsItems.extraFieldNumbersList,
-                mapper.getExtraFieldTargetNumber(mapper.getPrimitiveMathOperationTypeFromCode(categoryCode), selectedSettings.testComplexityLevel)
+                mapper.getExtraFieldNumber(mapper.getPrimitiveMathOperationTypeFromCode(categoryCode), selectedSettings.testComplexityLevel)
             ),
             testTaskComplexityCodesPairList = mapper.setSelectedPairList(
                 settingsItems.testTaskComplexityCodesPairList,
-                mapper.getComplexityCode(mapper.getPrimitiveMathOperationTypeFromCode(categoryCode), selectedSettings.testComplexityLevel)
+                mapper.getTestComplexityCode(mapper.getPrimitiveMathOperationTypeFromCode(categoryCode), selectedSettings.testComplexityLevel)
             ),
             testTasksNumberPairList = mapper.setSelectedPairList(settingsItems.testTasksNumberPairList, selectedSettings.testTasksNumber)
         )

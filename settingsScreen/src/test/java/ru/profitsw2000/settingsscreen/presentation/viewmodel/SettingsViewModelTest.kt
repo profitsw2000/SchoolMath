@@ -18,7 +18,7 @@ import ru.profitsw2000.core.utils.PrimitiveMathOperationType
 import ru.profitsw2000.coroutines.MainDispatcherRule
 import ru.profitsw2000.settingsscreen.data.domain.model.PrimitiveTestSettingsItemsModel
 import ru.profitsw2000.settingsscreen.data.domain.usecase.PrimitiveTestSettingsItemsUseCase
-import ru.profitsw2000.settingsscreen.presentation.utils.PrimitiveMathOperationSettingsMapper
+import ru.profitsw2000.settingsscreen.presentation.utils.PrimitiveTestSettingsMapper
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SettingsViewModelTest {
@@ -32,7 +32,7 @@ class SettingsViewModelTest {
             primitiveTestSettingsUseCase
         )
     }
-    private val mapper = PrimitiveMathOperationSettingsMapper()
+    private val mapper = PrimitiveTestSettingsMapper()
 
     private val settingsItems = PrimitiveTestSettingsItemsModel(
         taskTimesList = listOf(10, 20, 30),
