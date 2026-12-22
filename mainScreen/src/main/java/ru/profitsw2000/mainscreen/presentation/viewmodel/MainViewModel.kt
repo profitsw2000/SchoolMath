@@ -43,8 +43,6 @@ class MainViewModel(
     private val primitiveTestSettingsUseCase: PrimitiveTestSettingsUseCase
 ) : ViewModel() {
 
-    private val primitiveTestSettingsMapper = PrimitiveTestSettingsMapper()
-
     var selectedPrimitiveMathOperationTypeCode = 0
         private set
     private val _categoryUiState = MutableStateFlow<MainUiState>(MainUiState.Loading)
@@ -113,10 +111,10 @@ class MainViewModel(
 
     private fun PrimitiveTestSettingsModel.map(): PrimitiveTestSettingsCardModel {
         return PrimitiveTestSettingsCardModel(
-            this.testTasksNumber,
-            this.taskDurationTimeSeconds.formatSeconds(),
-            primitiveTestSettingsMapper.getExtraFieldNumber(selectedPrimitiveMathOperationTypeCode, this.testComplexityLevel),
-            primitiveTestSettingsMapper.getTestComplexityCode(selectedPrimitiveMathOperationTypeCode, this.testComplexityLevel)
+            testTaskNumber = this.testTasksNumber,
+            testTaskTime = this.taskDurationTimeSeconds.formatSeconds(),
+            extraFieldNumber = this.extraFieldNumber,
+            complexityLevelCode = this.testComplexityCode
         )
     }
 

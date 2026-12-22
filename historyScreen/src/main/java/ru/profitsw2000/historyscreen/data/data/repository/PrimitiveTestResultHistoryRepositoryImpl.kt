@@ -27,7 +27,8 @@ class PrimitiveTestResultHistoryRepositoryImpl(
                 dao.getPagedTestResults(
                     primitiveMathOperationType = historyFilter.primitiveMathOperationType,
                     testTasksNumber = historyFilter.tasksNumber,
-                    testComplexityLevel = historyFilter.complexityLevel,
+                    testComplexityCode = historyFilter.complexityCode,
+                    extraFieldNumber = historyFilter.extraFieldNumber,
                     testDurationTime = historyFilter.taskDuration
                 )
             }

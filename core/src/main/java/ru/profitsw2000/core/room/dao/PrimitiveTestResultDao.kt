@@ -14,13 +14,14 @@ interface PrimitiveTestResultDao {
     @Query("SELECT * FROM `test results` " +
             "WHERE (:primitiveMathOperationType IS NULL OR primitiveMathOperationType = :primitiveMathOperationType) " +
             "AND (:testTasksNumber IS NULL OR testTasksNumber = :testTasksNumber) " +
-            "AND (:testComplexityLevel IS NULL OR testComplexityLevel = :testComplexityLevel) " +
+            "AND (:testComplexityCode IS NULL OR testComplexityCode = :testComplexityCode) " +
             "AND (:testDurationTime IS NULL OR taskDurationTimeSeconds = :testDurationTime) " +
             "ORDER BY id DESC")
     fun getPagedTestResults(
         primitiveMathOperationType: PrimitiveMathOperationType? = null,
         testTasksNumber: Int? = null,
-        testComplexityLevel: Int? = null,
+        testComplexityCode: Int? = null,
+        extraFieldNumber: Int? = null,
         testDurationTime: Int? = null
     ): PagingSource<Int, PrimitiveTestResultEntity>
 
