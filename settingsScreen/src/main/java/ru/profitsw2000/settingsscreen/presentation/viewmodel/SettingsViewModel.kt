@@ -13,9 +13,9 @@ import kotlinx.coroutines.launch
 import ru.profitsw2000.core.domain.usecase.PrimitiveTestSettingsUseCase
 import ru.profitsw2000.core.model.PrimitiveTestSettingsModel
 import ru.profitsw2000.core.utils.PrimitiveMathOperationType
-import ru.profitsw2000.settingsscreen.data.domain.model.PrimitiveTestSettingsPairModel
+import ru.profitsw2000.core.model.PrimitiveTestSettingsPairModel
 import ru.profitsw2000.settingsscreen.data.domain.usecase.PrimitiveTestSettingsItemsUseCase
-import ru.profitsw2000.settingsscreen.presentation.utils.PrimitiveTestSettingsMapper
+import ru.profitsw2000.core.mappers.PrimitiveTestSettingsMapper
 
 class SettingsViewModel(
     private val primitiveTestSettingsItemsUseCase: PrimitiveTestSettingsItemsUseCase,

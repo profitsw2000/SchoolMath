@@ -1,4 +1,4 @@
-package ru.profitsw2000.settingsscreen.presentation.utils
+package ru.profitsw2000.core.mappers
 
 import ru.profitsw2000.core.utils.ADDITION_CATEGORY_CODE
 import ru.profitsw2000.core.utils.ADDITION_TEST_UNDER_HUNDRED_RESULT_COMPLEX
@@ -21,8 +21,8 @@ import ru.profitsw2000.core.utils.GENERAL_TEST_NORMAL_COMPLEXITY_CODE
 import ru.profitsw2000.core.utils.MULTIPLICATION_CATEGORY_CODE
 import ru.profitsw2000.core.utils.PrimitiveMathOperationType
 import ru.profitsw2000.core.utils.SUBTRACTION_CATEGORY_CODE
-import ru.profitsw2000.settingsscreen.data.domain.model.PrimitiveTestSettingsItemsModel
-import ru.profitsw2000.settingsscreen.data.domain.model.PrimitiveTestSettingsPairModel
+import ru.profitsw2000.core.model.PrimitiveTestSettingsItemsModel
+import ru.profitsw2000.core.model.PrimitiveTestSettingsPairModel
 
 class PrimitiveTestSettingsMapper {
 

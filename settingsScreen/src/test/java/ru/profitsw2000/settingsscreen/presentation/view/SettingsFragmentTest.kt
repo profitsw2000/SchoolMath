@@ -36,7 +36,6 @@ import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
-import org.koin.plugin.module.dsl.viewModel
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import ru.profitsw2000.core.utils.GENERAL_TEST_HARD_COMPLEXITY_CODE
@@ -46,7 +45,7 @@ import ru.profitsw2000.core.utils.GENERAL_TEST_NORMAL_COMPLEXITY_CODE
 import ru.profitsw2000.core.utils.PrimitiveMathOperationType
 import ru.profitsw2000.navigator.Navigator
 import ru.profitsw2000.settingsscreen.R
-import ru.profitsw2000.settingsscreen.data.domain.model.PrimitiveTestSettingsPairModel
+import ru.profitsw2000.core.model.PrimitiveTestSettingsPairModel
 import ru.profitsw2000.settingsscreen.presentation.viewmodel.SettingsViewModel
 
 @RunWith(RobolectricTestRunner::class)

@@ -21,7 +21,7 @@ import ru.profitsw2000.core.utils.GENERAL_TEST_NORMAL_COMPLEXITY_CODE
 import ru.profitsw2000.core.utils.PrimitiveMathOperationType
 import ru.profitsw2000.navigator.Navigator
 import ru.profitsw2000.settingsscreen.R
-import ru.profitsw2000.settingsscreen.data.domain.model.PrimitiveTestSettingsPairModel
+import ru.profitsw2000.core.model.PrimitiveTestSettingsPairModel
 import ru.profitsw2000.settingsscreen.databinding.FragmentSettingsBinding
 import ru.profitsw2000.settingsscreen.presentation.viewmodel.SettingsViewModel
 

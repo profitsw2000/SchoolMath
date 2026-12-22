@@ -25,13 +25,13 @@ import ru.profitsw2000.simpletestsscreen.data.domain.model.PrimitiveTestUiStateM
 import ru.profitsw2000.simpletestsscreen.data.domain.usecase.PrimitiveTestResultDbWriteUseCase
 import ru.profitsw2000.simpletestsscreen.data.domain.usecase.PrimitiveTestResultUseCase
 import ru.profitsw2000.core.domain.usecase.PrimitiveTestSettingsUseCase
+import ru.profitsw2000.core.mappers.PrimitiveTestSettingsMapper
 import ru.profitsw2000.simpletestsscreen.data.domain.model.PrimitiveTestResultUiModel
 import ru.profitsw2000.simpletestsscreen.data.domain.usecase.PrimitiveTestTaskGeneratorUseCase
 import ru.profitsw2000.simpletestsscreen.utils.FIVE_ASSESSMENT
 import ru.profitsw2000.simpletestsscreen.utils.FIVE_ASSESSMENT_RIGHT_ANSWERS_PERCENTAGE
 import ru.profitsw2000.simpletestsscreen.utils.FOUR_ASSESSMENT
 import ru.profitsw2000.simpletestsscreen.utils.FOUR_ASSESSMENT_RIGHT_ANSWERS_PERCENTAGE
-import ru.profitsw2000.simpletestsscreen.utils.PrimitiveTestSettingsMapper
 import ru.profitsw2000.simpletestsscreen.utils.THREE_ASSESSMENT
 import ru.profitsw2000.simpletestsscreen.utils.THREE_ASSESSMENT_RIGHT_ANSWERS_PERCENTAGE
 import ru.profitsw2000.simpletestsscreen.utils.TWO_ASSESSMENT

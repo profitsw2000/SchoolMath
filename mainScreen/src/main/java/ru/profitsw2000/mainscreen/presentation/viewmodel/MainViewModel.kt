@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import ru.profitsw2000.core.domain.usecase.PrimitiveTestSettingsUseCase
+import ru.profitsw2000.core.mappers.PrimitiveTestSettingsMapper
 import ru.profitsw2000.core.model.PrimitiveTestResultModel
 import ru.profitsw2000.core.model.PrimitiveTestSettingsModel
 import ru.profitsw2000.core.utils.PrimitiveMathOperationType
@@ -35,7 +36,6 @@ import ru.profitsw2000.mainscreen.data.model.PrimitiveTestSettingsCardModel
 import ru.profitsw2000.mainscreen.presentation.uiState.CategoryHistoryUiState
 import ru.profitsw2000.mainscreen.presentation.uiState.CategorySettingsUiState
 import ru.profitsw2000.mainscreen.presentation.uiState.MainUiState
-import ru.profitsw2000.mainscreen.presentation.utils.PrimitiveTestSettingsMapper
 
 class MainViewModel(
     private val testCategoryUseCase: TestCategoryUseCase,

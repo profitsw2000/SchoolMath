@@ -16,9 +16,9 @@ import ru.profitsw2000.core.utils.GENERAL_TEST_MIDDLE_COMPLEXITY_CODE
 import ru.profitsw2000.core.utils.GENERAL_TEST_NORMAL_COMPLEXITY_CODE
 import ru.profitsw2000.core.utils.PrimitiveMathOperationType
 import ru.profitsw2000.coroutines.MainDispatcherRule
-import ru.profitsw2000.settingsscreen.data.domain.model.PrimitiveTestSettingsItemsModel
+import ru.profitsw2000.core.model.PrimitiveTestSettingsItemsModel
 import ru.profitsw2000.settingsscreen.data.domain.usecase.PrimitiveTestSettingsItemsUseCase
-import ru.profitsw2000.settingsscreen.presentation.utils.PrimitiveTestSettingsMapper
+import ru.profitsw2000.core.mappers.PrimitiveTestSettingsMapper
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SettingsViewModelTest {
