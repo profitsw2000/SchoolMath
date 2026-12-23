@@ -34,6 +34,18 @@ interface PrimitiveTestResultDao {
         number: Int
     ): List<PrimitiveTestResultEntity>
 
+    @Query("SELECT DISTINCT testTasksNumber FROM `test results` ORDER BY testTasksNumber ASC")
+    suspend fun getDistinctTasksNumbers(): List<Int>
+
+    @Query("SELECT DISTINCT taskDurationTimeSeconds FROM `test results` ORDER BY taskDurationTimeSeconds ASC")
+    fun getDistinctDurationTimes(): List<Int>
+
+    @Query("SELECT DISTINCT testComplexityCode FROM `test results` ORDER BY testComplexityCode ASC")
+    fun getDistinctComplexityCodes(): List<Int>
+
+    @Query("SELECT DISTINCT extraFieldNumber FROM `test results` WHERE extraFieldNumber IS NOT NULL ORDER BY extraFieldNumber ASC")
+    fun getDistinctExtraFieldNumbers(): List<Int>
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(primitiveTestResultEntity: PrimitiveTestResultEntity)
 
