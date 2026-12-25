@@ -2,7 +2,7 @@ package ru.profitsw2000.settingsscreen.data.domain.usecase
 
 import ru.profitsw2000.core.utils.PrimitiveMathOperationType
 import ru.profitsw2000.core.model.PrimitiveTestSettingsItemsModel
-import ru.profitsw2000.settingsscreen.data.domain.repository.PrimitiveTestSettingsItemsRepository
+import ru.profitsw2000.core.domain.repository.PrimitiveTestSettingsItemsRepository
 
 class PrimitiveTestSettingsItemsUseCase(
     private val primitiveTestSettingsItemsRepository: PrimitiveTestSettingsItemsRepository

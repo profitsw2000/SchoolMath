@@ -9,7 +9,7 @@ import org.junit.Assert.*
 import org.junit.Test
 import ru.profitsw2000.core.utils.PrimitiveMathOperationType
 import ru.profitsw2000.core.model.PrimitiveTestSettingsItemsModel
-import ru.profitsw2000.settingsscreen.data.domain.repository.PrimitiveTestSettingsItemsRepository
+import ru.profitsw2000.core.domain.repository.PrimitiveTestSettingsItemsRepository
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class PrimitiveTestSettingsItemsUseCaseTest {
