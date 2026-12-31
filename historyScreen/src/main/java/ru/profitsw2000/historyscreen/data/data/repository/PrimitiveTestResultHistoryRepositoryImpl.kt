@@ -26,10 +26,10 @@ class PrimitiveTestResultHistoryRepositoryImpl(
             pagingSourceFactory = {
                 dao.getPagedTestResults(
                     primitiveMathOperationType = historyFilter.primitiveMathOperationType,
-                    testTasksNumber = historyFilter.tasksNumber,
-                    testComplexityCode = historyFilter.complexityCode,
-                    extraFieldNumber = historyFilter.extraFieldNumber,
-                    testDurationTime = historyFilter.taskDuration
+                    testTasksNumber = historyFilter.tasksNumber?.get(0),
+                    testComplexityCode = historyFilter.complexityCode?.get(0),
+                    extraFieldNumber = historyFilter.extraFieldNumber?.get(0),
+                    testDurationTime = historyFilter.taskDuration?.get(0)
                 )
             }
         ).flow.map { pagingData ->
