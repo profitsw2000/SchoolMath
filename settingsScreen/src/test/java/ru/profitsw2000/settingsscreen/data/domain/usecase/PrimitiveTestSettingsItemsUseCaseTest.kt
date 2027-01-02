@@ -10,12 +10,14 @@ import org.junit.Test
 import ru.profitsw2000.core.utils.PrimitiveMathOperationType
 import ru.profitsw2000.core.model.PrimitiveTestSettingsItemsModel
 import ru.profitsw2000.core.domain.repository.PrimitiveTestSettingsItemsRepository
+import ru.profitsw2000.core.domain.usecase.PrimitiveTestSettingsItemsUseCase
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class PrimitiveTestSettingsItemsUseCaseTest {
 
     private val primitiveTestSettingsItemsRepository: PrimitiveTestSettingsItemsRepository = mockk()
-    private val primitiveTestSettingsItemsUseCase = PrimitiveTestSettingsItemsUseCase(primitiveTestSettingsItemsRepository)
+    private val primitiveTestSettingsItemsUseCase =
+        PrimitiveTestSettingsItemsUseCase(primitiveTestSettingsItemsRepository)
 
     private val additionMockModel: PrimitiveTestSettingsItemsModel = mockk()
     private val subtractionMockModel: PrimitiveTestSettingsItemsModel = mockk()

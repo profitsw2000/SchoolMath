@@ -223,12 +223,36 @@ class PrimitiveTestSettingsMapper {
         }
     }
 
+    fun toggleSelectedPairList(
+        pairList: List<Pair<Int, Boolean>>,
+        targetNumber: Int?
+    ): List<Pair<Int, Boolean>> {
+        return pairList.map { pair ->
+            if (pair.first == targetNumber) {
+                pair.copy(second = !pair.second)
+            } else {
+                pair
+            }
+        }
+    }
+
     fun setSelectedPairList(
         pairList: List<Pair<Int, Boolean>>,
         targetNumber: Int?
     ): List<Pair<Int, Boolean>> {
         return pairList.map { pair ->
             pair.copy(second = pair.first == targetNumber)
+        }
+    }
+
+    fun setSelectedPairList(
+        pairList: List<Pair<Int, Boolean>>,
+        targetNumberList: List<Int>?
+    ): List<Pair<Int, Boolean>> {
+        val targetSet = targetNumberList?.toSet().orEmpty()
+
+        return pairList.map { (number, _) ->
+            number to (number in targetSet)
         }
     }
 
@@ -242,6 +266,20 @@ class PrimitiveTestSettingsMapper {
             return pairList[0].first
         }
         return 0
+    }
+
+    fun getSelectedListFromPairList(
+        pairList: List<Pair<Int, Boolean>>?
+    ): List<Int>? {
+        val selectedList = mutableListOf<Int>()
+
+        pairList?.let {
+            pairList.forEach { item ->
+                if (item.second) selectedList.add(item.first)
+            }
+            return selectedList.ifEmpty { null }
+        }
+        return null
     }
 
 }

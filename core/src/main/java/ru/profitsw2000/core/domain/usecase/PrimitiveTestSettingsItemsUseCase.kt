@@ -1,4 +1,4 @@
-package ru.profitsw2000.settingsscreen.data.domain.usecase
+package ru.profitsw2000.core.domain.usecase
 
 import ru.profitsw2000.core.utils.PrimitiveMathOperationType
 import ru.profitsw2000.core.model.PrimitiveTestSettingsItemsModel

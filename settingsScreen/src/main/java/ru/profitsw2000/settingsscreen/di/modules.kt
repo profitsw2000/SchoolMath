@@ -4,7 +4,7 @@ import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 import ru.profitsw2000.core.data.repository.PrimitiveTestSettingsItemsRepositoryImpl
 import ru.profitsw2000.core.domain.repository.PrimitiveTestSettingsItemsRepository
-import ru.profitsw2000.settingsscreen.data.domain.usecase.PrimitiveTestSettingsItemsUseCase
+import ru.profitsw2000.core.domain.usecase.PrimitiveTestSettingsItemsUseCase
 import ru.profitsw2000.settingsscreen.presentation.viewmodel.SettingsViewModel
 
 val settingsModule = module {
